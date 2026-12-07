@@ -63,6 +63,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 #casio{position:fixed;right:16px;bottom:72px;z-index:20;width:min(330px,calc(100vw - 32px));background:var(--panel);border:2px solid var(--ink);border-radius:10px;padding:12px;display:grid;gap:8px;box-shadow:0 8px 30px #0005}
 #casio[hidden]{display:none}#cx{font-size:18px;text-align:right}#cy{font-size:28px;font-weight:800;text-align:right;overflow-x:auto;white-space:nowrap;color:var(--red)}
 .keys{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.keys button{padding:0;min-height:44px;width:100%}.keys .op{background:var(--mute)}.keys .eq{background:var(--red);color:#fff}#casio small{color:var(--mute);font-size:13px}
+pre.code{font:14px/1.5 ui-monospace,Consolas,monospace;white-space:pre;margin:8px 0}
 footer{color:var(--mute);font-size:14px}
 </style>
 </head>
@@ -103,7 +104,7 @@ footer{color:var(--mute);font-size:14px}
 
 <nav class="scroll" aria-label="Mục lục">
   <a href="#ngay1">1 · R C L</a><a href="#diode">2 · Diode</a><a href="#chinhluu">3 · Chỉnh lưu</a><a href="#loc">4 · Tụ lọc</a>
-  <a href="#zener">5 · Zener</a><a href="#bjt">6 · BJT</a><a href="#fet">7 · FET</a><a href="#bay">Bẫy</a><a href="#maytinh">Máy tính</a><a href="#baion">Bài ôn</a>
+  <a href="#zener">5 · Zener</a><a href="#bjt">6 · BJT</a><a href="#fet">7 · FET</a><a href="#bay">Bẫy</a><a href="#matlab">MATLAB</a><a href="#maytinh">Máy tính</a><a href="#baion">Bài ôn</a>
 </nav>
 
 <main>
@@ -172,6 +173,65 @@ footer{color:var(--mute);font-size:14px}
   <div class="f trap">Đề hỏi đỉnh mà tính trung bình: đọc kỹ chữ “đỉnh” và “DC/trung bình”.</div>
   <div class="f trap">I<sub>Z</sub> âm hoặc V<sub>CE</sub> âm là vô lý → Zener tắt / BJT bão hòa.</div>
   <div class="f trap">Quên ghi đơn vị: 0,043 mA = 43 µA.</div>
+</section>
+
+<section class="band" id="matlab">
+  <h2><span class="n">M</span>MATLAB (Phần mềm mô phỏng): học ngày 07/12</h2>
+  <p class="lead">Đề thi 10 mã cùng khung, 60 phút, không tài liệu: a) tạo t, tính x v a · b) max/min, thời điểm, in kết quả · c) subplot 3 đồ thị · d) hàm + for/if đếm mẫu · e) App Designer. Đã học a, b, c.</p>
+
+  <h3>1. Giao diện và biến</h3>
+  <div class="f"><b>Command Window</b> gõ lệnh chạy liền · <b>Editor</b> viết file .m, bấm Run (F5) · <b>Workspace</b> xem các biến đang có</div>
+  <div class="f"><b>x = 5;</b> có dấu <b>;</b> thì KHÔNG in ra màn hình · bỏ <b>;</b> thì in<small>Đi thi: dòng nào cũng có ;, chỉ dòng muốn xem mới bỏ</small></div>
+  <div class="f">Chú thích dùng <b>%</b> · mũ <b>x^2</b> · hàm có sẵn: <b>sin cos exp sqrt abs pi</b><small>e^(−t) viết <b>exp(-t)</b>, MATLAB KHÔNG có biến e. Số thập phân dùng dấu CHẤM: 0.2 chứ không 0,2</small></div>
+
+  <h3>2. Vectơ</h3>
+  <div class="f"><b>t = 0:0.02:12;</b> nghĩa là từ 0, bước 0,02, tới 12 (có lấy 12)<small>t = 0:0.5:2 cho [0 0.5 1 1.5 2]</small></div>
+  <div class="f">Đánh số từ <b>1</b>, dùng ngoặc tròn: <b>t(1)</b> là phần tử đầu · <b>length(t)</b> là số phần tử<small>t = 0:0.5:2 thì t(2) = 0.5, không phải 1</small></div>
+  <div class="f">Hai thứ có chữ t nhân / chia / mũ với nhau thì thêm CHẤM: <b>.*  ./  .^</b><small>Số nhân vectơ thì khỏi chấm: 5*t vẫn đúng. Ví dụ: y = t.^2 .* exp(-t);</small></div>
+
+  <h3>3. Max, min, thời điểm, in kết quả (phần b)</h3>
+  <div class="f"><b>[xmax, i] = max(x);</b> xmax là giá trị lớn nhất, i là nó nằm ở mẫu thứ mấy · thời điểm là <b>t(i)</b><small>Nhiều mẫu bằng nhau thì i tự lấy mẫu ĐẦU TIÊN, đúng ý đề. min dùng y hệt</small></div>
+  <div class="f"><b>fprintf('x max = %.4f m tai t = %.2f s\n', xmax, t(i));</b><small>%.4f là chỗ trống nhét số, 4 chữ số lẻ · %.2f: 2 chữ số lẻ · %d: số nguyên · \n: xuống dòng. Chỗ trống thứ 1 nhận biến thứ 1 sau dấu phẩy, cứ thế theo thứ tự</small></div>
+  <div class="f">Đơn vị: x <b>m</b> · v <b>m/s</b> · a <b>m/s^2</b> · t <b>s</b><small>Thiếu đơn vị là bị trừ 0,5 điểm. ms là mili giây, không phải m/s</small></div>
+
+  <h3>4. Vẽ đồ thị (phần c): tờ giấy chia ô</h3>
+  <div class="f"><b>figure;</b> lấy tờ giấy trắng · <b>subplot(3,1,k);</b> chia giấy 3 ô xếp dọc, chỉ tay vào ô k (1 trên cùng, 3 dưới cùng)</div>
+  <div class="f"><b>plot(t, x, 'b');</b> vẽ x vào ô đang chỉ, bút xanh dương ('r' đỏ, 'g' xanh lá, 'k' đen)<small>Hai lệnh plot liên tiếp vào CÙNG ô thì lần sau tẩy lần trước</small></div>
+  <div class="f"><b>title(...); xlabel('t (s)'); ylabel('x (m)'); grid on;</b> ghi tên ô, nhãn trục có đơn vị, kẻ lưới<small>Mỗi ô đủ 3 việc: chỉ ô → vẽ → ghi chữ. 3 đồ thị = lặp 3 lần</small></div>
+
+  <h3>Khung bài làm a, b, c (đề 03: x = 5e<sup>−0,2t</sup>sin3t)</h3>
+<pre class="f code">t = 0:0.02:12;                                  % a) vectơ thời gian
+x = 5*exp(-0.2*t).*sin(3*t);                    % vị trí
+v = exp(-0.2*t).*(-sin(3*t) + 15*cos(3*t));     % v = dx/dt (tính tay)
+a = exp(-0.2*t).*(-44.8*sin(3*t) - 6*cos(3*t)); % a = dv/dt (tính tay)
+
+[xmax, i] = max(x);                             % b) i = mẫu đầu tiên đạt max
+fprintf('x max = %.4f m tai t = %.2f s\n', xmax, t(i));
+fprintf('x min = %.4f m\n', min(x));
+fprintf('v max = %.4f m/s, v min = %.4f m/s\n', max(v), min(v));
+fprintf('a max = %.4f m/s^2, a min = %.4f m/s^2\n', max(a), min(a));
+
+figure;                                         % c) 3 ô xếp dọc
+subplot(3,1,1); plot(t, x, 'b');
+title('Vi tri');   xlabel('t (s)'); ylabel('x (m)');     grid on;
+subplot(3,1,2); plot(t, v, 'r');
+title('Van toc');  xlabel('t (s)'); ylabel('v (m/s)');   grid on;
+subplot(3,1,3); plot(t, a, 'g');
+title('Gia toc');  xlabel('t (s)'); ylabel('a (m/s^2)'); grid on;</pre>
+  <div class="f">Đáp số để dò (kiểm bằng Python): x max = 4.5129 m tại t = 0.50 s · x min = −3.6589 m · v max = 15.0000 · v min = −12.2736 m/s · a max = 33.3799 · a min = −41.1586 m/s^2</div>
+
+  <h3>Bẫy Ken từng dính (MATLAB)</h3>
+  <div class="f trap">Đếm kiểu Python: t(2) là phần tử THỨ HAI, không phải t[2].</div>
+  <div class="f trap">Viết 2t → phải là 2*t. Quên .* khi nhân 2 vectơ.</div>
+  <div class="f trap">Viết e.^(...) hoặc exp.^(...) → đúng là exp(...). Viết -0,2 → đúng là -0.2.</div>
+  <div class="f trap">Dao động tắt dần: trong exp LUÔN có dấu trừ, ở cả x, v, a.</div>
+  <div class="f trap">[xmax,i]=max(x) rồi [xmin,i]=min(x) → i bị ghi đè, in ra thời điểm của MIN. In ngay sau max hoặc đặt tên khác (j).</div>
+  <div class="f trap">In biến chưa tạo (vmax) → báo lỗi Unrecognized variable. Cách gọn: fprintf(..., max(v), min(v)).</div>
+  <div class="f trap">.%2f sai → %.2f (dấu chấm nằm sau %).</div>
+
+  <h3>Bài tập tự làm (chưa chữa)</h3>
+  <div class="f">Nếu đề bảo vẽ 2 đồ thị nằm CẠNH NHAU theo chiều ngang, lệnh subplot cho ô bên phải viết sao?</div>
+  <div class="f">Làm lại trọn a, b, c cho đề 01: x = 3sin(2t) + 2cos(3t), t từ 0 đến 10 s, bước 0,01 s, không nhìn khung.<small>Dò: x min = −4.7553 m tại t = 5.34 s</small></div>
 </section>
 
 <section class="band" id="maytinh">
