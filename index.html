@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tổng ôn KT Điện tử</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sổ tay ôn thi gọn, rõ, như bảng tra datasheet
+   IDEA: một tờ datasheet linh kiện, đi dọc theo dây chuyền nguồn DC
+   PICTURE: sơ đồ khối biến áp → cầu diode → tụ lọc → Zener → tải, bấm để nhảy tới phần đó
+   COLOUR and TYPE: trắng, đen, đỏ tín hiệu #e4002b, một xám; Archivo rộng đậm cho tiêu đề
+   LAYOUT: lề trái thẳng, số mục to treo bên trái, máy tính có kết quả lớn bên phải */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eee);--mute:light-dark(#666,#9a9a9a);--line:light-dark(#d9d9d9,#2c2c2c);--red:#e4002b;--panel:light-dark(#f4f4f4,#181818)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1240px;margin:auto}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;font-stretch:112%;font-weight:800;margin:0 0 8px;text-wrap:balance;border-top:8px solid var(--ink);padding-top:16px}
+h2{font-size:28px;line-height:1.1;font-stretch:112%;font-weight:800;margin:0 0 16px;display:flex;gap:14px;align-items:baseline}
+h2 .n{color:var(--red);font-size:32px}
+h3{font-size:17px;margin:22px 0 6px}
+.lead{color:var(--mute);max-width:65ch;margin:0}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--line);background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:4px;font-weight:600}
+nav a:hover,nav a:focus-visible{background:var(--panel);outline:2px solid var(--red)}
+.fig{position:relative;margin-top:22px}
+.fig svg{width:100%;height:auto;display:block}
+.fig a{cursor:pointer}.fig a:focus-visible rect{stroke:var(--red);stroke-width:3}
+.f{background:var(--panel);border-left:4px solid var(--ink);padding:10px 14px;margin:8px 0;font-size:17px;overflow-x:auto}
+.f b{color:var(--red)}
+.f small{display:block;color:var(--mute);font-size:14px}
+.trap{border-left-color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.calc{border:1px solid var(--line);border-top:4px solid var(--ink);padding:16px;display:grid;gap:10px;align-content:start}
+.calc h3{margin:0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+label{font-size:14px;color:var(--mute);display:grid;gap:2px}
+input,select,button{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+button{cursor:pointer;font-weight:700;background:var(--ink);color:var(--bg);border:0;width:auto}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.out{background:var(--panel);padding:12px;font-size:15px;white-space:nowrap;overflow-x:auto}
+.out .big{font-size:clamp(26px,5vw,34px);font-weight:800;font-stretch:112%;display:block;color:var(--red)}
+.q{border-bottom:1px solid var(--line);padding:14px 0;display:grid;gap:8px}
+.q .tag{font-size:13px;color:var(--mute)}
+.q .ans{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.q .ans input{width:140px}
+.ok{color:#0a8a3a;font-weight:700}.no{color:var(--red);font-weight:700}
+.sol{background:var(--panel);padding:10px 14px;white-space:pre-line}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+.sw{display:inline-block;width:14px;height:14px;border:1px solid var(--line);vertical-align:-2px;margin-right:6px}
+footer{color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<header class="band">
+  <h1>Tổng ôn Kỹ thuật Điện tử: Ngày 1–2</h1>
+  <p class="lead">Toàn bộ công thức đã học (R, C, L, diode, chỉnh lưu, tụ lọc, Zener, BJT, FET), máy tính tự giải và bài ôn có chấm điểm. Bấm vô từng khối của sơ đồ để nhảy tới phần đó.</p>
+  <div class="fig" aria-label="Sơ đồ khối nguồn DC">
+    <svg viewBox="0 0 1000 170" role="img">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <g fill="none" stroke="currentColor" stroke-width="2" color="var(--ink)">
+        <line x1="150" y1="70" x2="215" y2="70" marker-end="url(#ar)"/><line x1="350" y1="70" x2="415" y2="70" marker-end="url(#ar)"/>
+        <line x1="550" y1="70" x2="615" y2="70" marker-end="url(#ar)"/><line x1="750" y1="70" x2="815" y2="70" marker-end="url(#ar)"/>
+      </g>
+      <a href="#chinhluu"><rect x="10" y="20" width="140" height="100" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+        <path d="M25 70 Q42 30 60 70 T95 70 T130 70" fill="none" stroke="var(--red)" stroke-width="3"/>
+        <text x="80" y="145" text-anchor="middle" fill="var(--ink)" font-size="15" font-weight="700">Biến áp (AC)</text></a>
+      <a href="#chinhluu"><rect x="220" y="20" width="130" height="100" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+        <path d="M285 35 L320 70 L285 105 L250 70 Z" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+        <path d="M278 52 l14 0 l-7 -10 z M292 88 l-14 0 l7 10 z" fill="var(--ink)"/>
+        <text x="285" y="145" text-anchor="middle" fill="var(--ink)" font-size="15" font-weight="700">Cầu diode</text></a>
+      <a href="#loc"><rect x="420" y="20" width="130" height="100" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+        <path d="M435 95 Q450 40 465 95 Q480 40 495 95 Q510 40 525 95 Q533 60 538 95" fill="none" stroke="var(--mute)" stroke-width="2"/>
+        <path d="M435 55 L465 50 L480 58 L495 50 L510 58 L525 50 L538 55" fill="none" stroke="var(--red)" stroke-width="3"/>
+        <text x="485" y="145" text-anchor="middle" fill="var(--ink)" font-size="15" font-weight="700">Tụ lọc</text></a>
+      <a href="#zener"><rect x="620" y="20" width="130" height="100" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+        <line x1="640" y1="60" x2="730" y2="60" stroke="var(--red)" stroke-width="3"/>
+        <path d="M675 95 l20 0 l-10 -16 z" fill="var(--ink)"/><path d="M672 79 l6 0 l0 -4 l14 0 l0 4 l6 0" fill="none" stroke="var(--ink)" stroke-width="2"/>
+        <text x="685" y="145" text-anchor="middle" fill="var(--ink)" font-size="15" font-weight="700">Ổn áp Zener</text></a>
+      <a href="#bjt"><rect x="820" y="20" width="170" height="100" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+        <circle cx="905" cy="70" r="30" fill="none" stroke="var(--ink)" stroke-width="2"/>
+        <path d="M890 52 v36 M890 64 l20 -18 M890 76 l20 18 M870 70 h20" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+        <path d="M910 94 l-9 -2 l5 -6 z" fill="var(--ink)"/>
+        <text x="905" y="145" text-anchor="middle" fill="var(--ink)" font-size="15" font-weight="700">Tải: BJT / FET</text></a>
+    </svg>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Mục lục">
+  <a href="#ngay1">1 · R C L</a><a href="#diode">2 · Diode</a><a href="#chinhluu">3 · Chỉnh lưu</a><a href="#loc">4 · Tụ lọc</a>
+  <a href="#zener">5 · Zener</a><a href="#bjt">6 · BJT</a><a href="#fet">7 · FET</a><a href="#bay">Bẫy</a><a href="#maytinh">Máy tính</a><a href="#baion">Bài ôn</a>
+</nav>
+
+<main>
+<section class="band" id="ngay1">
+  <h2><span class="n">1</span>Linh kiện thụ động: R, C, L</h2>
+  <div class="f"><b>V = I × R</b><small>Định luật Ôm. Mẹo đơn vị: mA × kΩ = V</small></div>
+  <div class="f">Vạch màu 4 vạch: <b>(số1 số2) × hệ số nhân</b>, vạch 4 là sai số (vàng kim ±5%, bạc ±10%)<small>Đen 0 · Nâu 1 · Đỏ 2 · Cam 3 · Vàng 4 · Lục 5 · Lam 6 · Tím 7 · Xám 8 · Trắng 9</small></div>
+  <div class="f"><b>Tụ điện C</b> (F, µF): bồn chứa nước. Chặn DC khi đã nạp đầy, cho AC qua.</div>
+  <div class="f"><b>Cuộn cảm L</b> (H, mH): bánh đà. Chống thay đổi dòng: cho DC qua, cản AC cao tần.</div>
+  <div class="f">Tiền tố: k = 10³ · m = 10⁻³ · µ = 10⁻⁶ · n = 10⁻⁹ · p = 10⁻¹²<small>Ví dụ 100 µF = 100 × 10⁻⁶ F = 0,0001 F</small></div>
+</section>
+
+<section class="band" id="diode">
+  <h2><span class="n">2</span>Diode</h2>
+  <div class="f">Van một chiều: <b>V(anode) &gt; V(cathode) → dẫn</b> (phân cực thuận), ngược lại → hở mạch.<small>Ký hiệu A ▶| K, vòng kẻ trên thân là cathode</small></div>
+  <div class="f">Diode silicon dẫn: <b>V<sub>D</sub> ≈ 0,7V</b> · nối tiếp với R: <b>I = (V<sub>nguồn</sub> − 0,7) / R</b></div>
+</section>
+
+<section class="band" id="chinhluu">
+  <h2><span class="n">3</span>Chỉnh lưu (AC → DC)</h2>
+  <div class="f"><b>V<sub>p</sub> = V<sub>rms</sub> × √2 ≈ V<sub>rms</sub> × 1,414</b><small>Số ghi trên biến áp là rms. Đỉnh luôn lớn hơn rms. (Đỉnh → rms thì × 0,707)</small></div>
+  <table>
+    <thead><tr><th></th><th>Nửa kỳ (1 diode)</th><th>Cầu (4 diode)</th></tr></thead>
+    <tbody>
+      <tr><td>Đỉnh trên tải</td><td>V<sub>p</sub> − 0,7</td><td>V<sub>p</sub> − 1,4</td></tr>
+      <tr><td>V<sub>DC</sub> không tụ</td><td>V<sub>p(ra)</sub> / π ≈ 0,318 V<sub>p(ra)</sub></td><td>2V<sub>p(ra)</sub> / π ≈ 0,636 V<sub>p(ra)</sub></td></tr>
+      <tr><td>Tần số ra</td><td>f (50Hz)</td><td>2f (100Hz)</td></tr>
+    </tbody>
+  </table>
+  <div class="f">Thứ tự bấm máy: <b>rms → ×√2 → trừ diode → (nếu hỏi DC, không tụ) × 1/π hoặc 2/π</b><small>Câu thần chú: “Cầu có số 2 ở mọi chỗ”: 2 diode, 2/π, tần số ×2</small></div>
+</section>
+
+<section class="band" id="loc">
+  <h2><span class="n">4</span>Tụ lọc</h2>
+  <div class="f"><b>V<sub>r(pp)</sub> ≈ V<sub>p(ra)</sub> / (f<sub>r</sub> · R · C)</b><small>f<sub>r</sub> = f (nửa kỳ) hoặc 2f (cầu). R tính Ω, C tính F</small></div>
+  <div class="f"><b>V<sub>DC</sub> ≈ V<sub>p(ra)</sub> − V<sub>r</sub>/2</b><small>Có tụ thì V<sub>DC</sub> gần bằng đỉnh. C lớn hoặc R lớn → gợn nhỏ. Cầu gợn bằng một nửa nửa kỳ</small></div>
+</section>
+
+<section class="band" id="zener">
+  <h2><span class="n">5</span>Diode Zener, ổn áp</h2>
+  <div class="f">Mạch: R<sub>s</sub> nối tiếp, Zener (cắm ngược) song song tải R<sub>L</sub>.</div>
+  <div class="f"><b>I<sub>s</sub> = (V<sub>in</sub> − V<sub>Z</sub>) / R<sub>s</sub></b> · <b>I<sub>L</sub> = V<sub>Z</sub> / R<sub>L</sub></b> · <b>I<sub>Z</sub> = I<sub>s</sub> − I<sub>L</sub></b><small>P<sub>Z</sub> = V<sub>Z</sub> × I<sub>Z</sub> không vượt định mức</small></div>
+  <div class="f trap">Nếu <b>I<sub>Z</sub> ≤ 0 → Zener tắt</b>, bỏ Zener ra: <b>V<sub>ra</sub> = V<sub>in</sub> × R<sub>L</sub> / (R<sub>s</sub> + R<sub>L</sub>)</b></div>
+</section>
+
+<section class="band" id="bjt">
+  <h2><span class="n">6</span>Transistor BJT (NPN)</h2>
+  <div class="f">Chân B (gốc), C (thu), E (phát). <b>V<sub>BE</sub> ≈ 0,7V</b> · <b>I<sub>C</sub> = β × I<sub>B</sub></b> · <b>I<sub>E</sub> = I<sub>B</sub> + I<sub>C</sub> ≈ I<sub>C</sub></b><small>Điều khiển bằng DÒNG. Mũi tên ở chân E chĩa ra (Not Pointing iN)</small></div>
+  <div class="f"><b>I<sub>B</sub> = (V<sub>BB</sub> − 0,7) / R<sub>B</sub></b> · <b>V<sub>CE</sub> = V<sub>CC</sub> − I<sub>C</sub> × R<sub>C</sub></b></div>
+  <div class="f trap"><b>I<sub>C</sub> = min(β·I<sub>B</sub>, V<sub>CC</sub>/R<sub>C</sub>)</b> · “muốn” &lt; “trần” → khuếch đại · “muốn” ≥ “trần” → bão hòa (V<sub>CE</sub> ≈ 0,2V)<small>V<sub>BB</sub> ≤ 0,7V → I<sub>B</sub> = 0 → tắt, V<sub>CE</sub> = V<sub>CC</sub></small></div>
+</section>
+
+<section class="band" id="fet">
+  <h2><span class="n">7</span>Transistor FET</h2>
+  <div class="f">G ↔ B, D ↔ C, S ↔ E. <b>Điều khiển bằng ÁP V<sub>GS</sub>, I<sub>G</sub> ≈ 0</b> → trở kháng vào rất lớn.</div>
+  <div class="f">JFET kênh N (mở sẵn): <b>I<sub>D</sub> = I<sub>DSS</sub> (1 − V<sub>GS</sub>/V<sub>P</sub>)²</b><small>V<sub>P</sub> âm. V<sub>GS</sub> = 0 → I<sub>D</sub> = I<sub>DSS</sub>; V<sub>GS</sub> ≤ V<sub>P</sub> → I<sub>D</sub> = 0. Âm chia âm ra dương!</small></div>
+  <div class="f">E-MOSFET kênh N (đóng sẵn): <b>V<sub>GS</sub> ≤ V<sub>T</sub> → I<sub>D</sub> = 0</b> · <b>V<sub>GS</sub> &gt; V<sub>T</sub> → I<sub>D</sub> = k(V<sub>GS</sub> − V<sub>T</sub>)²</b></div>
+</section>
+
+<section class="band" id="bay">
+  <h2><span class="n">!</span>Bẫy Ken từng dính</h2>
+  <div class="f trap">Quên nhân √2: số trên biến áp là rms, phải đổi ra đỉnh trước.</div>
+  <div class="f trap">Nhân 0,707 thay vì 1,414: rms → đỉnh thì số phải LỚN lên.</div>
+  <div class="f trap">Nhầm 1/π (nửa kỳ) với 2/π (cầu).</div>
+  <div class="f trap">Có tụ lọc vẫn nhân 2/π: “Có tụ lấy đỉnh, không tụ nhân π”.</div>
+  <div class="f trap">Đề hỏi đỉnh mà tính trung bình: đọc kỹ chữ “đỉnh” và “DC/trung bình”.</div>
+  <div class="f trap">I<sub>Z</sub> âm hoặc V<sub>CE</sub> âm là vô lý → Zener tắt / BJT bão hòa.</div>
+  <div class="f trap">Quên ghi đơn vị: 0,043 mA = 43 µA.</div>
+</section>
+
+<section class="band" id="maytinh">
+  <h2><span class="n">⚙</span>Máy tính</h2>
+  <p class="lead">Đơn vị: V, kΩ, mA, µF, Hz. Gõ số là ra kết quả liền, có kèm các bước để dò bài.</p>
+  <div class="grid" style="margin-top:16px">
+    <form class="calc" id="cOhm"><h3>Định luật Ôm (để trống 1 ô)</h3>
+      <div class="row"><label>V (V)<input id="oV" inputmode="decimal" value="12"></label><label>I (mA)<input id="oI" inputmode="decimal"></label><label>R (kΩ)<input id="oR" inputmode="decimal" value="4"></label></div>
+      <div class="out" id="oOut"></div></form>
+
+    <form class="calc" id="cCol"><h3>Đọc vạch màu điện trở</h3>
+      <div class="row"><label>Vạch 1<select id="k1"></select></label><label>Vạch 2<select id="k2"></select></label><label>Vạch 3 (nhân)<select id="k3"></select></label></div>
+      <div class="out" id="kOut"></div></form>
+
+    <form class="calc" id="cRec"><h3>Chỉnh lưu + tụ lọc</h3>
+      <div class="row"><label>Kiểu<select id="rT"><option value="bridge">Cầu</option><option value="half">Nửa kỳ</option></select></label><label>V<sub>rms</sub> (V)<input id="rV" inputmode="decimal" value="12"></label><label>f (Hz)<input id="rF" inputmode="decimal" value="50"></label></div>
+      <div class="row"><label>R tải (kΩ)<input id="rR" inputmode="decimal" value="1"></label><label>C (µF, 0 = không tụ)<input id="rC" inputmode="decimal" value="0"></label></div>
+      <div class="out" id="rOut"></div></form>
+
+    <form class="calc" id="cZen"><h3>Ổn áp Zener</h3>
+      <div class="row"><label>V<sub>in</sub> (V)<input id="zV" inputmode="decimal" value="15"></label><label>V<sub>Z</sub> (V)<input id="zZ" inputmode="decimal" value="10"></label></div>
+      <div class="row"><label>R<sub>s</sub> (kΩ)<input id="zS" inputmode="decimal" value="0.25"></label><label>R<sub>L</sub> (kΩ)<input id="zL" inputmode="decimal" value="1"></label></div>
+      <div class="out" id="zOut"></div></form>
+
+    <form class="calc" id="cBjt"><h3>BJT phân cực cơ bản</h3>
+      <div class="row"><label>V<sub>BB</sub> (V)<input id="bB" inputmode="decimal" value="3"></label><label>R<sub>B</sub> (kΩ)<input id="bRB" inputmode="decimal" value="230"></label><label>β<input id="bBeta" inputmode="decimal" value="200"></label></div>
+      <div class="row"><label>V<sub>CC</sub> (V)<input id="bC" inputmode="decimal" value="10"></label><label>R<sub>C</sub> (kΩ)<input id="bRC" inputmode="decimal" value="2"></label></div>
+      <div class="out" id="bOut"></div></form>
+
+    <form class="calc" id="cFet"><h3>FET</h3>
+      <div class="row"><label>Loại<select id="fT"><option value="j">JFET kênh N</option><option value="m">E-MOSFET kênh N</option></select></label><label><span id="fAl">I<sub>DSS</sub> (mA)</span><input id="fA" inputmode="decimal" value="10"></label></div>
+      <div class="row"><label><span id="fBl">V<sub>P</sub> (V)</span><input id="fB" inputmode="decimal" value="-4"></label><label>V<sub>GS</sub> (V)<input id="fG" inputmode="decimal" value="-2"></label></div>
+      <div class="out" id="fOut"></div></form>
+  </div>
+</section>
+
+<section class="band" id="baion">
+  <h2><span class="n">✎</span>Bài ôn tập</h2>
+  <p class="lead">Gõ đáp số (chỉ số, đúng đơn vị ghi trong ngoặc), sai lệch 2% vẫn tính đúng. <span id="score"></span></p>
+  <div id="qs"></div>
+</section>
+</main>
+<footer class="band">Làm cho Ken ôn thi KTĐT 17/12/2026. Công thức theo các buổi học, chưa đối chiếu giáo trình PTIT: nếu slide của thầy ghi khác thì theo slide.</footer>
+
+<script src="calc.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const num = id => { const v = $(id).value.trim().replace(',', '.'); return v === '' ? null : Number(v); };
+  const f = (x, d = 2) => Number.isFinite(x) ? (+x.toFixed(d)).toLocaleString('vi-VN') : '—';
+  const bad = '<span class="big">—</span>Nhập số hợp lệ nha ní';
+
+  // --- Ôm ---
+  function runOhm() {
+    const V = num('oV'), I = num('oI'), R = num('oR');
+    const nulls = [V, I, R].filter(x => x == null).length;
+    if (nulls !== 1 || [V, I, R].some(x => x != null && isNaN(x))) { $('oOut').innerHTML = '<span class="big">—</span>Để trống đúng 1 ô'; return; }
+    const r = ohm(V, I, R);
+    $('oOut').innerHTML = V == null ? `<span class="big">V = ${f(r.V)} V</span>${f(I)} mA × ${f(R)} kΩ`
+      : I == null ? `<span class="big">I = ${f(r.I, 3)} mA</span>${f(V)} V / ${f(R)} kΩ`
+      : `<span class="big">R = ${f(r.R, 3)} kΩ</span>${f(V)} V / ${f(I)} mA`;
+  }
+
+  // --- Vạch màu ---
+  const colors = [['Đen','#000'],['Nâu','#7b3f00'],['Đỏ','#e00'],['Cam','#f80'],['Vàng','#fd0'],['Lục','#0a0'],['Lam','#06f'],['Tím','#80f'],['Xám','#888'],['Trắng','#fff']];
+  const muls = colors.map((c, i) => [c[0], 10 ** i]).concat([['Vàng kim', 0.1], ['Bạc', 0.01]]);
+  $('k1').innerHTML = $('k2').innerHTML = colors.map((c, i) => `<option value="${i}">${c[0]} (${i})</option>`).join('');
+  $('k3').innerHTML = muls.map((m, i) => `<option value="${i}">${m[0]} (×${m[1].toLocaleString('vi-VN')})</option>`).join('');
+  $('k1').value = 2; $('k2').value = 2; $('k3').value = 1;
+  function runCol() {
+    const a = +$('k1').value, b = +$('k2').value, m = muls[+$('k3').value];
+    const ohms = colorCode(a, b, m[1]);
+    const txt = ohms >= 1e6 ? f(ohms / 1e6) + ' MΩ' : ohms >= 1e3 ? f(ohms / 1e3) + ' kΩ' : f(ohms) + ' Ω';
+    $('kOut').innerHTML = `<span class="big">${txt}</span><span class="sw" style="background:${colors[a][1]}"></span><span class="sw" style="background:${colors[b][1]}"></span>${a}${b} × ${m[1].toLocaleString('vi-VN')} = ${f(ohms)} Ω`;
+  }
+
+  // --- Chỉnh lưu ---
+  function runRec() {
+    const t = $('rT').value, V = num('rV'), F = num('rF'), R = num('rR'), C = num('rC') || 0;
+    if ([V, F, R].some(x => x == null || isNaN(x) || x <= 0)) { $('rOut').innerHTML = bad; return; }
+    const r = rectifier(t, V, F, R, C), drop = t === 'bridge' ? '1,4' : '0,7';
+    $('rOut').innerHTML = `<span class="big">V<sub>DC</sub> ≈ ${f(r.Vdc)} V</span>`
+      + `V<sub>p</sub> = ${f(V)} × 1,414 = ${f(r.Vp)} V<br>V<sub>p(ra)</sub> = ${f(r.Vp)} − ${drop} = ${f(r.Vpo)} V<br>`
+      + (C ? `V<sub>r</sub> = ${f(r.Vpo)} / (${r.fr} × ${f(R * 1000, 0)}Ω × ${f(C)}µF) = ${f(r.Vr, 3)} V<br>V<sub>DC</sub> = ${f(r.Vpo)} − ${f(r.Vr / 2, 3)}`
+           : `Không tụ: × ${t === 'bridge' ? '2/π' : '1/π'} · tần số ra ${r.fr} Hz`);
+  }
+
+  // --- Zener ---
+  function runZen() {
+    const V = num('zV'), Z = num('zZ'), S = num('zS'), L = num('zL');
+    if ([V, Z, S, L].some(x => x == null || isNaN(x) || x <= 0)) { $('zOut').innerHTML = bad; return; }
+    const r = zener(V, Z, S, L);
+    $('zOut').innerHTML = `<span class="big">V<sub>ra</sub> = ${f(r.Vout)} V</span>I<sub>s</sub> = ${f(r.Is, 3)} mA · I<sub>L</sub> = ${f(r.IL, 3)} mA · I<sub>Z</sub> = ${f(r.Iz, 3)} mA<br>`
+      + (r.on ? `Zener dẫn, P<sub>Z</sub> = ${f(r.Pz)} mW` : `I<sub>Z</sub> ≤ 0 → Zener TẮT, chia áp: ${f(V)} × ${f(L)} / (${f(S)} + ${f(L)})`);
+  }
+
+  // --- BJT ---
+  function runBjt() {
+    const B = num('bB'), RB = num('bRB'), be = num('bBeta'), C = num('bC'), RC = num('bRC');
+    if ([B, RB, be, C, RC].some(x => x == null || isNaN(x) || x < 0) || !RB || !RC) { $('bOut').innerHTML = bad; return; }
+    const r = bjt(B, RB, be, C, RC);
+    $('bOut').innerHTML = `<span class="big">${r.region} · V<sub>CE</sub> = ${f(r.VCE)} V</span>`
+      + `I<sub>B</sub> = ${f(r.IB * 1000, 2)} µA · muốn β·I<sub>B</sub> = ${f(r.want, 3)} mA<br>trần ≈ (${f(C)} − 0,2)/${f(RC)} = ${f(r.sat, 3)} mA → I<sub>C</sub> = ${f(r.IC, 3)} mA`;
+  }
+
+  // --- FET ---
+  function runFet() {
+    const j = $('fT').value === 'j';
+    $('fAl').innerHTML = j ? 'I<sub>DSS</sub> (mA)' : 'k (mA/V²)';
+    $('fBl').innerHTML = j ? 'V<sub>P</sub> (V)' : 'V<sub>T</sub> (V)';
+    const A = num('fA'), B = num('fB'), G = num('fG');
+    if ([A, B, G].some(x => x == null || isNaN(x)) || (j && B >= 0)) { $('fOut').innerHTML = j && B >= 0 ? '<span class="big">—</span>JFET kênh N có V<sub>P</sub> âm nha' : bad; return; }
+    const I = j ? jfet(A, B, G) : emosfet(A, B, G);
+    $('fOut').innerHTML = `<span class="big">I<sub>D</sub> = ${f(I, 3)} mA</span>`
+      + (j ? (G <= B ? 'V<sub>GS</sub> ≤ V<sub>P</sub> → thắt hoàn toàn' : `${f(A)} × (1 − (${f(G)})/(${f(B)}))² = ${f(A)} × ${f((1 - G / B) ** 2, 4)}`)
+           : (G <= B ? 'V<sub>GS</sub> ≤ V<sub>T</sub> → tắt' : `${f(A)} × (${f(G)} − ${f(B)})²`));
+  }
+
+  const calcs = { cOhm: runOhm, cCol: runCol, cRec: runRec, cZen: runZen, cBjt: runBjt, cFet: runFet };
+  for (const [id, fn] of Object.entries(calcs)) {
+    $(id).addEventListener('input', fn);
+    $(id).addEventListener('submit', e => e.preventDefault());
+    fn();
+  }
+
+  // --- Bài ôn: [chủ đề, đề, đáp số, đơn vị, lời giải] ---
+  const Q = [
+    ['Ôm', 'Pin 9V nối điện trở 3kΩ. Dòng điện bao nhiêu?', 3, 'mA', 'I = 9V / 3kΩ = 3 mA'],
+    ['Vạch màu', 'Điện trở vạch vàng – tím – đỏ – vàng kim bằng bao nhiêu?', 4.7, 'kΩ', 'vàng 4, tím 7, đỏ ×100 → 47 × 100 = 4700 Ω = 4,7 kΩ'],
+    ['Diode', 'Nguồn 5V nối tiếp diode silicon và R = 1kΩ. Dòng qua mạch?', 4.3, 'mA', 'I = (5 − 0,7) / 1kΩ = 4,3 mA'],
+    ['Chỉnh lưu', 'Biến áp 15V AC, chỉnh lưu nửa kỳ, không tụ. V_DC trên tải?', 6.53, 'V', 'Vp = 15 × 1,414 = 21,21V\nVp(ra) = 21,21 − 0,7 = 20,51V\nV_DC = 20,51 / π ≈ 6,53 V'],
+    ['Chỉnh lưu', 'Biến áp 15V AC, chỉnh lưu cầu, không tụ. V_DC trên tải?', 12.61, 'V', 'Vp = 21,21V\nVp(ra) = 21,21 − 1,4 = 19,81V\nV_DC = 2 × 19,81 / π ≈ 12,61 V'],
+    ['Chỉnh lưu', 'Biến áp 9V AC, cầu, có tụ lọc rất lớn. V_DC trên tải?', 11.33, 'V', 'Có tụ lấy đỉnh: 9 × 1,414 − 1,4 ≈ 11,33 V'],
+    ['Tụ lọc', 'Cầu, 12V AC 50Hz, R = 500Ω, C = 470µF. Biên độ gợn V_r(pp)?', 0.663, 'V', 'Vp(ra) = 16,97 − 1,4 = 15,57V\nf_r = 100Hz (cầu)\nV_r = 15,57 / (100 × 500 × 470×10⁻⁶) = 15,57 / 23,5 ≈ 0,663 V'],
+    ['Tụ lọc', 'Nửa kỳ, 12V AC 50Hz, R = 500Ω, C = 470µF. V_DC trên tải?', 15.58, 'V', 'Vp(ra) = 16,97 − 0,7 = 16,27V\nV_r = 16,27 / (50 × 500 × 470×10⁻⁶) ≈ 1,385V\nV_DC = 16,27 − 0,69 ≈ 15,58 V'],
+    ['Zener', 'V_in = 20V, V_Z = 12V, R_s = 200Ω, R_L = 1kΩ. Dòng qua Zener I_Z?', 28, 'mA', 'I_s = 8V / 200Ω = 40mA\nI_L = 12V / 1kΩ = 12mA\nI_Z = 40 − 12 = 28 mA'],
+    ['Zener', 'V_in = 9V, V_Z = 5,1V, R_s = 1kΩ, R_L = 1kΩ. Điện áp trên tải?', 4.5, 'V', 'I_s = 3,9mA, I_L = 5,1mA → I_Z = −1,2mA < 0 → Zener TẮT\nChia áp: 9 × 1 / (1 + 1) = 4,5 V'],
+    ['BJT', 'V_BB = 2,7V, R_B = 100kΩ, β = 150, V_CC = 15V, R_C = 3kΩ. Tính V_CE.', 6, 'V', 'I_B = 2V / 100kΩ = 20µA\nmuốn = 150 × 20µA = 3mA; trần ≈ 14,8/3 = 4,93mA → khuếch đại\nV_CE = 15 − 3 × 3 = 6 V'],
+    ['BJT', 'V_BB = 5V, R_B = 20kΩ, β = 100, V_CC = 12V, R_C = 1kΩ. Tính I_C.', 11.8, 'mA', 'I_B = 4,3 / 20 = 0,215mA → muốn = 21,5mA\ntrần = (12 − 0,2) / 1 = 11,8mA\nmuốn > trần → bão hòa, I_C = 11,8 mA (chấp nhận ~12mA nếu bỏ 0,2V)'],
+    ['FET', 'JFET: I_DSS = 12mA, V_P = −6V, V_GS = −3V. Tính I_D.', 3, 'mA', 'I_D = 12 × (1 − (−3)/(−6))² = 12 × 0,25 = 3 mA'],
+    ['FET', 'E-MOSFET: k = 0,4mA/V², V_T = 2V, V_GS = 5V. Tính I_D.', 3.6, 'mA', 'V_GS > V_T → dẫn\nI_D = 0,4 × (5 − 2)² = 3,6 mA'],
+  ];
+  const done = new Set();
+  $('qs').innerHTML = Q.map((q, i) => `<div class="q"><span class="tag">Bài ${i + 1} · ${q[0]}</span><div>${q[1]}</div>
+    <div class="ans"><input id="a${i}" inputmode="decimal" aria-label="Đáp số bài ${i + 1}"> <span>${q[3]}</span>
+    <button type="button" data-c="${i}">Chấm</button><button type="button" class="ghost" data-s="${i}">Xem lời giải</button><span id="r${i}" role="status"></span></div>
+    <div class="sol" id="s${i}" hidden>${q[4]}</div></div>`).join('');
+  $('qs').addEventListener('click', e => {
+    const c = e.target.dataset.c, s = e.target.dataset.s;
+    if (s != null) { $('s' + s).hidden = !$('s' + s).hidden; return; }
+    if (c == null) return;
+    const v = Number($('a' + c).value.trim().replace(',', '.')), ans = Q[c][2];
+    const ok = $('a' + c).value.trim() !== '' && Math.abs(v - ans) <= Math.abs(ans) * 0.02 + 0.01;
+    $('r' + c).innerHTML = ok ? '<span class="ok">Đúng ✓</span>' : '<span class="no">Chưa đúng, thử lại hoặc xem lời giải</span>';
+    if (ok) done.add(c);
+    $('score').textContent = `Đã đúng ${done.size}/${Q.length} bài.`;
+  });
+  $('qs').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id?.startsWith('a')) $('qs').querySelector(`[data-c="${e.target.id.slice(1)}"]`).click(); });
+}
+</script>
+</body>
+</html>
