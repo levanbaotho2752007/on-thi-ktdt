@@ -24,3 +24,11 @@ assert(near(c.jfet(10, -4, -2), 2.5), 'JFET 2,5mA');
 assert(near(c.jfet(8, -4, -1), 4.5), 'JFET 4,5mA');
 assert(c.emosfet(0.5, 2, 1.5) === 0, 'MOSFET tắt');
 console.log('Tất cả bài kiểm thử đều đúng ✓');
+
+// Ngân hàng bài ôn: đáp số tự sinh phải khớp bài đã giải tay
+Object.assign(global, c);
+const { PROBLEMS } = require('./baion.js');
+const want = { 0: 3, 3: 4.7, 5: 330, 6: 4.3, 8: 0, 9: 33.24, 10: 12.74, 11: 6.53, 12: 12.61, 13: 5.18, 14: 100, 15: 0.663, 16: 15.58, 20: 28, 21: 10, 22: 300, 23: 4.5, 24: 4, 25: 20, 26: 6, 28: 11.8, 29: 3.4, 30: 12, 31: 3, 32: 4.5, 33: 0, 34: 3.6, 35: 0 };
+for (const [i, v] of Object.entries(want)) assert(near(PROBLEMS[i].ans, v, Math.max(0.02, v * 0.01)), `bài ${+i + 1}: ${PROBLEMS[i].ans} ≠ ${v}`);
+assert(PROBLEMS.length === 36 && PROBLEMS.every(q => q.diagram.startsWith('<svg') && q.steps.length), 'đủ 36 bài có sơ đồ và lời giải');
+console.log('Ngân hàng bài ôn khớp ✓');

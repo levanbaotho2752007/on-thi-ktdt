@@ -51,16 +51,25 @@ button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line
 .q .ans{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .q .ans input{width:140px}
 .ok{color:#0a8a3a;font-weight:700}.no{color:var(--red);font-weight:700}
-.sol{background:var(--panel);padding:10px 14px;white-space:pre-line}
+.sol{background:var(--panel);padding:10px 14px}
 table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
 .sw{display:inline-block;width:14px;height:14px;border:1px solid var(--line);vertical-align:-2px;margin-right:6px}
+.more{margin-top:14px;border:1px solid var(--line);padding:10px 14px}.more summary{cursor:pointer;font-weight:700;min-height:32px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.filters button{flex:none;background:transparent;color:var(--ink);border:1px solid var(--line)}.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sch{width:100%;max-width:440px;height:auto;display:block;color:var(--ink)}.sch .lb{font-size:13px;fill:var(--ink);stroke:none;font-family:Archivo,sans-serif}
+.qb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:16px;align-items:start}@media(max-width:760px){.qb{grid-template-columns:1fr}}
+.sol h4{margin:10px 0 4px;font-size:15px}.sol table{font-size:14px}.sol ol{margin:4px 0;padding-left:22px}.sol .fa{font-weight:800;color:var(--red);font-size:18px}
+#casioBtn{position:fixed;right:16px;bottom:16px;z-index:20;background:var(--red);color:#fff;border-radius:24px;padding:10px 20px;box-shadow:0 4px 14px #0004}
+#casio{position:fixed;right:16px;bottom:72px;z-index:20;width:min(330px,calc(100vw - 32px));background:var(--panel);border:2px solid var(--ink);border-radius:10px;padding:12px;display:grid;gap:8px;box-shadow:0 8px 30px #0005}
+#casio[hidden]{display:none}#cx{font-size:18px;text-align:right}#cy{font-size:28px;font-weight:800;text-align:right;overflow-x:auto;white-space:nowrap;color:var(--red)}
+.keys{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.keys button{padding:0;min-height:44px;width:100%}.keys .op{background:var(--mute)}.keys .eq{background:var(--red);color:#fff}#casio small{color:var(--mute);font-size:13px}
 footer{color:var(--mute);font-size:14px}
 </style>
 </head>
 <body>
 <header class="band">
   <h1>Tổng ôn Kỹ thuật Điện tử: Ngày 1–2</h1>
-  <p class="lead">Toàn bộ công thức đã học (R, C, L, diode, chỉnh lưu, tụ lọc, Zener, BJT, FET), máy tính tự giải và bài ôn có chấm điểm. Bấm vô từng khối của sơ đồ để nhảy tới phần đó.</p>
+  <p class="lead">Toàn bộ công thức đã học (R, C, L, diode, chỉnh lưu, tụ lọc, Zener, BJT, FET), máy tính Casio và 36 bài ôn có sơ đồ, lời giải từng bước. Bấm vô từng khối của sơ đồ để nhảy tới phần đó.</p>
   <div class="fig" aria-label="Sơ đồ khối nguồn DC">
     <svg viewBox="0 0 1000 170" role="img">
       <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
@@ -167,7 +176,9 @@ footer{color:var(--mute);font-size:14px}
 
 <section class="band" id="maytinh">
   <h2><span class="n">⚙</span>Máy tính</h2>
-  <p class="lead">Đơn vị: V, kΩ, mA, µF, Hz. Gõ số là ra kết quả liền, có kèm các bước để dò bài.</p>
+  <p class="lead">Máy tính kiểu Casio nằm ở nút <b>Casio</b> góc dưới bên phải, mở được ở mọi chỗ trên trang: tự nhớ công thức, tự bấm như đi thi.</p>
+  <details class="more"><summary>Máy tính theo công thức (chỉ mở để DÒ BÀI sau khi đã tự giải)</summary>
+  <p class="lead">Đơn vị: V, kΩ, mA, µF, Hz. Gõ số là ra kết quả kèm các bước.</p>
   <div class="grid" style="margin-top:16px">
     <form class="calc" id="cOhm"><h3>Định luật Ôm (để trống 1 ô)</h3>
       <div class="row"><label>V (V)<input id="oV" inputmode="decimal" value="12"></label><label>I (mA)<input id="oI" inputmode="decimal"></label><label>R (kΩ)<input id="oR" inputmode="decimal" value="4"></label></div>
@@ -197,17 +208,27 @@ footer{color:var(--mute);font-size:14px}
       <div class="row"><label><span id="fBl">V<sub>P</sub> (V)</span><input id="fB" inputmode="decimal" value="-4"></label><label>V<sub>GS</sub> (V)<input id="fG" inputmode="decimal" value="-2"></label></div>
       <div class="out" id="fOut"></div></form>
   </div>
+  </details>
 </section>
 
 <section class="band" id="baion">
   <h2><span class="n">✎</span>Bài ôn tập</h2>
-  <p class="lead">Gõ đáp số (chỉ số, đúng đơn vị ghi trong ngoặc), sai lệch 2% vẫn tính đúng. <span id="score"></span></p>
+  <p class="lead">36 bài, mỗi bài có sơ đồ mạch. Tự giải bằng máy Casio, gõ đáp số (chỉ phần số, đúng đơn vị ghi bên cạnh), lệch 2% vẫn tính đúng. Lời giải ghi rõ ý nghĩa từng dữ kiện, công thức dùng và từng bước. <b id="score"></b></p>
+  <div class="filters scroll" id="flt"></div>
   <div id="qs"></div>
 </section>
 </main>
+<button type="button" id="casioBtn" aria-expanded="false" aria-controls="casio">Casio</button>
+<div id="casio" hidden role="dialog" aria-label="Máy tính Casio">
+  <input id="cx" autocomplete="off" aria-label="Biểu thức" placeholder="Gõ phép tính">
+  <output id="cy">0</output>
+  <div class="keys" id="keys"></div>
+  <small>Gõ trực tiếp được, Enter = “=”. ×10ˣ ghi là E (vd 470E-6). Ans là kết quả lần trước.</small>
+</div>
 <footer class="band">Làm cho Ken ôn thi KTĐT 17/12/2026. Công thức theo các buổi học, chưa đối chiếu giáo trình PTIT: nếu slide của thầy ghi khác thì theo slide.</footer>
 
 <script src="calc.js"></script>
+<script src="baion.js"></script>
 <script>
 {
   const $ = id => document.getElementById(id);
@@ -288,39 +309,67 @@ footer{color:var(--mute);font-size:14px}
     fn();
   }
 
-  // --- Bài ôn: [chủ đề, đề, đáp số, đơn vị, lời giải] ---
-  const Q = [
-    ['Ôm', 'Pin 9V nối điện trở 3kΩ. Dòng điện bao nhiêu?', 3, 'mA', 'I = 9V / 3kΩ = 3 mA'],
-    ['Vạch màu', 'Điện trở vạch vàng – tím – đỏ – vàng kim bằng bao nhiêu?', 4.7, 'kΩ', 'vàng 4, tím 7, đỏ ×100 → 47 × 100 = 4700 Ω = 4,7 kΩ'],
-    ['Diode', 'Nguồn 5V nối tiếp diode silicon và R = 1kΩ. Dòng qua mạch?', 4.3, 'mA', 'I = (5 − 0,7) / 1kΩ = 4,3 mA'],
-    ['Chỉnh lưu', 'Biến áp 15V AC, chỉnh lưu nửa kỳ, không tụ. V_DC trên tải?', 6.53, 'V', 'Vp = 15 × 1,414 = 21,21V\nVp(ra) = 21,21 − 0,7 = 20,51V\nV_DC = 20,51 / π ≈ 6,53 V'],
-    ['Chỉnh lưu', 'Biến áp 15V AC, chỉnh lưu cầu, không tụ. V_DC trên tải?', 12.61, 'V', 'Vp = 21,21V\nVp(ra) = 21,21 − 1,4 = 19,81V\nV_DC = 2 × 19,81 / π ≈ 12,61 V'],
-    ['Chỉnh lưu', 'Biến áp 9V AC, cầu, có tụ lọc rất lớn. V_DC trên tải?', 11.33, 'V', 'Có tụ lấy đỉnh: 9 × 1,414 − 1,4 ≈ 11,33 V'],
-    ['Tụ lọc', 'Cầu, 12V AC 50Hz, R = 500Ω, C = 470µF. Biên độ gợn V_r(pp)?', 0.663, 'V', 'Vp(ra) = 16,97 − 1,4 = 15,57V\nf_r = 100Hz (cầu)\nV_r = 15,57 / (100 × 500 × 470×10⁻⁶) = 15,57 / 23,5 ≈ 0,663 V'],
-    ['Tụ lọc', 'Nửa kỳ, 12V AC 50Hz, R = 500Ω, C = 470µF. V_DC trên tải?', 15.58, 'V', 'Vp(ra) = 16,97 − 0,7 = 16,27V\nV_r = 16,27 / (50 × 500 × 470×10⁻⁶) ≈ 1,385V\nV_DC = 16,27 − 0,69 ≈ 15,58 V'],
-    ['Zener', 'V_in = 20V, V_Z = 12V, R_s = 200Ω, R_L = 1kΩ. Dòng qua Zener I_Z?', 28, 'mA', 'I_s = 8V / 200Ω = 40mA\nI_L = 12V / 1kΩ = 12mA\nI_Z = 40 − 12 = 28 mA'],
-    ['Zener', 'V_in = 9V, V_Z = 5,1V, R_s = 1kΩ, R_L = 1kΩ. Điện áp trên tải?', 4.5, 'V', 'I_s = 3,9mA, I_L = 5,1mA → I_Z = −1,2mA < 0 → Zener TẮT\nChia áp: 9 × 1 / (1 + 1) = 4,5 V'],
-    ['BJT', 'V_BB = 2,7V, R_B = 100kΩ, β = 150, V_CC = 15V, R_C = 3kΩ. Tính V_CE.', 6, 'V', 'I_B = 2V / 100kΩ = 20µA\nmuốn = 150 × 20µA = 3mA; trần ≈ 14,8/3 = 4,93mA → khuếch đại\nV_CE = 15 − 3 × 3 = 6 V'],
-    ['BJT', 'V_BB = 5V, R_B = 20kΩ, β = 100, V_CC = 12V, R_C = 1kΩ. Tính I_C.', 11.8, 'mA', 'I_B = 4,3 / 20 = 0,215mA → muốn = 21,5mA\ntrần = (12 − 0,2) / 1 = 11,8mA\nmuốn > trần → bão hòa, I_C = 11,8 mA (chấp nhận ~12mA nếu bỏ 0,2V)'],
-    ['FET', 'JFET: I_DSS = 12mA, V_P = −6V, V_GS = −3V. Tính I_D.', 3, 'mA', 'I_D = 12 × (1 − (−3)/(−6))² = 12 × 0,25 = 3 mA'],
-    ['FET', 'E-MOSFET: k = 0,4mA/V², V_T = 2V, V_GS = 5V. Tính I_D.', 3.6, 'mA', 'V_GS > V_T → dẫn\nI_D = 0,4 × (5 − 2)² = 3,6 mA'],
-  ];
+  // --- Bài ôn: lấy từ baion.js (PROBLEMS), lọc theo chủ đề ---
   const done = new Set();
-  $('qs').innerHTML = Q.map((q, i) => `<div class="q"><span class="tag">Bài ${i + 1} · ${q[0]}</span><div>${q[1]}</div>
-    <div class="ans"><input id="a${i}" inputmode="decimal" aria-label="Đáp số bài ${i + 1}"> <span>${q[3]}</span>
-    <button type="button" data-c="${i}">Chấm</button><button type="button" class="ghost" data-s="${i}">Xem lời giải</button><span id="r${i}" role="status"></span></div>
-    <div class="sol" id="s${i}" hidden>${q[4]}</div></div>`).join('');
+  const topics = ['Tất cả', ...new Set(PROBLEMS.map(q => q.topic))];
+  let cur = 'Tất cả';
+  $('flt').innerHTML = topics.map(t => `<button type="button" data-t="${t}" aria-pressed="${t === cur}">${t}</button>`).join('');
+  // Đổi ký hiệu V_BB, V_p(ra) thành chỉ số dưới cho dễ đọc
+  const sb = t => String(t).replace(/_([A-Za-z0-9]+(?:\(ra\)|\(pp\)|\(sat\))?)/g, '<sub>$1</sub>');
+  function renderQ() {
+    $('qs').innerHTML = PROBLEMS.map((q, i) => (cur !== 'Tất cả' && q.topic !== cur) ? '' : `<div class="q">
+      <span class="tag">Bài ${i + 1} · ${q.topic}</span>
+      <div class="qb"><div><div>${sb(q.text)}</div>
+        <div class="ans" style="margin-top:10px"><input id="a${i}" inputmode="decimal" aria-label="Đáp số bài ${i + 1}"> <span>${q.unit}</span>
+        <button type="button" data-c="${i}">Chấm</button><button type="button" class="ghost" data-s="${i}">Xem lời giải</button><span id="r${i}" role="status">${done.has(String(i)) ? '<span class="ok">Đúng ✓</span>' : ''}</span></div></div>
+        ${q.diagram}</div>
+      <div class="sol" id="s${i}" hidden>
+        <h4>1. Dữ kiện và ý nghĩa</h4><table>${q.given.map(g => `<tr><td><b>${sb(g[0])}</b></td><td style="white-space:nowrap">${g[1]}</td><td>${sb(g[2])}</td></tr>`).join('')}</table>
+        <h4>2. Công thức dùng</h4><div>${q.formula.map(x => `<div class="f" style="margin:4px 0">${sb(x)}</div>`).join('')}</div>
+        <h4>3. Các bước</h4><ol>${q.steps.map(x => `<li>${sb(x)}</li>`).join('')}</ol>
+        <div class="fa">Đáp số: ${fm(q.ans, 3)} ${q.unit}</div></div></div>`).join('');
+  }
+  renderQ();
+  $('flt').addEventListener('click', e => { const t = e.target.dataset.t; if (!t) return; cur = t;
+    $('flt').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t)); renderQ(); });
   $('qs').addEventListener('click', e => {
     const c = e.target.dataset.c, s = e.target.dataset.s;
-    if (s != null) { $('s' + s).hidden = !$('s' + s).hidden; return; }
+    if (s != null) { $('s' + s).hidden = !$('s' + s).hidden; e.target.textContent = $('s' + s).hidden ? 'Xem lời giải' : 'Ẩn lời giải'; return; }
     if (c == null) return;
-    const v = Number($('a' + c).value.trim().replace(',', '.')), ans = Q[c][2];
-    const ok = $('a' + c).value.trim() !== '' && Math.abs(v - ans) <= Math.abs(ans) * 0.02 + 0.01;
+    const raw = $('a' + c).value.trim().replace(',', '.'), v = Number(raw), ans = PROBLEMS[c].ans;
+    const ok = raw !== '' && Math.abs(v - ans) <= Math.abs(ans) * 0.02 + 0.01;
     $('r' + c).innerHTML = ok ? '<span class="ok">Đúng ✓</span>' : '<span class="no">Chưa đúng, thử lại hoặc xem lời giải</span>';
     if (ok) done.add(c);
-    $('score').textContent = `Đã đúng ${done.size}/${Q.length} bài.`;
+    $('score').textContent = `Đã đúng ${done.size}/${PROBLEMS.length} bài.`;
   });
   $('qs').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id?.startsWith('a')) $('qs').querySelector(`[data-c="${e.target.id.slice(1)}"]`).click(); });
+
+  // --- Máy tính Casio ---
+  let ans = 0;
+  const KEYS = [['7'], ['8'], ['9'], ['DEL', 'op'], ['AC', 'op'], ['4'], ['5'], ['6'], ['×', 'op'], ['÷', 'op'], ['1'], ['2'], ['3'], ['+', 'op'], ['−', 'op'],
+    ['0'], [','], ['E', 'op'], ['Ans', 'op'], ['=', 'eq'], ['('], [')'], ['x²', 'op'], ['√', 'op'], ['π', 'op']];
+  $('keys').innerHTML = KEYS.map(([k, c]) => `<button type="button" class="${c || ''}" data-k="${k}">${k === 'E' ? '×10ˣ' : k}</button>`).join('');
+  // Đổi biểu thức kiểu Casio sang JS, chỉ cho phép số, phép toán, ngoặc, π, √ (không chạy được code lạ)
+  function evalExpr(t) {
+    let e = t.replace(/,/g, '.').replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/\^/g, '**').replace(/²/g, '**2')
+      .replace(/Ans/g, `(${ans})`).replace(/π/g, '(Math.PI)').replace(/√/g, 'Math.sqrt').replace(/(\d|\))\s*E\s*/g, '$1*10**');
+    if (e.replace(/Math\.PI|Math\.sqrt/g, '').replace(/[0-9.+\-*/()\se]/g, '') !== '') throw 0;
+    const v = Function('"use strict";return (' + e + ')')();
+    if (!Number.isFinite(v)) throw 0;
+    return v;
+  }
+  const show = v => (Math.abs(v) >= 1e10 || (v !== 0 && Math.abs(v) < 1e-4)) ? v.toExponential(6).replace('.', ',') : (+v.toPrecision(10)).toLocaleString('vi-VN', { maximumFractionDigits: 10 });
+  function press(k) {
+    const x = $('cx');
+    if (k === 'AC') { x.value = ''; $('cy').textContent = '0'; return; }
+    if (k === 'DEL') { x.value = x.value.slice(0, -1); return; }
+    if (k === '=') { try { ans = evalExpr(x.value); $('cy').textContent = show(ans); } catch { $('cy').textContent = 'Syntax ERROR'; } return; }
+    x.value += k === 'x²' ? '²' : k === '√' ? '√(' : k;
+  }
+  $('keys').addEventListener('click', e => { const k = e.target.dataset.k; if (k) press(k); });
+  $('cx').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); press('='); } });
+  $('casioBtn').addEventListener('click', () => { const h = !$('casio').hidden; $('casio').hidden = h; $('casioBtn').setAttribute('aria-expanded', !h); $('casioBtn').textContent = h ? 'Casio' : 'Đóng'; if (!h) $('cx').focus(); });
+
 }
 </script>
 </body>
