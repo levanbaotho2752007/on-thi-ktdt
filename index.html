@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tổng ôn KT Điện tử</title>
+<title>Ôn thi HK1 của Ken</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <style>
@@ -64,13 +64,44 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 #casio[hidden]{display:none}#cx{font-size:18px;text-align:right}#cy{font-size:28px;font-weight:800;text-align:right;overflow-x:auto;white-space:nowrap;color:var(--red)}
 .keys{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.keys button{padding:0;min-height:44px;width:100%}.keys .op{background:var(--mute)}.keys .eq{background:var(--red);color:#fff}#casio small{color:var(--mute);font-size:13px}
 pre.code{font:14px/1.5 ui-monospace,Consolas,monospace;white-space:pre;margin:8px 0}
+/* Thanh chọn môn + panel từng môn */
+nav.tabs{position:sticky;top:0;z-index:6;background:var(--ink)}nav.tabs a{color:var(--bg)}nav.tabs a[aria-current=page]{background:var(--red);color:#fff}
+nav.tabs a:hover,nav.tabs a:focus-visible{background:#444;outline-color:var(--red)}
+#p-ktdt nav.scroll{position:static}
+.mh h1{margin-bottom:6px}.examline b{color:var(--red)}
+/* Lịch học chi tiết */
+.lt{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.lt span{border:1px solid var(--line);padding:6px 10px;font-size:14px}.lt b{color:var(--red)}
+.day{border-top:2px solid var(--ink);margin-top:18px;padding-top:6px}.day.today{border-top-color:var(--red)}.day h3{margin:0 0 6px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.day.today h3::after{content:"HÔM NAY";color:#fff;background:var(--red);font-size:12px;padding:1px 6px}
+.ca{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 14px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ca .who{font-weight:700;font-size:14px}.ca .who i{display:block;font-style:normal;font-weight:400;color:var(--mute)}
+.ca .ph{font-weight:700}.ca dl{margin:4px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;font-size:15px}.ca dt{color:var(--mute)}.ca dd{margin:0}
+.ca.done .ph::before{content:"✓ ";color:#0a8a3a}.ca.thi .ph{color:var(--red)}
+.mtag{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:0}
+@media(max-width:600px){.ca{grid-template-columns:1fr}}
 footer{color:var(--mute);font-size:14px}
 </style>
 </head>
 <body>
+<nav class="tabs scroll" aria-label="Chọn môn"><a href="#p-tong">Hôm nay</a><a href="#p-ktdt">KTĐT</a><a href="#p-ktct">KTCT</a><a href="#p-tt">Thuyết trình</a><a href="#p-toan">Toán KT</a><a href="#p-matlab">MATLAB</a><a href="#p-cpp">C++</a><a href="#p-triet">Triết</a></nav>
+<main>
+<div class="panel" id="p-tong">
+<div class="band mh"><h1>Ôn thi HK1 của Ken</h1><p class="lead">Chọn môn ở thanh trên để xem lịch và nội dung ôn riêng từng môn. Tab này gom lịch tất cả các môn.</p></div>
+<section class="band" id="lich">
+  <h2><span class="n">L</span>Lịch học chi tiết từng ca</h2>
+  <p class="lead">Từ 05/12 tới 15/01, mỗi ca có phần học, kiến thức cần nắm, bài tập và câu tự kiểm tra. Ca có ✓ là đã xong; mỗi tối 22:41 lịch tự cập nhật theo buổi học thật. Giống hệt tab "Chi tiết từng ca" trong bảng tính.</p>
+  <div class="lt" id="thiList"></div>
+  <div class="filters" id="lichFlt"></div>
+  <button type="button" class="ghost" id="toToday">Nhảy tới hôm nay</button>
+  <div id="lichDays"></div>
+</section>
+</div>
+
+<div class="panel" id="p-ktdt" hidden>
 <header class="band">
   <h1>Tổng ôn Kỹ thuật Điện tử: Ngày 1–2</h1>
   <p class="lead">Toàn bộ công thức đã học (R, C, L, diode, chỉnh lưu, tụ lọc, Zener, BJT, FET), máy tính Casio và 36 bài ôn có sơ đồ, lời giải từng bước. Bấm vô từng khối của sơ đồ để nhảy tới phần đó.</p>
+  <p class="lead examline" data-mon="KTĐT" style="margin-top:6px"></p>
   <div class="fig" aria-label="Sơ đồ khối nguồn DC">
     <svg viewBox="0 0 1000 170" role="img">
       <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
@@ -101,13 +132,11 @@ footer{color:var(--mute);font-size:14px}
     </svg>
   </div>
 </header>
-
 <nav class="scroll" aria-label="Mục lục">
   <a href="#ngay1">1 · R C L</a><a href="#diode">2 · Diode</a><a href="#chinhluu">3 · Chỉnh lưu</a><a href="#loc">4 · Tụ lọc</a>
-  <a href="#zener">5 · Zener</a><a href="#bjt">6 · BJT</a><a href="#fet">7 · FET</a><a href="#bay">Bẫy</a><a href="#matlab">MATLAB</a><a href="#maytinh">Máy tính</a><a href="#baion">Bài ôn</a>
+  <a href="#zener">5 · Zener</a><a href="#bjt">6 · BJT</a><a href="#fet">7 · FET</a><a href="#bay">Bẫy</a><a href="#maytinh">Máy tính</a><a href="#baion">Bài ôn</a>
 </nav>
-
-<main>
+<section class="band"><h2><span class="n">L</span>Lịch ôn KTĐT từng ca</h2><div class="lichMon" data-mon="KTĐT"></div></section>
 <section class="band" id="ngay1">
   <h2><span class="n">1</span>Linh kiện thụ động: R, C, L</h2>
   <div class="f"><b>V = I × R</b><small>Định luật Ôm. Mẹo đơn vị: mA × kΩ = V</small></div>
@@ -175,6 +204,70 @@ footer{color:var(--mute);font-size:14px}
   <div class="f trap">Quên ghi đơn vị: 0,043 mA = 43 µA.</div>
 </section>
 
+<section class="band" id="maytinh">
+  <h2><span class="n">⚙</span>Máy tính</h2>
+  <p class="lead">Máy tính kiểu Casio nằm ở nút <b>Casio</b> góc dưới bên phải, mở được ở mọi chỗ trên trang: tự nhớ công thức, tự bấm như đi thi.</p>
+  <details class="more"><summary>Máy tính theo công thức (chỉ mở để DÒ BÀI sau khi đã tự giải)</summary>
+  <p class="lead">Đơn vị: V, kΩ, mA, µF, Hz. Gõ số là ra kết quả kèm các bước.</p>
+  <div class="grid" style="margin-top:16px">
+    <form class="calc" id="cOhm"><h3>Định luật Ôm (để trống 1 ô)</h3>
+      <div class="row"><label>V (V)<input id="oV" inputmode="decimal" value="12"></label><label>I (mA)<input id="oI" inputmode="decimal"></label><label>R (kΩ)<input id="oR" inputmode="decimal" value="4"></label></div>
+      <div class="out" id="oOut"></div></form>
+
+    <form class="calc" id="cCol"><h3>Đọc vạch màu điện trở</h3>
+      <div class="row"><label>Vạch 1<select id="k1"></select></label><label>Vạch 2<select id="k2"></select></label><label>Vạch 3 (nhân)<select id="k3"></select></label></div>
+      <div class="out" id="kOut"></div></form>
+
+    <form class="calc" id="cRec"><h3>Chỉnh lưu + tụ lọc</h3>
+      <div class="row"><label>Kiểu<select id="rT"><option value="bridge">Cầu</option><option value="half">Nửa kỳ</option></select></label><label>V<sub>rms</sub> (V)<input id="rV" inputmode="decimal" value="12"></label><label>f (Hz)<input id="rF" inputmode="decimal" value="50"></label></div>
+      <div class="row"><label>R tải (kΩ)<input id="rR" inputmode="decimal" value="1"></label><label>C (µF, 0 = không tụ)<input id="rC" inputmode="decimal" value="0"></label></div>
+      <div class="out" id="rOut"></div></form>
+
+    <form class="calc" id="cZen"><h3>Ổn áp Zener</h3>
+      <div class="row"><label>V<sub>in</sub> (V)<input id="zV" inputmode="decimal" value="15"></label><label>V<sub>Z</sub> (V)<input id="zZ" inputmode="decimal" value="10"></label></div>
+      <div class="row"><label>R<sub>s</sub> (kΩ)<input id="zS" inputmode="decimal" value="0.25"></label><label>R<sub>L</sub> (kΩ)<input id="zL" inputmode="decimal" value="1"></label></div>
+      <div class="out" id="zOut"></div></form>
+
+    <form class="calc" id="cBjt"><h3>BJT phân cực cơ bản</h3>
+      <div class="row"><label>V<sub>BB</sub> (V)<input id="bB" inputmode="decimal" value="3"></label><label>R<sub>B</sub> (kΩ)<input id="bRB" inputmode="decimal" value="230"></label><label>β<input id="bBeta" inputmode="decimal" value="200"></label></div>
+      <div class="row"><label>V<sub>CC</sub> (V)<input id="bC" inputmode="decimal" value="10"></label><label>R<sub>C</sub> (kΩ)<input id="bRC" inputmode="decimal" value="2"></label></div>
+      <div class="out" id="bOut"></div></form>
+
+    <form class="calc" id="cFet"><h3>FET</h3>
+      <div class="row"><label>Loại<select id="fT"><option value="j">JFET kênh N</option><option value="m">E-MOSFET kênh N</option></select></label><label><span id="fAl">I<sub>DSS</sub> (mA)</span><input id="fA" inputmode="decimal" value="10"></label></div>
+      <div class="row"><label><span id="fBl">V<sub>P</sub> (V)</span><input id="fB" inputmode="decimal" value="-4"></label><label>V<sub>GS</sub> (V)<input id="fG" inputmode="decimal" value="-2"></label></div>
+      <div class="out" id="fOut"></div></form>
+  </div>
+  </details>
+</section>
+
+<section class="band" id="baion">
+  <h2><span class="n">✎</span>Bài ôn tập</h2>
+  <p class="lead">36 bài, mỗi bài có sơ đồ mạch. Tự giải bằng máy Casio, gõ đáp số (chỉ phần số, đúng đơn vị ghi bên cạnh), lệch 2% vẫn tính đúng. Lời giải ghi rõ ý nghĩa từng dữ kiện, công thức dùng và từng bước. <b id="score"></b></p>
+  <div class="filters scroll" id="flt"></div>
+  <div id="qs"></div>
+</section>
+</div>
+
+<div class="panel" id="p-ktct" hidden>
+<div class="band mh"><h1>Kinh tế chính trị Mác–Lênin</h1><p class="lead examline" data-mon="KTCT"></p></div>
+<section class="band"><h2><span class="n">L</span>Lịch ôn KTCT từng ca</h2><div class="lichMon" data-mon="KTCT"></div></section>
+</div>
+
+<div class="panel" id="p-tt" hidden>
+<div class="band mh"><h1>Kỹ năng thuyết trình</h1><p class="lead examline" data-mon="Thuyết trình"></p></div>
+<section class="band"><h2><span class="n">L</span>Lịch ôn Thuyết trình từng ca</h2><div class="lichMon" data-mon="Thuyết trình"></div></section>
+<section class="band"><p class="lead">Ken xác nhận môn này không cần ôn.</p></section>
+</div>
+
+<div class="panel" id="p-toan" hidden>
+<div class="band mh"><h1>Toán kỹ thuật</h1><p class="lead examline" data-mon="Toán KT"></p></div>
+<section class="band"><h2><span class="n">L</span>Lịch ôn Toán KT từng ca</h2><div class="lichMon" data-mon="Toán KT"></div></section>
+</div>
+
+<div class="panel" id="p-matlab" hidden>
+<div class="band mh"><h1>Phần mềm mô phỏng (MATLAB)</h1><p class="lead examline" data-mon="MATLAB"></p></div>
+<section class="band"><h2><span class="n">L</span>Lịch ôn MATLAB từng ca</h2><div class="lichMon" data-mon="MATLAB"></div></section>
 <section class="band" id="matlab">
   <h2><span class="n">M</span>MATLAB (Phần mềm mô phỏng): học ngày 07/12</h2>
   <p class="lead">Đề thi 10 mã cùng khung, 60 phút, không tài liệu: a) tạo t, tính x v a · b) max/min, thời điểm, in kết quả · c) subplot 3 đồ thị · d) hàm + for/if đếm mẫu · e) App Designer. Đã học a, b, c.</p>
@@ -233,50 +326,17 @@ title('Gia toc');  xlabel('t (s)'); ylabel('a (m/s^2)'); grid on;</pre>
   <div class="f">Nếu đề bảo vẽ 2 đồ thị nằm CẠNH NHAU theo chiều ngang, lệnh subplot cho ô bên phải viết sao?</div>
   <div class="f">Làm lại trọn a, b, c cho đề 01: x = 3sin(2t) + 2cos(3t), t từ 0 đến 10 s, bước 0,01 s, không nhìn khung.<small>Dò: x min = −4.7553 m tại t = 5.34 s</small></div>
 </section>
+</div>
 
-<section class="band" id="maytinh">
-  <h2><span class="n">⚙</span>Máy tính</h2>
-  <p class="lead">Máy tính kiểu Casio nằm ở nút <b>Casio</b> góc dưới bên phải, mở được ở mọi chỗ trên trang: tự nhớ công thức, tự bấm như đi thi.</p>
-  <details class="more"><summary>Máy tính theo công thức (chỉ mở để DÒ BÀI sau khi đã tự giải)</summary>
-  <p class="lead">Đơn vị: V, kΩ, mA, µF, Hz. Gõ số là ra kết quả kèm các bước.</p>
-  <div class="grid" style="margin-top:16px">
-    <form class="calc" id="cOhm"><h3>Định luật Ôm (để trống 1 ô)</h3>
-      <div class="row"><label>V (V)<input id="oV" inputmode="decimal" value="12"></label><label>I (mA)<input id="oI" inputmode="decimal"></label><label>R (kΩ)<input id="oR" inputmode="decimal" value="4"></label></div>
-      <div class="out" id="oOut"></div></form>
+<div class="panel" id="p-cpp" hidden>
+<div class="band mh"><h1>Lập trình C++</h1><p class="lead examline" data-mon="C++"></p></div>
+<section class="band"><h2><span class="n">L</span>Lịch ôn C++ từng ca</h2><div class="lichMon" data-mon="C++"></div></section>
+</div>
 
-    <form class="calc" id="cCol"><h3>Đọc vạch màu điện trở</h3>
-      <div class="row"><label>Vạch 1<select id="k1"></select></label><label>Vạch 2<select id="k2"></select></label><label>Vạch 3 (nhân)<select id="k3"></select></label></div>
-      <div class="out" id="kOut"></div></form>
-
-    <form class="calc" id="cRec"><h3>Chỉnh lưu + tụ lọc</h3>
-      <div class="row"><label>Kiểu<select id="rT"><option value="bridge">Cầu</option><option value="half">Nửa kỳ</option></select></label><label>V<sub>rms</sub> (V)<input id="rV" inputmode="decimal" value="12"></label><label>f (Hz)<input id="rF" inputmode="decimal" value="50"></label></div>
-      <div class="row"><label>R tải (kΩ)<input id="rR" inputmode="decimal" value="1"></label><label>C (µF, 0 = không tụ)<input id="rC" inputmode="decimal" value="0"></label></div>
-      <div class="out" id="rOut"></div></form>
-
-    <form class="calc" id="cZen"><h3>Ổn áp Zener</h3>
-      <div class="row"><label>V<sub>in</sub> (V)<input id="zV" inputmode="decimal" value="15"></label><label>V<sub>Z</sub> (V)<input id="zZ" inputmode="decimal" value="10"></label></div>
-      <div class="row"><label>R<sub>s</sub> (kΩ)<input id="zS" inputmode="decimal" value="0.25"></label><label>R<sub>L</sub> (kΩ)<input id="zL" inputmode="decimal" value="1"></label></div>
-      <div class="out" id="zOut"></div></form>
-
-    <form class="calc" id="cBjt"><h3>BJT phân cực cơ bản</h3>
-      <div class="row"><label>V<sub>BB</sub> (V)<input id="bB" inputmode="decimal" value="3"></label><label>R<sub>B</sub> (kΩ)<input id="bRB" inputmode="decimal" value="230"></label><label>β<input id="bBeta" inputmode="decimal" value="200"></label></div>
-      <div class="row"><label>V<sub>CC</sub> (V)<input id="bC" inputmode="decimal" value="10"></label><label>R<sub>C</sub> (kΩ)<input id="bRC" inputmode="decimal" value="2"></label></div>
-      <div class="out" id="bOut"></div></form>
-
-    <form class="calc" id="cFet"><h3>FET</h3>
-      <div class="row"><label>Loại<select id="fT"><option value="j">JFET kênh N</option><option value="m">E-MOSFET kênh N</option></select></label><label><span id="fAl">I<sub>DSS</sub> (mA)</span><input id="fA" inputmode="decimal" value="10"></label></div>
-      <div class="row"><label><span id="fBl">V<sub>P</sub> (V)</span><input id="fB" inputmode="decimal" value="-4"></label><label>V<sub>GS</sub> (V)<input id="fG" inputmode="decimal" value="-2"></label></div>
-      <div class="out" id="fOut"></div></form>
-  </div>
-  </details>
-</section>
-
-<section class="band" id="baion">
-  <h2><span class="n">✎</span>Bài ôn tập</h2>
-  <p class="lead">36 bài, mỗi bài có sơ đồ mạch. Tự giải bằng máy Casio, gõ đáp số (chỉ phần số, đúng đơn vị ghi bên cạnh), lệch 2% vẫn tính đúng. Lời giải ghi rõ ý nghĩa từng dữ kiện, công thức dùng và từng bước. <b id="score"></b></p>
-  <div class="filters scroll" id="flt"></div>
-  <div id="qs"></div>
-</section>
+<div class="panel" id="p-triet" hidden>
+<div class="band mh"><h1>Triết học Mác–Lênin</h1><p class="lead examline" data-mon="Triết"></p></div>
+<section class="band"><h2><span class="n">L</span>Lịch ôn Triết từng ca</h2><div class="lichMon" data-mon="Triết"></div></section>
+</div>
 </main>
 <button type="button" id="casioBtn" aria-expanded="false" aria-controls="casio">Casio</button>
 <div id="casio" hidden role="dialog" aria-label="Máy tính Casio">
@@ -287,6 +347,78 @@ title('Gia toc');  xlabel('t (s)'); ylabel('a (m/s^2)'); grid on;</pre>
 </div>
 <footer class="band">Làm cho Ken ôn thi KTĐT 17/12/2026. Công thức theo các buổi học, chưa đối chiếu giáo trình PTIT: nếu slide của thầy ghi khác thì theo slide.</footer>
 
+<script src="lich.js"></script>
+<script>
+// Vẽ lịch học (từ lich.js) + chuyển tab từng môn
+(() => {
+  const $ = id => document.getElementById(id);
+  const MAU = { 'KTĐT': '#f0582b', 'KTCT': '#c2335f', 'Toán KT': '#2f6fdb', 'MATLAB': '#0d9a9c', 'C++': '#7a4fd6', 'Triết': '#d38f00', 'Thi': '#e4002b', 'Bù / nghỉ': '#999' };
+  // Môn trong lịch → tên trong danh sách THI (để tìm dòng thi của môn)
+  const THI_CUA = { 'KTĐT': 'KT điện tử', 'KTCT': 'KTCT', 'Thuyết trình': 'Thuyết trình', 'Toán KT': 'Toán KT', 'MATLAB': 'MATLAB', 'C++': 'C++', 'Triết': 'Triết' };
+  const THU = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+  const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const now = new Date(), today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const dmy = d => d.slice(8) + '/' + d.slice(5, 7);
+  const thu = d => THU[new Date(d + 'T00:00').getDay()];
+  const conLai = d => { const c = Math.round((new Date(d + 'T00:00') - new Date(today + 'T00:00')) / 864e5); return c < 0 ? 'đã thi' : c === 0 ? '<b>HÔM NAY</b>' : 'còn <b>' + c + '</b> ngày'; };
+  const thiStr = ([ten, d, g]) => `${esc(ten)} · ${thu(d)} ${dmy(d)}${g ? ' ' + g : ''} · ${conLai(d)}`;
+  $('thiList').innerHTML = THI.map(t => `<span>${thiStr(t)}</span>`).join('');
+
+  // Vẽ danh sách ca (rows) vào khung el, gom theo ngày
+  function veCa(el, rows) {
+    const ngay = [...new Set(rows.map(r => r.d))];
+    el.innerHTML = ngay.map(d => `<div class="day${d === today ? ' today' : ''}" data-d="${d}"><h3>${thu(d)} ${dmy(d)}</h3>` +
+      rows.filter(r => r.d === d).map(r => `<div class="ca${r.xong ? ' done' : ''}${r.mon === 'Thi' ? ' thi' : ''}">
+        <div class="who"><i class="mtag" style="background:${MAU[r.mon]}"></i>${esc(r.mon)}<i>${esc(r.ca)}${r.gio ? ' · ' + String(r.gio).replace('.', ',') + ' h' : ''}</i></div>
+        <div><div class="ph">${esc(r.phan)}</div><dl>
+          ${r.kt && r.kt !== '—' ? `<dt>Kiến thức</dt><dd>${esc(r.kt)}</dd>` : ''}
+          ${r.bt && r.bt !== '—' ? `<dt>Bài tập</dt><dd>${esc(r.bt)}</dd>` : ''}
+          ${r.kk && r.kk !== '—' ? `<dt>Tự kiểm tra</dt><dd>${esc(r.kk)}</dd>` : ''}
+          ${r.thucte ? `<dt>Thực tế</dt><dd>${esc(r.thucte)}</dd>` : ''}</dl></div></div>`).join('') + '</div>').join('') || '<p class="lead">Chưa có ca nào.</p>';
+  }
+  // Dòng thi của từng môn: dòng "Thi" có từ khóa của môn trong phần học
+  const KHOA = { 'KTĐT': 'ĐIỆN TỬ', 'KTCT': 'KTCT', 'Thuyết trình': 'THUYẾT TRÌNH', 'Toán KT': 'TOÁN', 'MATLAB': 'MÔ PHỎNG', 'C++': 'C++', 'Triết': 'TRIẾT' };
+  const laThiCua = (r, mon) => r.mon === 'Thi' && r.phan.toUpperCase().includes(KHOA[mon]);
+
+  // Từng panel môn: dòng ngày thi + lịch riêng của môn (kèm ca thi)
+  document.querySelectorAll('.examline').forEach(el => {
+    const t = THI.find(x => x[0].startsWith(THI_CUA[el.dataset.mon]));
+    el.innerHTML = t ? 'Thi: ' + thiStr(t) : '';
+  });
+  document.querySelectorAll('.lichMon').forEach(el => {
+    const mon = el.dataset.mon;
+    veCa(el, LICH.filter(r => r.mon === mon || laThiCua(r, mon)));
+  });
+
+  // Tab Hôm nay: lịch tất cả các môn, có nút lọc
+  let loc = 'Tất cả';
+  const mons = ['Tất cả', ...new Set(LICH.map(r => r.mon))];
+  function veTong() {
+    $('lichFlt').innerHTML = mons.map(m => `<button type="button" aria-pressed="${m === loc}" data-m="${esc(m)}">${m === 'Tất cả' ? '' : `<i class="mtag" style="background:${MAU[m]}"></i>`}${esc(m)}</button>`).join('');
+    veCa($('lichDays'), LICH.filter(r => loc === 'Tất cả' || r.mon === loc));
+  }
+  $('lichFlt').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { loc = b.dataset.m; veTong(); } });
+  $('toToday').addEventListener('click', () => {
+    // Hôm nay không có ca thì nhảy tới ngày gần nhất phía sau
+    const d = [...$('lichDays').querySelectorAll('.day')].find(x => x.dataset.d >= today);
+    if (d) d.scrollIntoView();
+  });
+  veTong();
+
+  // Chuyển tab theo #hash: #p-ktdt mở panel; #diode (mục bên trong) mở panel chứa nó
+  function moTab() {
+    const id = location.hash.slice(1);
+    const t = id && document.getElementById(id);
+    const panel = (t && t.closest('.panel')) || $('p-tong');
+    document.querySelectorAll('.panel').forEach(p => p.hidden = p !== panel);
+    document.querySelectorAll('nav.tabs a').forEach(a => a.removeAttribute('aria-current'));
+    document.querySelectorAll('nav.tabs a[href="#' + panel.id + '"]').forEach(a => a.setAttribute('aria-current', 'page'));
+    if (t && t !== panel) t.scrollIntoView(); else window.scrollTo(0, 0);
+  }
+  addEventListener('hashchange', moTab);
+  moTab();
+})();
+</script>
 <script src="calc.js"></script>
 <script src="baion.js"></script>
 <script>
