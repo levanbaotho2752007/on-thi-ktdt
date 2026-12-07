@@ -32,3 +32,8 @@ const want = { 0: 3, 3: 4.7, 5: 330, 6: 4.3, 8: 0, 9: 33.24, 10: 12.74, 11: 6.53
 for (const [i, v] of Object.entries(want)) assert(near(PROBLEMS[i].ans, v, Math.max(0.02, v * 0.01)), `bài ${+i + 1}: ${PROBLEMS[i].ans} ≠ ${v}`);
 assert(PROBLEMS.length === 36 && PROBLEMS.every(q => q.diagram.startsWith('<svg') && q.steps.length), 'đủ 36 bài có sơ đồ và lời giải');
 console.log('Ngân hàng bài ôn khớp ✓');
+
+// Bộ câu Toán KT: mỗi câu có đáp án hợp lệ và lời giải
+const { TOAN } = require('./toan.js');
+assert(TOAN.length === 19 && TOAN.every(q => q.a >= 0 && q.a < q.o.length && q.sol), 'đủ 19 câu Toán có đáp án + lời giải');
+console.log('Bộ câu Toán KT hợp lệ ✓');

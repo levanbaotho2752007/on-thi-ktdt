@@ -171,10 +171,12 @@ footer{color:var(--mute);font-size:14px}
 </section>
 <section class="band" id="ngay1">
   <h2><span class="n">1</span>Linh kiện thụ động: R, C, L</h2>
-  <div class="f"><b>V = I × R</b><small>Định luật Ôm. Mẹo đơn vị: mA × kΩ = V</small></div>
+  <div class="f">Hình dung mạch điện là <b>ống nước</b>: điện áp V (Vôn) = độ cao bể nước · dòng I (Ampe) = lượng nước chảy mỗi giây · điện trở R (Ω) = đoạn ống bị bóp hẹp</div>
+  <div class="f"><b>V = I × R</b><small>Định luật Ôm. Mẹo đơn vị: mA × kΩ = V. Giữ V, tăng R thì I GIẢM (R nằm ở mẫu): 9V/3Ω = 3A, 9V/9Ω = 1A</small></div>
   <div class="f">Vạch màu 4 vạch: <b>(số1 số2) × hệ số nhân</b>, vạch 4 là sai số (vàng kim ±5%, bạc ±10%)<small>Đen 0 · Nâu 1 · Đỏ 2 · Cam 3 · Vàng 4 · Lục 5 · Lam 6 · Tím 7 · Xám 8 · Trắng 9</small></div>
   <div class="f"><b>Tụ điện C</b> (F, µF): bồn chứa nước. Chặn DC khi đã nạp đầy, cho AC qua.</div>
   <div class="f"><b>Cuộn cảm L</b> (H, mH): bánh đà. Chống thay đổi dòng: cho DC qua, cản AC cao tần.</div>
+  <div class="f">Chốt Ngày 1 một dòng: <b>R cản dòng · C chặn DC, cho AC qua · L cho DC qua, cản AC cao tần</b><small>Muốn cho DC qua mà chặn nhiễu cao tần → cuộn cảm nối tiếp trên đường dây</small></div>
   <div class="f">Tiền tố: k = 10³ · m = 10⁻³ · µ = 10⁻⁶ · n = 10⁻⁹ · p = 10⁻¹²<small>Ví dụ 100 µF = 100 × 10⁻⁶ F = 0,0001 F</small></div>
 </section>
 
@@ -234,6 +236,7 @@ footer{color:var(--mute);font-size:14px}
   <div class="f trap">Đề hỏi đỉnh mà tính trung bình: đọc kỹ chữ “đỉnh” và “DC/trung bình”.</div>
   <div class="f trap">I<sub>Z</sub> âm hoặc V<sub>CE</sub> âm là vô lý → Zener tắt / BJT bão hòa.</div>
   <div class="f trap">Quên ghi đơn vị: 0,043 mA = 43 µA.</div>
+  <div class="f trap">Tưởng R tăng thì I tăng: ngược lại, I = V/R nên R tăng thì I giảm.</div>
 </section>
 
 <section class="band" id="maytinh">
@@ -302,6 +305,76 @@ footer{color:var(--mute);font-size:14px}
 <div class="panel" id="p-toan" hidden>
 <div class="band mh"><h1>Toán kỹ thuật</h1><p class="lead examline" data-mon="Toán KT"></p></div>
 <section class="band"><h2><span class="n">L</span>Lịch ôn Toán KT từng ca</h2><div class="lichMon" data-mon="Toán KT"></div></section>
+<section class="band" id="toan-n1">
+  <h2><span class="n">1</span>Ngày 1: Hàm biến phức (Bài 1–6)</h2>
+  <p class="lead">Thi trắc nghiệm 40 câu / 80 phút, không tài liệu. Chương 1 (hàm phức + biến đổi Z) chiếm khoảng 42% đề 104. Ngày 1 lo 8 câu: 1, 4, 18, 20, 28, 31, 37, 39. Công thức là kiến thức chuẩn giải tích phức, chưa đối chiếu từng chữ với slide của thầy.</p>
+
+  <h3>Bài 1. Số phức</h3>
+  <div class="f"><b>z = x + iy</b> như tọa độ: x đi ngang (phần thực), y đi dọc (phần ảo). Luật duy nhất: <b>i² = −1</b><small>Nhân như đa thức, gặp i² đổi thành −1. Ví dụ (1 + 2i)² = 1 + 4i + 4i² = −3 + 4i</small></div>
+  <div class="f">Liên hợp: <b>z̄ = x − iy</b> (lật dấu phần ảo) · <b>(a + bi)(a − bi) = a² + b²</b>, luôn là số dương<small>(2 + i)(2 − i) = 4 + 1 = 5. Dấu gạch trên z là LIÊN HỢP, không phải “trung bình” như môn Xác suất</small></div>
+  <div class="f">Euler: <b>e^(iy) = cos y + i·sin y</b> · <b>e^z = e^x(cos y + i·sin y)</b><small>Ba giá trị phải thuộc: e^(i0) = 1 · e^(iπ/2) = i · e^(iπ) = −1. Thêm: cos(iy) = cosh y, sin(iy) = i·sinh y</small></div>
+
+  <h3>Bài 2. Hàm phức và tách u, v</h3>
+  <div class="f">Hàm phức là cái máy: bỏ z vào, ra số phức <b>f = u + iv</b> (u phần thực, v phần ảo, đều theo x, y)</div>
+  <div class="f">Quy trình: thay z = x + iy → khai triển → <b>gom phần không có i làm u, phần có i làm v</b> (bỏ chữ i)<small>z² cho u = x² − y², v = 2xy · z² + 2z cho u = x² − y² + 2x, v = 2xy + 2y</small></div>
+  <div class="f">Mẫu có i thì <b>nhân tử và mẫu với liên hợp của mẫu</b><small>1/z = (x − iy)/(x² + y²) · 1/(z − 1) = [(x−1) − iy]/[(x−1)² + y²] (câu 28 đề 104, đáp án D). Phần ảo mang dấu TRỪ</small></div>
+  <div class="f trap"><b>Mẹo phòng thi: thử bằng số.</b> Chọn điểm dễ (z = 1 + i hay 2 + i), tính thẳng f tại đó, rồi thay x, y vào từng đáp án, cái nào khớp cả u và v thì chọn. Mất khoảng 30 giây.</div>
+
+  <h3>Bài 3. Đạo hàm hàm phức</h3>
+  <div class="f">Quy tắc y hệt Giải tích: <b>(zⁿ)′ = n·zⁿ⁻¹ · (e^(az))′ = a·e^(az) · (sin az)′ = a·cos az</b>, quy tắc chuỗi, tích, thương<small>(e^(iz))′ = i·e^(iz) vì hệ số i nhảy ra ngoài</small></div>
+  <div class="f">Cách làm: <b>viết f′(z) ra giấy trước, rồi mới thay số</b><small>Câu 31: f = z − e^(πz) → f′ = 1 − π·e^(πz), tại z = i: e^(πi) = −1 nên f′(i) = 1 + π (D). Câu 37: f = ½·sin 2z → f′ = cos 2z, tại z = i: cos 2i = cosh 2 = (e² + e⁻²)/2 (B)</small></div>
+
+  <h3>Bài 4. Hàm giải tích và Cauchy–Riemann</h3>
+  <div class="f">Giải tích = “mượt”, có đạo hàm ở mọi điểm trong một vùng. Kiểm tra bằng <b>Cauchy–Riemann: u<sub>x</sub> = v<sub>y</sub> VÀ u<sub>y</sub> = −v<sub>x</sub></b><small>Phải đúng CẢ HAI. Một phương trình sai là không giải tích. Khi giải tích: f′ = u<sub>x</sub> + i·v<sub>x</sub></small></div>
+  <div class="f"><b>u<sub>x</sub></b> = đạo hàm riêng của u theo x, coi y là hằng số · <b>u<sub>y</sub></b> theo y, coi x là hằng<small>u = x² + 3xy + y² → u<sub>x</sub> = 2x + 3y, u<sub>y</sub> = 3x + 2y. v = 2xy → v<sub>x</sub> = 2y, v<sub>y</sub> = 2x. GIỮ NGUYÊN DẤU TRỪ: v = −3y → v<sub>y</sub> = −3</small></div>
+  <div class="f">Mẹo nhận diện: chỉ có z (đa thức, e^z, sin z, cos z, sinh z, tích/thương của chúng) → giải tích · có <b>z̄, |z|, Re z, Im z</b> → KHÔNG giải tích<small>Vì Re z = (z + z̄)/2, Im z = (z − z̄)/(2i), |z|² = z·z̄ đều giấu z̄ bên trong. Câu 18 đề 104: chọn z|z| (C)</small></div>
+  <div class="f">Ví dụ đúng một phương trình vẫn loại: u = y, v = x → u<sub>x</sub> = 0 = v<sub>y</sub> ✓ nhưng u<sub>y</sub> = 1 còn −v<sub>x</sub> = −1 ✗ → không giải tích.</div>
+  <div class="f">Bài toán ngược (slide ví dụ 1.14–1.15): cho u, tìm f giải tích. u = x³ − 3xy² → u<sub>x</sub> = 3x² − 3y² = v<sub>y</sub> → tích phân theo y: v = 3x²y − y³ + C → kiểm u<sub>y</sub> = −6xy = −v<sub>x</sub> ✓ → <b>f = z³ + iC</b></div>
+
+  <h3>Bài 5. Tích phân bằng nguyên hàm</h3>
+  <div class="f">f giải tích thì tích phân <b>không phụ thuộc đường đi</b>: <b>∫ từ z₁ đến z₂ f(z) dz = F(z₂) − F(z₁)</b><small>Như leo lầu 1 lên lầu 5: đi thang bộ hay thang máy thì chênh độ cao vẫn vậy. Chữ “parabol”, “đoạn thẳng” trong đề chỉ để đánh lạc hướng</small></div>
+  <div class="f">Câu 4 đề 104: ∫ 5z dz từ O đến 1 + i → F = 5z²/2 → 5(1 + i)²/2 = 5·2i/2 = <b>5i</b> (D)<small>Nhớ sẵn: (1 + i)² = 2i · (1 + i)³ = −2 + 2i</small></div>
+
+  <h3>Bài 6. Công thức tích phân Cauchy: “cọc trong ao”</h3>
+  <div class="f">∮ với C: |z − c| = r là đi một vòng quanh <b>cái ao</b> tâm c, bán kính r. <b>Cọc</b> là điểm làm mẫu bằng 0.</div>
+  <table>
+    <thead><tr><th>Bước</th><th>Làm gì</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Tìm cọc z = a (mẫu bằng 0). Mẫu kiểu z² + 4 thì phân tích (z − 2i)(z + 2i)</td></tr>
+      <tr><td>2</td><td>Đo khoảng cách cọc tới tâm ao, so với bán kính. <b>Ngoài ao → đáp án 0</b>, dừng</td></tr>
+      <tr><td>3a</td><td>Mẫu <b>(z − a)</b> mũ 1: <b>∮ f/(z − a) dz = 2πi·f(a)</b> (thay z = a vào phần còn lại)</td></tr>
+      <tr><td>3b</td><td>Mẫu <b>(z − a)²</b>: <b>∮ f/(z − a)² dz = 2πi·f′(a)</b> (đạo hàm trước, rồi mới thay)</td></tr>
+    </tbody>
+  </table>
+  <div class="f">Tổng quát: ∮ f/(z − a)<sup>n+1</sup> dz = 2πi·f<sup>(n)</sup>(a)/n! · Nền: ∮ 1/(z − a) dz = 2πi, ∮ (z − a)ⁿ dz = 0 với n ≠ −1<small>Trong ao có từ 2 cọc trở lên thì dùng thặng dư (Ngày 2)</small></div>
+  <div class="f">Câu 20 đề 104: ∮ 2z/(z + i) dz, |z| = 2 → cọc −i, cách tâm 1 &lt; 2 trong ao → 2πi·2(−i) = −4πi² = <b>4π</b> (A)</div>
+  <div class="f">Câu 1 đề 104: ∮ 1/(z² + 4)² dz, C: |z − 2i| = 1 → cọc 2i (cách tâm 0, trong) và −2i (cách tâm 4, ngoài) → f = 1/(z + 2i)², mũ 2 nên f′ = −2/(z + 2i)³, f′(2i) = −2/(4i)³ = −2/(−64i) = 1/(32i) → 2πi/(32i) = <b>π/16</b> (A)</div>
+
+  <h3>Bẫy Ken từng dính (Toán)</h3>
+  <div class="f trap">(2 + i)(2 − i) tính ra 3: quên −i² = +1. Nhân liên hợp luôn CỘNG: a² + b².</div>
+  <div class="f trap">−3z chỉ nhân dấu trừ vào phần thực: phải là −3x − 3iy.</div>
+  <div class="f trap">Đạo hàm z² ra 2z, thay z = iπ được 2iπ chứ không phải iπ: quên nhân đôi.</div>
+  <div class="f trap">v = −3y mà ghi v<sub>y</sub> = 3: mất dấu trừ → chọn nhầm “giải tích”.</div>
+  <div class="f trap">Thấy phương trình C–R thứ nhất đúng là chốt luôn: phải xét cả phương trình thứ hai.</div>
+  <div class="f trap">Chọn 0 khi cọc thật ra nằm TRONG ao: luôn hỏi “cọc cách tâm bao nhiêu, bán kính bao nhiêu?”.</div>
+  <div class="f trap">Mẫu mũ 2 mà thay thẳng f(a): phải đạo hàm f trước.</div>
+
+  <h3>19 câu luyện đã làm trong buổi học</h3>
+  <p class="lead">Bấm phương án để chấm, chấm xong hiện lời giải. Đáp án đã kiểm bằng Python. <span id="toanScore"></span></p>
+  <div class="filters" id="toanFlt"></div>
+  <div id="toanQs"></div>
+
+  <h3>8 câu đề 104 của Ngày 1 (tự làm trước, bấm mới xem lời giải)</h3>
+  <p class="lead">Lộ trình: làm lại 8 câu này không nhìn đáp án, mỗi câu dưới 3 phút. Đề ghi theo lời giảng, phương án đầy đủ xem file đề 104.</p>
+  <details class="more"><summary>Câu 1 · ∮ 1/(z² + 4)² dz, C: |z − 2i| = 1</summary><div class="f">Đáp án <b>A: π/16</b>. Cọc 2i trong ao, −2i ngoài ao. f = 1/(z + 2i)², mẫu (z − 2i)² mũ 2 → 2πi·f′(2i) = 2πi·1/(32i) = π/16.</div></details>
+  <details class="more"><summary>Câu 4 · ∫ 5z dz, C là một phần parabol nối O với 1 + i</summary><div class="f">Đáp án <b>D: 5i</b>. 5z là đa thức, giải tích → bỏ qua parabol, dùng nguyên hàm 5z²/2: 5(2i)/2 = 5i.</div></details>
+  <details class="more"><summary>Câu 18 · Hàm nào không giải tích? (các phương án: sinh z, 2z² − 1, 2z³e^(iz), z|z|)</summary><div class="f">Đáp án <b>z|z|</b> (đáp án C theo bảng đáp án đề), vì có |z|. Kiểm bằng C–R: u = x·r, v = y·r (r = √(x²+y²)) → u<sub>x</sub> = r + x²/r, v<sub>y</sub> = r + y²/r, chỉ bằng nhau khi x² = y², không đúng trên cả lân cận.</div></details>
+  <details class="more"><summary>Câu 20 · ∮ 2z/(z + i) dz, |z| = 2</summary><div class="f">Đáp án <b>A: 4π</b>. Cọc −i trong ao → 2πi·f(−i) = 2πi·(−2i) = −4πi² = 4π. Chỗ hay sai: i² = −1 làm mất dấu trừ.</div></details>
+  <details class="more"><summary>Câu 28 · Tách u, v của f(z) = 1/(z − 1)</summary><div class="f">Đáp án <b>D</b>: u = (x − 1)/[(x − 1)² + y²], v = −y/[(x − 1)² + y²]. Thử số z = 2 + i: 1/(1 + i) = ½ − ½i, chỉ D cho u = ½, v = −½.</div></details>
+  <details class="more"><summary>Câu 31 · f(z) = z − e^(πz), tính f′(i)</summary><div class="f">Đáp án <b>D: 1 + π</b>. f′ = 1 − π·e^(πz), e^(πi) = −1 → 1 + π.</div></details>
+  <details class="more"><summary>Câu 37 · f(z) = ½·sin 2z, tính f′(i)</summary><div class="f">Đáp án <b>B: (e² + e⁻²)/2</b>. f′ = cos 2z, cos(2i) = cosh 2 = (e² + e⁻²)/2 ≈ 3,762. Hệ số ½ bị hệ số 2 của quy tắc chuỗi triệt tiêu.</div></details>
+  <details class="more"><summary>Câu 39 · Tách u, v của e^z</summary><div class="f">Đáp án <b>A</b>: u = e^x·cos y, v = e^x·sin y (công thức Euler e^z = e^x(cos y + i sin y)).</div></details>
+</section>
 </div>
 
 <div class="panel" id="p-matlab" hidden>
@@ -310,6 +383,21 @@ footer{color:var(--mute);font-size:14px}
 <section class="band" id="matlab">
   <h2><span class="n">M</span>MATLAB (Phần mềm mô phỏng): học ngày 07/12</h2>
   <p class="lead">Đề thi 10 mã cùng khung, 60 phút, không tài liệu: a) tạo t, tính x v a · b) max/min, thời điểm, in kết quả · c) subplot 3 đồ thị · d) hàm + for/if đếm mẫu · e) App Designer. Đã học a, b, c.</p>
+
+  <h3>Bảng đổi nhanh Python → MATLAB</h3>
+  <table>
+    <thead><tr><th>Python</th><th>MATLAB</th><th>Ghi chú</th></tr></thead>
+    <tbody>
+      <tr><td><code># chú thích</code></td><td><code>% chú thích</code></td><td></td></tr>
+      <tr><td><code>x ** 2</code></td><td><code>x^2</code> (vectơ: <code>x.^2</code>)</td><td></td></tr>
+      <tr><td><code>math.sin, math.exp, math.pi</code></td><td><code>sin, exp, pi</code></td><td>có sẵn, khỏi import</td></tr>
+      <tr><td><code>a[0]</code></td><td><code>a(1)</code></td><td>đếm từ 1, ngoặc tròn</td></tr>
+      <tr><td><code>len(a)</code></td><td><code>length(a)</code></td><td></td></tr>
+      <tr><td><code>a, b = f()</code></td><td><code>[a, b] = f()</code></td><td>vd <code>[m, i] = max(x)</code></td></tr>
+      <tr><td><code>print(f"{x:.4f}")</code></td><td><code>fprintf('%.4f\n', x)</code></td><td><code>%.4f</code> giống <code>{:.4f}</code></td></tr>
+      <tr><td>(không có)</td><td><code>x = 5;</code></td><td>có <code>;</code> thì KHÔNG in</td></tr>
+    </tbody>
+  </table>
 
   <h3>1. Giao diện và biến</h3>
   <div class="f"><b>Command Window</b> gõ lệnh chạy liền · <b>Editor</b> viết file .m, bấm Run (F5) · <b>Workspace</b> xem các biến đang có</div>
@@ -360,9 +448,26 @@ title('Gia toc');  xlabel('t (s)'); ylabel('a (m/s^2)'); grid on;</pre>
   <div class="f trap">[xmax,i]=max(x) rồi [xmin,i]=min(x) → i bị ghi đè, in ra thời điểm của MIN. In ngay sau max hoặc đặt tên khác (j).</div>
   <div class="f trap">In biến chưa tạo (vmax) → báo lỗi Unrecognized variable. Cách gọn: fprintf(..., max(v), min(v)).</div>
   <div class="f trap">.%2f sai → %.2f (dấu chấm nằm sau %).</div>
+  <div class="f trap">Hiểu ngược dấu ;: có ; là KHÔNG in, bỏ ; mới in.</div>
+  <div class="f trap">Đề bắt tính cho cả vectơ mà lấy t(4) (một điểm): cứ để nguyên t.</div>
+  <div class="f trap">Đơn vị: thời gian s (không phải m), vận tốc m/s (ms là mili giây).</div>
+  <div class="f trap">Vẽ 3 lệnh plot liền nhau không đổi ô: vẽ đè vào CÙNG một ô. Mỗi đồ thị: subplot → plot → nhãn.</div>
+
+  <h3>Bài đã làm và đã chữa</h3>
+  <details class="more"><summary>Bài 2: t = 0:0.1:1, tính y = t²·e^(−t) cho cả vectơ, t(4) bằng mấy?</summary>
+<pre class="f code">t = 0:0.1:1;           % [0 0.1 0.2 ... 1]
+y = t.^2 .* exp(-t);   % có chấm vì 2 vectơ; e mũ thì dùng exp()
+t(4)                   % = 0.3  (t(1)=0, t(2)=0.1, t(3)=0.2)</pre></details>
+  <details class="more"><summary>Bài 3 (đề 01): x = 3sin(2t) + 2cos(3t), t từ 0 tới 10 s bước 0,01: x min và thời điểm</summary>
+<pre class="f code">t = 0:0.01:10;
+x = 3*sin(2*t) + 2*cos(3*t);
+[xmin, i] = min(x);                                % i = mẫu đầu tiên đạt min
+fprintf('x min = %.4f m tai t = %.2f s\n', xmin, t(i));
+% Kết quả (kiểm bằng Python): x min = -4.7553 m tai t = 5.34 s</pre></details>
 
   <h3>Bài tập tự làm (chưa chữa)</h3>
   <div class="f">Nếu đề bảo vẽ 2 đồ thị nằm CẠNH NHAU theo chiều ngang, lệnh subplot cho ô bên phải viết sao?</div>
+  <details class="more"><summary>Xem đáp án (tự nghĩ trước)</summary><div class="f"><b>subplot(1,2,2);</b> nghĩa là chia giấy 1 hàng, 2 cột, chỉ vào ô thứ 2 (bên phải). Ô trái là subplot(1,2,1).</div></details>
   <div class="f">Làm lại trọn a, b, c cho đề 01: x = 3sin(2t) + 2cos(3t), t từ 0 đến 10 s, bước 0,01 s, không nhìn khung.<small>Dò: x min = −4.7553 m tại t = 5.34 s</small></div>
 </section>
 </div>
@@ -610,17 +715,18 @@ title('Gia toc');  xlabel('t (s)'); ylabel('a (m/s^2)'); grid on;</pre>
 }
 </script>
 <script src="triet.js"></script>
+<script src="toan.js"></script>
 <script>
-// Bộ câu Triết: lọc theo chương, bấm phương án để chấm (chỉ chấm câu có đáp án)
-(() => {
-  const $ = id => document.getElementById(id);
+// Bộ câu trắc nghiệm (Triết, Toán KT): lọc theo nhóm, bấm phương án để chấm, có lời giải (sol) thì hiện sau khi chấm
+function quiz(DATA, id) {
+  const $ = s => document.getElementById(id + s);
   const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const nhom = ['Tất cả', ...new Set(TRIET.map(x => x.g))];
+  const nhom = ['Tất cả', ...new Set(DATA.map(x => x.g))];
   const daLam = {};  // chỉ số câu → đúng/sai
   let loc = 'Tất cả';
   function ve() {
-    $('trietFlt').innerHTML = nhom.map(g => `<button type="button" aria-pressed="${g === loc}" data-g="${esc(g)}">${esc(g)}</button>`).join('');
-    $('trietQs').innerHTML = TRIET.map((x, i) => (loc === 'Tất cả' || x.g === loc) ? `<div class="q tq" data-i="${i}">
+    $('Flt').innerHTML = nhom.map(g => `<button type="button" aria-pressed="${g === loc}" data-g="${esc(g)}">${esc(g)}</button>`).join('');
+    $('Qs').innerHTML = DATA.map((x, i) => (loc === 'Tất cả' || x.g === loc) ? `<div class="q tq" data-i="${i}">
       <span class="tag">${esc(x.g)} · ${esc(x.src)}</span><div><b>${esc(x.q)}</b></div>
       <div class="opts">${x.o.map((o, j) => `<button type="button" class="ghost" data-j="${j}">${'ABCD'[j]}. ${esc(o)}</button>`).join('')}</div>
       <div class="kq" aria-live="polite"></div></div>` : '').join('');
@@ -628,23 +734,25 @@ title('Gia toc');  xlabel('t (s)'); ylabel('a (m/s^2)'); grid on;</pre>
   }
   function diem() {
     const v = Object.values(daLam);
-    $('trietScore').textContent = v.length ? `Đã làm ${v.length}/${TRIET.length}, đúng ${v.filter(Boolean).length}.` : '';
+    $('Score').textContent = v.length ? `Đã làm ${v.length}/${DATA.length}, đúng ${v.filter(Boolean).length}.` : '';
   }
-  $('trietFlt').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { loc = b.dataset.g; ve(); } });
-  $('trietQs').addEventListener('click', e => {
+  $('Flt').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { loc = b.dataset.g; ve(); } });
+  $('Qs').addEventListener('click', e => {
     const b = e.target.closest('.opts button'); if (!b) return;
-    const box = b.closest('.tq'), i = +box.dataset.i, x = TRIET[i], j = +b.dataset.j;
+    const box = b.closest('.tq'), i = +box.dataset.i, x = DATA[i], j = +b.dataset.j;
     box.querySelectorAll('.opts button').forEach(o => o.classList.remove('chon', 'dung', 'sai'));
     const kq = box.querySelector('.kq');
     if (x.a === null) { b.classList.add('chon'); kq.innerHTML = `<span class="no">⚠ Đề thiếu phương án đúng.</span> ${esc(x.note)}`; return; }
     box.querySelectorAll('.opts button')[x.a].classList.add('dung');
     if (j !== x.a) b.classList.add('sai');
     daLam[i] = j === x.a;
-    kq.innerHTML = (j === x.a ? '<span class="ok">Đúng</span>' : `<span class="no">Sai, đáp án ${'ABCD'[x.a]}</span>`) + (x.note ? ` · ⚠ ${esc(x.note)}` : '');
+    kq.innerHTML = (j === x.a ? '<span class="ok">Đúng</span>' : `<span class="no">Sai, đáp án ${'ABCD'[x.a]}</span>`) + (x.note ? ` · ⚠ ${esc(x.note)}` : '') + (x.sol ? `<div class="sol">${esc(x.sol)}</div>` : '');
     diem();
   });
   ve();
-})();
+}
+quiz(TRIET, 'triet');
+quiz(TOAN, 'toan');
 </script>
 </body>
 </html>
