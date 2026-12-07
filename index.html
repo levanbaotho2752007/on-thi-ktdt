@@ -80,6 +80,8 @@ nav.tabs a:hover,nav.tabs a:focus-visible{background:#444;outline-color:var(--re
 .mtag{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:0}
 @media(max-width:600px){.ca{grid-template-columns:1fr}}
 footer{color:var(--mute);font-size:14px}
+/* Bộ câu Triết */
+.opts{display:grid;gap:6px}.opts button{text-align:left;font-weight:400;width:100%}.opts .chon{border-color:var(--ink)}.opts .dung{background:#0a8a3a;color:#fff;border-color:#0a8a3a}.opts .sai{background:var(--red);color:#fff;border-color:var(--red)}
 </style>
 </head>
 <body>
@@ -134,9 +136,28 @@ footer{color:var(--mute);font-size:14px}
 </header>
 <nav class="scroll" aria-label="Mục lục">
   <a href="#ngay1">1 · R C L</a><a href="#diode">2 · Diode</a><a href="#chinhluu">3 · Chỉnh lưu</a><a href="#loc">4 · Tụ lọc</a>
-  <a href="#zener">5 · Zener</a><a href="#bjt">6 · BJT</a><a href="#fet">7 · FET</a><a href="#bay">Bẫy</a><a href="#maytinh">Máy tính</a><a href="#baion">Bài ôn</a>
+  <a href="#zener">5 · Zener</a><a href="#bjt">6 · BJT</a><a href="#fet">7 · FET</a><a href="#bay">Bẫy</a><a href="#vandap">Vấn đáp</a><a href="#maytinh">Máy tính</a><a href="#baion">Bài ôn</a>
 </nav>
 <section class="band"><h2><span class="n">L</span>Lịch ôn KTĐT từng ca</h2><div class="lichMon" data-mon="KTĐT"></div></section>
+<section class="band" id="vandap">
+  <h2><span class="n">V</span>Thi vấn đáp: cách trả lời + câu hỏi luyện</h2>
+  <p class="lead">KTĐT thi vấn đáp, nên thuộc công thức thôi chưa đủ: phải NÓI ra được vì sao. Mỗi câu trả lời theo khung 4 bước, nói to 1–2 phút, có vẽ sơ đồ. Hình thức chi tiết (bốc thăm mấy câu, có bài tính không, chuẩn bị bao lâu) chưa rõ: Ken hỏi lớp hoặc thầy rồi báo lại để chỉnh.</p>
+  <div class="f"><b>Khung 4 bước:</b> 1) Định nghĩa / nó là gì → 2) Nguyên lý, vẽ sơ đồ → 3) Công thức, ý nghĩa từng đại lượng → 4) Ví dụ số hoặc ứng dụng thực tế. Không biết hết thì nói phần chắc trước, đừng im lặng.</div>
+  <p class="lead" style="margin-top:12px">Tự trả lời trước, rồi mới bấm mở dàn ý để dò. Chương 3–4 học xong mới luyện.</p>
+  <details class="more"><summary>Chương 1 · R, C, L khác nhau thế nào khi gặp điện một chiều (DC) và xoay chiều (AC)?</summary><div class="f">R cản như nhau với DC và AC · C: DC thì hở mạch (nạp đầy rồi thôi), AC thì cho qua, X_C = 1/(2πfC) giảm khi f tăng · L: DC thì như dây dẫn, AC thì cản, X_L = 2πfL tăng theo f · Ví dụ: tụ chặn DC, cho tín hiệu qua; cuộn cảm chặn nhiễu cao tần.</div></details>
+  <details class="more"><summary>Chương 2 · Vì sao diode chỉ dẫn điện một chiều?</summary><div class="f">Tiếp giáp P–N có vùng nghèo · Phân cực thuận (V_A > V_K, Si ≈ 0,7 V) làm vùng nghèo hẹp lại → dẫn · Phân cực ngược làm vùng nghèo rộng ra → chỉ có dòng rò rất nhỏ, tới khi đánh thủng · Vẽ đặc tuyến I–V để minh họa.</div></details>
+  <details class="more"><summary>Chương 2 · So sánh chỉnh lưu bán kỳ và toàn kỳ.</summary><div class="f">Bán kỳ: 1 diode, V_dc = V_m/π ≈ 0,318·V_m, gợn có tần số f · Toàn kỳ (cầu 4 diode): V_dc = 2V_m/π ≈ 0,636·V_m, gợn 2f nên dễ lọc hơn · V_m = √2·V_rms (bẫy cũ: quên nhân √2) · Cầu bị trừ 2 lần 0,7 V vì dòng đi qua 2 diode.</div></details>
+  <details class="more"><summary>Chương 2 · Tụ lọc hoạt động thế nào? Có tụ thì V_dc bằng bao nhiêu?</summary><div class="f">Diode dẫn thì tụ nạp lên đỉnh V_m · Diode tắt thì tụ xả từ từ qua tải, giữ điện áp không tụt về 0 · Nên V_dc ≈ V_m, KHÔNG nhân 2/π nữa (bẫy cũ) · Tụ càng lớn, tải càng nhẹ thì gợn càng nhỏ.</div></details>
+  <details class="more"><summary>Chương 2 · Zener ổn áp hoạt động thế nào? Khi nào Zener tắt?</summary><div class="f">Zener mắc phân cực ngược, làm việc ở vùng đánh thủng nên giữ áp ≈ V_Z gần như không đổi · Thử: bỏ Zener ra, tính áp trên tải bằng chia áp V_L = V_in·R_L/(R + R_L) · V_L ≥ V_Z thì Zener dẫn, V_tải = V_Z · V_L < V_Z thì Zener tắt, mạch chỉ là cầu chia áp (bẫy cũ).</div></details>
+  <details class="more"><summary>Chương 2 · BJT có mấy vùng làm việc? Dùng vào việc gì?</summary><div class="f">Tắt: BE không phân cực thuận, I_C ≈ 0 · Khuếch đại: BE thuận, BC ngược, I_C = β·I_B → dùng khuếch đại tín hiệu · Bão hòa: I_C bị chặn ở V_CC/R_C, V_CE ≈ 0,2 V → dùng làm công tắc · Mẹo nhớ: I_C = min(β·I_B, V_CC/R_C).</div></details>
+  <details class="more"><summary>Chương 2 · So sánh BJT và FET.</summary><div class="f">BJT điều khiển bằng DÒNG I_B; FET điều khiển bằng ÁP V_GS · FET có trở kháng vào rất lớn (cực G gần như không có dòng) · JFET: I_D = I_DSS·(1 − V_GS/V_P)², V_GS = V_P thì tắt hẳn · BJT khuếch đại mạnh hơn, FET tiết kiệm dòng điều khiển.</div></details>
+  <details class="more"><summary>Chương 3 · Vì sao phải phân cực cho BJT? Vì sao hay dùng cầu phân áp?</summary><div class="f">Phân cực đặt điểm Q giữa vùng khuếch đại để tín hiệu dao động lên xuống mà không bị cắt đỉnh (méo) · Cầu phân áp R1, R2 cố định V_B, có R_E hồi tiếp nên điểm Q ít phụ thuộc β và nhiệt độ · Công thức: V_B = V_CC·R2/(R1+R2), I_E = (V_B − 0,7)/R_E, V_CE = V_CC − I_C(R_C + R_E).</div></details>
+  <details class="more"><summary>Chương 3 · So sánh 3 kiểu mạch E chung, C chung, B chung.</summary><div class="f">E chung: |A_v| lớn, ĐẢO pha, Z_in trung bình → khuếch đại áp phổ biến nhất · C chung (lặp emitter): A_v ≈ 1, cùng pha, Z_in cao, Z_out thấp → làm tầng đệm · B chung: A_v lớn, cùng pha, Z_in rất thấp → dùng ở cao tần.</div></details>
+  <details class="more"><summary>Chương 3 · Tụ bypass ở cực E có tác dụng gì?</summary><div class="f">Nối tắt R_E với tín hiệu AC nhưng vẫn giữ R_E cho phân cực DC · Có bypass: A_v = −(R_C‖R_L)/r_e, rất lớn · Bỏ bypass: A_v ≈ −R_C/(r_e + R_E), nhỏ hơn nhưng ổn định, ít méo hơn.</div></details>
+  <details class="more"><summary>Chương 4 · Vì sao NAND (và NOR) gọi là cổng vạn năng?</summary><div class="f">Chỉ dùng NAND là ghép được NOT, AND, OR, nên ghép được mọi hàm logic · NOT: nối 2 đầu vào NAND lại · AND = NAND rồi NOT · OR: NOT từng đầu vào rồi NAND (De Morgan) · Lợi ích: sản xuất chỉ một loại cổng, rẻ.</div></details>
+  <details class="more"><summary>Chương 4 · Mạch tổ hợp khác mạch tuần tự chỗ nào?</summary><div class="f">Tổ hợp: đầu ra chỉ phụ thuộc đầu vào HIỆN TẠI, không có nhớ (bộ cộng, MUX, decoder) · Tuần tự: đầu ra phụ thuộc cả trạng thái TRƯỚC, có phần tử nhớ là flip-flop, thường chạy theo xung clock (bộ đếm, thanh ghi).</div></details>
+  <details class="more"><summary>Chương 4 · Phân biệt flip-flop SR, D, JK, T.</summary><div class="f">SR: S = 1 đặt, R = 1 xóa, S = R = 1 bị cấm · D: Q⁺ = D, dùng để chốt dữ liệu · JK: như SR nhưng J = K = 1 thì lật trạng thái (hết trạng thái cấm) · T: T = 1 thì lật, dùng làm bộ đếm · Lập bảng trạng thái 4 loại để minh họa.</div></details>
+</section>
 <section class="band" id="ngay1">
   <h2><span class="n">1</span>Linh kiện thụ động: R, C, L</h2>
   <div class="f"><b>V = I × R</b><small>Định luật Ôm. Mẹo đơn vị: mA × kΩ = V</small></div>
@@ -252,6 +273,13 @@ footer{color:var(--mute);font-size:14px}
 <div class="panel" id="p-ktct" hidden>
 <div class="band mh"><h1>Kinh tế chính trị Mác–Lênin</h1><p class="lead examline" data-mon="KTCT"></p></div>
 <section class="band"><h2><span class="n">L</span>Lịch ôn KTCT từng ca</h2><div class="lichMon" data-mon="KTCT"></div></section>
+<section class="band" id="ktct-motl">
+  <h2><span class="n">T</span>Thi trắc nghiệm được mang tài liệu: ôn kiểu gì</h2>
+  <p class="lead">Được mang tài liệu thì khỏi học thuộc, nhưng trong phòng thi không đủ giờ lật giáo trình từng câu. Nên ôn để HIỂU và để TRA NHANH: lộ trình rút từ 4 ngày còn 3 ngày, ngày dư dồn cho KTĐT.</p>
+  <div class="f"><b>Sổ tra cứu</b> (làm ngày 11/12): 2–3 trang, mỗi dòng một từ khóa → chương / trang giáo trình. Ví dụ: "5 chức năng của tiền → ch.2 tr.__", "5 đặc điểm CNTB độc quyền → ch.4 tr.__". Dán giấy nhớ màu ở đầu mỗi chương.</div>
+  <div class="f"><b>Trang công thức chương 3</b> (bài tính không kịp tra, phải tự bấm): m' = m/v × 100% · M = m'·V · k = c + v · p' = m/(c + v) · cấu tạo hữu cơ c/v.<small>Ví dụ: K = 1.000.000, c/v = 4/1 → v = 200.000; m' = 200% → m = 400.000; p' = 400.000 / 1.000.000 = 40%.</small></div>
+  <div class="f trap">Trong phòng thi: lượt 1 làm hết câu biết chắc, lượt 2 mới tra câu phân vân. Câu nào tra quá 1 phút thì đánh đại theo từ khóa rồi đi tiếp.</div>
+</section>
 </div>
 
 <div class="panel" id="p-tt" hidden>
@@ -336,6 +364,12 @@ title('Gia toc');  xlabel('t (s)'); ylabel('a (m/s^2)'); grid on;</pre>
 <div class="panel" id="p-triet" hidden>
 <div class="band mh"><h1>Triết học Mác–Lênin</h1><p class="lead examline" data-mon="Triết"></p></div>
 <section class="band"><h2><span class="n">L</span>Lịch ôn Triết từng ca</h2><div class="lichMon" data-mon="Triết"></div></section>
+<section class="band" id="triet-bo">
+  <h2><span class="n">✎</span>106 câu từ 3 file của thầy (BT2, BT3, Ôn tập chương)</h2>
+  <p class="lead">Đã gộp câu trùng: BT3 câu 1–24 chính là BT2 câu 9–32, BT2 câu 33–40 lặp lại câu 1–8. Xếp theo chương để học theo từng ngày lộ trình. Bấm vào phương án để chấm. Đáp án do Claude giải, chưa đối chiếu đáp án của thầy: câu có ghi chú ⚠ là câu bẫy hoặc hổng chắc. <b id="trietScore"></b></p>
+  <div class="filters" id="trietFlt"></div>
+  <div id="trietQs"></div>
+</section>
 </div>
 </main>
 <button type="button" id="casioBtn" aria-expanded="false" aria-controls="casio">Casio</button>
@@ -362,7 +396,7 @@ title('Gia toc');  xlabel('t (s)'); ylabel('a (m/s^2)'); grid on;</pre>
   const thu = d => THU[new Date(d + 'T00:00').getDay()];
   const conLai = d => { const c = Math.round((new Date(d + 'T00:00') - new Date(today + 'T00:00')) / 864e5); return c < 0 ? 'đã thi' : c === 0 ? '<b>HÔM NAY</b>' : 'còn <b>' + c + '</b> ngày'; };
   const thiStr = ([ten, d, g]) => `${esc(ten)} · ${thu(d)} ${dmy(d)}${g ? ' ' + g : ''} · ${conLai(d)}`;
-  $('thiList').innerHTML = THI.map(t => `<span>${thiStr(t)}</span>`).join('');
+  $('thiList').innerHTML = THI.map(t => `<span>${thiStr(t)}${t[3] ? ' · ' + esc(t[3]) : ''}</span>`).join('');
 
   // Vẽ danh sách ca (rows) vào khung el, gom theo ngày
   function veCa(el, rows) {
@@ -383,7 +417,7 @@ title('Gia toc');  xlabel('t (s)'); ylabel('a (m/s^2)'); grid on;</pre>
   // Từng panel môn: dòng ngày thi + lịch riêng của môn (kèm ca thi)
   document.querySelectorAll('.examline').forEach(el => {
     const t = THI.find(x => x[0].startsWith(THI_CUA[el.dataset.mon]));
-    el.innerHTML = t ? 'Thi: ' + thiStr(t) : '';
+    el.innerHTML = t ? 'Thi: ' + thiStr(t) + (t[3] ? ' · Hình thức: <b>' + esc(t[3]) + '</b>' : '') : '';
   });
   document.querySelectorAll('.lichMon').forEach(el => {
     const mon = el.dataset.mon;
@@ -563,6 +597,43 @@ title('Gia toc');  xlabel('t (s)'); ylabel('a (m/s^2)'); grid on;</pre>
   $('casioBtn').addEventListener('click', () => { const h = !$('casio').hidden; $('casio').hidden = h; $('casioBtn').setAttribute('aria-expanded', !h); $('casioBtn').textContent = h ? 'Casio' : 'Đóng'; if (!h) $('cx').focus(); });
 
 }
+</script>
+<script src="triet.js"></script>
+<script>
+// Bộ câu Triết: lọc theo chương, bấm phương án để chấm (chỉ chấm câu có đáp án)
+(() => {
+  const $ = id => document.getElementById(id);
+  const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const nhom = ['Tất cả', ...new Set(TRIET.map(x => x.g))];
+  const daLam = {};  // chỉ số câu → đúng/sai
+  let loc = 'Tất cả';
+  function ve() {
+    $('trietFlt').innerHTML = nhom.map(g => `<button type="button" aria-pressed="${g === loc}" data-g="${esc(g)}">${esc(g)}</button>`).join('');
+    $('trietQs').innerHTML = TRIET.map((x, i) => (loc === 'Tất cả' || x.g === loc) ? `<div class="q tq" data-i="${i}">
+      <span class="tag">${esc(x.g)} · ${esc(x.src)}</span><div><b>${esc(x.q)}</b></div>
+      <div class="opts">${x.o.map((o, j) => `<button type="button" class="ghost" data-j="${j}">${'ABCD'[j]}. ${esc(o)}</button>`).join('')}</div>
+      <div class="kq" aria-live="polite"></div></div>` : '').join('');
+    diem();
+  }
+  function diem() {
+    const v = Object.values(daLam);
+    $('trietScore').textContent = v.length ? `Đã làm ${v.length}/${TRIET.length}, đúng ${v.filter(Boolean).length}.` : '';
+  }
+  $('trietFlt').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { loc = b.dataset.g; ve(); } });
+  $('trietQs').addEventListener('click', e => {
+    const b = e.target.closest('.opts button'); if (!b) return;
+    const box = b.closest('.tq'), i = +box.dataset.i, x = TRIET[i], j = +b.dataset.j;
+    box.querySelectorAll('.opts button').forEach(o => o.classList.remove('chon', 'dung', 'sai'));
+    const kq = box.querySelector('.kq');
+    if (x.a === null) { b.classList.add('chon'); kq.innerHTML = `<span class="no">⚠ Đề thiếu phương án đúng.</span> ${esc(x.note)}`; return; }
+    box.querySelectorAll('.opts button')[x.a].classList.add('dung');
+    if (j !== x.a) b.classList.add('sai');
+    daLam[i] = j === x.a;
+    kq.innerHTML = (j === x.a ? '<span class="ok">Đúng</span>' : `<span class="no">Sai, đáp án ${'ABCD'[x.a]}</span>`) + (x.note ? ` · ⚠ ${esc(x.note)}` : '');
+    diem();
+  });
+  ve();
+})();
 </script>
 </body>
 </html>
