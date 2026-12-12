@@ -82,6 +82,8 @@ nav.tabs a:hover,nav.tabs a:focus-visible{background:#444;outline-color:var(--re
 footer{color:var(--mute);font-size:14px}
 /* Bộ câu Triết */
 .opts{display:grid;gap:6px}.opts button{text-align:left;font-weight:400;width:100%}.opts .chon{border-color:var(--ink)}.opts .dung{background:#0a8a3a;color:#fff;border-color:#0a8a3a}.opts .sai{background:var(--red);color:#fff;border-color:var(--red)}
+/* Lộ trình 80/20 */
+.tw{overflow-x:auto;margin:10px 0}.tw table{min-width:760px}.lt80 td,.lt80 th,#lt80 td,#lt80 th{vertical-align:top}.lt80 th{font-size:14px;color:var(--mute)}.lt80 td.k{font-weight:800;color:var(--red);white-space:nowrap}.lt80 .ck{border-left:3px solid var(--red);padding-left:8px}
 </style>
 </head>
 <body>
@@ -89,6 +91,11 @@ footer{color:var(--mute);font-size:14px}
 <main>
 <div class="panel" id="p-tong">
 <div class="band mh"><h1>Ôn thi HK1 của Ken</h1><p class="lead">Chọn môn ở thanh trên để xem lịch và nội dung ôn riêng từng môn. Tab này gom lịch tất cả các môn.</p></div>
+<section class="band" id="lt80">
+  <h2><span class="n">%</span>Lộ trình 80/20 tất cả các môn</h2>
+  <p class="lead">Mỗi môn: Giai đoạn 1 là 8 tiếng cốt lõi (20% kiến thức giải quyết 80% đề), phải hiểu xong trước. Phần còn lại tới ngày thi là Giai đoạn 2: ôn và luyện đề. Mỗi phiên 60–90 phút, nghỉ 10 phút giữa các phiên, có câu checkpoint: trả lời được mới qua phiên sau. Bấm tên môn để xem bảng chi tiết.</p>
+  <div class="tw"><table id="ltTong"></table></div>
+</section>
 <section class="band" id="lich">
   <h2><span class="n">L</span>Lịch học chi tiết từng ca</h2>
   <p class="lead">Từ 05/12 tới 15/01, mỗi ca có phần học, kiến thức cần nắm, bài tập và câu tự kiểm tra. Ca có ✓ là đã xong; mỗi tối 22:41 lịch tự cập nhật theo buổi học thật. Giống hệt tab "Chi tiết từng ca" trong bảng tính.</p>
@@ -138,6 +145,7 @@ footer{color:var(--mute);font-size:14px}
   <a href="#ngay1">1 · R C L</a><a href="#diode">2 · Diode</a><a href="#chinhluu">3 · Chỉnh lưu</a><a href="#loc">4 · Tụ lọc</a>
   <a href="#zener">5 · Zener</a><a href="#bjt">6 · BJT</a><a href="#fet">7 · FET</a><a href="#kd">8 · Khuếch đại</a><a href="#opamp">9 · Op-Amp</a><a href="#bay">Bẫy</a><a href="#vandap">Vấn đáp</a><a href="#maytinh">Máy tính</a><a href="#baion">Bài ôn</a>
 </nav>
+<section class="band lt80" id="lt-ktdt" data-mon="KTĐT"></section>
 <section class="band"><h2><span class="n">L</span>Lịch ôn KTĐT từng ca</h2><div class="lichMon" data-mon="KTĐT"></div></section>
 <section class="band" id="vandap">
   <h2><span class="n">V</span>Thi vấn đáp: cách trả lời + câu hỏi luyện</h2>
@@ -359,6 +367,7 @@ footer{color:var(--mute);font-size:14px}
 
 <div class="panel" id="p-ktct" hidden>
 <div class="band mh"><h1>Kinh tế chính trị Mác–Lênin</h1><p class="lead examline" data-mon="KTCT"></p></div>
+<section class="band lt80" id="lt-ktct" data-mon="KTCT"></section>
 <section class="band"><h2><span class="n">L</span>Lịch ôn KTCT từng ca</h2><div class="lichMon" data-mon="KTCT"></div></section>
 <section class="band" id="ktct-motl">
   <h2><span class="n">T</span>Thi trắc nghiệm được mang tài liệu: ôn kiểu gì</h2>
@@ -377,11 +386,13 @@ footer{color:var(--mute);font-size:14px}
 
 <div class="panel" id="p-toan" hidden>
 <div class="band mh"><h1>Toán kỹ thuật</h1><p class="lead examline" data-mon="Toán KT"></p></div>
+<section class="band lt80" id="lt-toan" data-mon="Toán KT"></section>
 <section class="band"><h2><span class="n">L</span>Lịch ôn Toán KT từng ca</h2><div class="lichMon" data-mon="Toán KT"></div></section>
 </div>
 
 <div class="panel" id="p-matlab" hidden>
 <div class="band mh"><h1>Phần mềm mô phỏng (MATLAB)</h1><p class="lead examline" data-mon="MATLAB"></p></div>
+<section class="band lt80" id="lt-matlab" data-mon="MATLAB"></section>
 <section class="band"><h2><span class="n">L</span>Lịch ôn MATLAB từng ca</h2><div class="lichMon" data-mon="MATLAB"></div></section>
 <section class="band" id="matlab">
   <h2><span class="n">M</span>MATLAB (Phần mềm mô phỏng): học ngày 07/12</h2>
@@ -445,11 +456,13 @@ title('Gia toc');  xlabel('t (s)'); ylabel('a (m/s^2)'); grid on;</pre>
 
 <div class="panel" id="p-cpp" hidden>
 <div class="band mh"><h1>Lập trình C++</h1><p class="lead examline" data-mon="C++"></p></div>
+<section class="band lt80" id="lt-cpp" data-mon="C++"></section>
 <section class="band"><h2><span class="n">L</span>Lịch ôn C++ từng ca</h2><div class="lichMon" data-mon="C++"></div></section>
 </div>
 
 <div class="panel" id="p-triet" hidden>
 <div class="band mh"><h1>Triết học Mác–Lênin</h1><p class="lead examline" data-mon="Triết"></p></div>
+<section class="band lt80" id="lt-triet" data-mon="Triết"></section>
 <section class="band"><h2><span class="n">L</span>Lịch ôn Triết từng ca</h2><div class="lichMon" data-mon="Triết"></div></section>
 <section class="band" id="triet-bo">
   <h2><span class="n">✎</span>106 câu từ 3 file của thầy (BT2, BT3, Ôn tập chương)</h2>
@@ -538,6 +551,31 @@ title('Gia toc');  xlabel('t (s)'); ylabel('a (m/s^2)'); grid on;</pre>
   }
   addEventListener('hashchange', moTab);
   moTab();
+})();
+</script>
+<script src="loitrinh.js"></script>
+<script>
+// Vẽ lộ trình 80/20 (từ loitrinh.js) vào tab Hôm nay và từng panel môn
+(() => {
+  const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const dmy = d => d.slice(8) + '/' + d.slice(5, 7);
+  const ID = { 'KTĐT': 'ktdt', 'KTCT': 'ktct', 'Toán KT': 'toan', 'MATLAB': 'matlab', 'C++': 'cpp', 'Triết': 'triet' };
+  const THI_CUA = { 'KTĐT': 'KT điện tử', 'KTCT': 'KTCT', 'Toán KT': 'Toán KT', 'MATLAB': 'MATLAB', 'C++': 'C++', 'Triết': 'Triết' };
+  // Ngày học từng phiên: tìm ca trong LICH có "Phiên k:" của môn đó
+  const ngayPhien = (mon, k) => LICH.filter(r => r.mon === mon && r.phan.startsWith('80/20 · Phiên ' + k + ':')).map(r => { const x = dmy(r.d) + ' ' + r.ca; return r.xong ? '✓ ' + x : x; }).join(', ');
+  document.getElementById('ltTong').innerHTML = '<thead><tr><th>Môn</th><th>Giai đoạn 1: 8 tiếng cốt lõi</th><th>Giai đoạn 2: ôn + luyện đề</th><th>Thi</th></tr></thead><tbody>' +
+    Object.entries(LT80).map(([m, v]) => { const t = THI.find(x => x[0].startsWith(THI_CUA[m])); return `<tr><td><a href="#lt-${ID[m]}"><b>${esc(m)}</b></a></td><td>${v.gd1.length} phiên · ${dmy(v.tu)} → ${dmy(v.xong)}</td><td>${esc(v.gd2[0].nd)}${v.gd2.length > 1 ? ` (+${v.gd2.length - 1} việc)` : ''}</td><td>${t ? dmy(t[1]) + ' ' + esc(t[2]) : ''}</td></tr>`; }).join('') + '</tbody>';
+  document.querySelectorAll('.lt80').forEach(el => {
+    const m = el.dataset.mon, v = LT80[m]; if (!v) return;
+    el.innerHTML = `<h2><span class="n">%</span>Lộ trình 80/20</h2><p class="lead">${esc(v.y)}</p>
+      <h3>Giai đoạn 1: 8 tiếng cốt lõi (${dmy(v.tu)} → ${dmy(v.xong)}), bắt buộc phải hiểu</h3>
+      <div class="tw"><table><thead><tr><th>Phiên</th><th>Thời gian</th><th>Nội dung</th><th>Core Understanding</th><th>Cách học</th><th>Checkpoint</th></tr></thead><tbody>` +
+      v.gd1.map((p, i) => `<tr><td class="k">${i + 1}</td><td>${p.tg} phút<br><small>${esc(ngayPhien(m, i + 1))}</small></td><td><b>${esc(p.nd)}</b></td><td>${esc(p.core)}</td><td>${esc(p.cach)}</td><td class="ck">${esc(p.ck)}</td></tr>`).join('') +
+      `</tbody></table></div><p class="lead">Tổng ${v.gd1.reduce((a, p) => a + p.tg, 0) / 60} tiếng học, nghỉ 10 phút giữa các phiên. Checkpoint chưa trả lời được thì chưa qua phiên sau.</p>
+      <h3>Giai đoạn 2: thời gian còn lại tới ngày thi (ôn + luyện đề, xếp theo ưu tiên)</h3>
+      <div class="tw"><table><thead><tr><th>#</th><th>Việc</th><th>Cách làm</th><th>Khi nào</th></tr></thead><tbody>` +
+      v.gd2.map((g, i) => `<tr><td class="k">${i + 1}</td><td><b>${esc(g.nd)}</b></td><td>${esc(g.cach)}</td><td>${esc(g.khi)}</td></tr>`).join('') + '</tbody></table></div>';
+  });
 })();
 </script>
 <script src="calc.js"></script>
