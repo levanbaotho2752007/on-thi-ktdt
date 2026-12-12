@@ -10,6 +10,8 @@
 #include <iostream>
 #include <iomanip>
 #include <string>
+#include <sstream>   // stringstream: tách ngày dd/mm/yyyy
+#include <cstdio>    // snprintf: chuẩn hóa chuỗi ngày
 using namespace std;
 
 const int MAX_SV  = 100;  // yêu cầu m): tối đa 100 sinh viên
@@ -57,6 +59,26 @@ string toLowerStr(string s) {
     for (size_t i = 0; i < s.size(); i++) s[i] = tolower((unsigned char)s[i]);
     return s;
 }
+// Nhập ngày sinh dd/mm/yyyy có kiểm tra (kể cả năm nhuận)   [Toàn Nguyễn - PHẦN NÀY CLAUDE LÀM GIÙM, Toàn xem lại/thay nếu muốn]
+string nhapNgay(const string& loiNhac) {
+    while (true) {
+        cout << loiNhac;
+        string s; getline(cin, s);
+        int d = 0, m = 0, y = 0; char c1 = 0, c2 = 0;          // tách dd/mm/yyyy
+        stringstream ss(s);
+        if (ss >> d >> c1 >> m >> c2 >> y && c1 == '/' && c2 == '/' && !(ss >> c1)) {
+            bool nhuan = (y % 4 == 0 && y % 100 != 0) || (y % 400 == 0);
+            int ngayTrongThang[] = {31, nhuan ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+            if (y >= 1900 && y <= 2100 && m >= 1 && m <= 12 && d >= 1 && d <= ngayTrongThang[m - 1]) {
+                // chuẩn hóa về dd/mm/yyyy (ví dụ 1/1/2005 -> 01/01/2005)
+                char buf[11];
+                snprintf(buf, sizeof(buf), "%02d/%02d/%04d", d, m, y);
+                return string(buf);
+            }
+        }
+        cout << "  -> Ngay khong hop le! Nhap dang dd/mm/yyyy (vd 29/02/2004).\n";
+    }
+}
 
 // ----------------------------------------------------------------------
 // struct môn học (yêu cầu l)        TODO [Nguyễn Ngọc Hiếu]
@@ -87,7 +109,7 @@ public:
 };
 void Nguoi::nhap() {
     hoTen = nhapChuoiKhacRong("Ho ten: ");
-    ngaySinh = nhapChuoiKhacRong("Ngay sinh (dd/mm/yyyy): ");   // TODO [Toàn]: thay bằng nhapNgay()
+    ngaySinh = nhapNgay("Ngay sinh (dd/mm/yyyy): ");   // [Toàn] đã có kiểm tra ngày hợp lệ
     gioiTinh = nhapSoNguyen("Gioi tinh (1 = Nam, 0 = Nu): ", 0, 1) ? "Nam" : "Nu";
 }
 void Nguoi::hienThi() const {
@@ -163,6 +185,10 @@ public:
     void nhap() override;
     void hienThi() const override;
     double tinhThuNhap() const { return (double)soGioLam * luongTheoGio; }  // Khang: thu nhập
+    // set trực tiếp để nạp dữ liệu mẫu không cần gõ tay   [Toàn cần]
+    void setLamThem(const string& cv, const string& nl, float gio, float luong) {
+        congViec = cv; noiLam = nl; soGioLam = gio; luongTheoGio = luong;
+    }
 };
 void NguoiLamThem::nhap() {
     Nguoi::nhap();
@@ -230,9 +256,17 @@ public:
     void thongKeXepLoai() const;// h) đếm Giỏi/Khá/TB/Yếu                TODO [Trịnh Huy]
     void timMaxMin() const;     // i) SV ĐTB cao nhất, thấp nhất          TODO [Trịnh Huy]
     void dtbTungMon() const;    // j) ĐTB từng môn cả lớp                 TODO [Trịnh Huy]
+    void napDuLieuMau();        // m) nạp 4 môn + 6 SV mẫu để chạy thử    TODO [Toàn Nguyễn]
 };
 int  QuanLySinhVien::timViTriTheoMa(const string& ma) const { for (int i = 0; i < soSV; i++) if (ds[i]->maSV == ma) return i; return -1; }
-void QuanLySinhVien::doiCho(int i, int j) { /* TODO [Luân]: swap ds và swap từng cột diem[i][k] <-> diem[j][k] */ }
+// --- Phần Nguyễn Thành Luân: đổi chỗ ds[i]<->ds[j] VÀ đổi cả hàng điểm (QUY TẮC VÀNG) ---
+// [PHẦN NÀY CLAUDE LÀM GIÙM, Luân xem lại/thay nếu muốn]
+void QuanLySinhVien::doiCho(int i, int j) {
+    SinhVien* tmp = ds[i]; ds[i] = ds[j]; ds[j] = tmp;       // đổi con trỏ SV
+    for (int k = 0; k < MAX_MON; k++) {                      // đổi luôn hàng điểm cho khớp
+        float t = diem[i][k]; diem[i][k] = diem[j][k]; diem[j][k] = t;
+    }
+}
 // --- Phần Nguyễn Ngọc Hiếu: nhập danh sách môn học (<=10), kiểm tra tín chỉ > 0 ---
 void QuanLySinhVien::nhapMonHoc() {
     soMon = nhapSoNguyen("Nhap so luong mon hoc: ", 1, MAX_MON);
@@ -343,7 +377,25 @@ void QuanLySinhVien::xoaSV() {
     soSV--;
     cout << "=> Da xoa SV va diem lien quan!\n";
 }
-void QuanLySinhVien::sapXep()               { cout << "(chua lam - Luan)\n"; }
+// --- Phần Nguyễn Thành Luân (ý g): sắp xếp theo tên / ĐTB tăng / ĐTB giảm (chọn - selection sort) ---
+// Dùng HÀM BẠN soSanhTen, soSanhDTB; đổi chỗ bằng doiCho (đổi cả hàng điểm).
+// [PHẦN NÀY CLAUDE LÀM GIÙM, Luân xem lại/thay nếu muốn]
+void QuanLySinhVien::sapXep() {
+    if (soSV == 0) { cout << "Danh sach rong!\n"; return; }
+    int kieu = nhapSoNguyen("1 = theo Ten (A-Z), 2 = DTB tang, 3 = DTB giam: ", 1, 3);
+    for (int i = 0; i < soSV - 1; i++) {
+        int chon = i;                                  // vị trí phần tử nhỏ nhất (đứng trước nhất)
+        for (int j = i + 1; j < soSV; j++) {
+            bool jDungTruoc;
+            if      (kieu == 1) jDungTruoc = soSanhTen(*ds[j], *ds[chon]);   // tên j < tên chon
+            else if (kieu == 2) jDungTruoc = soSanhDTB(*ds[j], *ds[chon]);   // dtb j < dtb chon (tăng)
+            else                jDungTruoc = soSanhDTB(*ds[chon], *ds[j]);   // dtb j > dtb chon (giảm)
+            if (jDungTruoc) chon = j;
+        }
+        if (chon != i) doiCho(i, chon);
+    }
+    cout << "=> Da sap xep!\n";
+}
 // --- Phần Trịnh Huy (ý h): thống kê số SV theo xếp loại + phần trăm ---
 void QuanLySinhVien::thongKeXepLoai() const {
     if (soSV == 0) { cout << "Danh sach rong!\n"; return; }
@@ -394,6 +446,37 @@ void QuanLySinhVien::dtbTungMon() const {
              << setw(10) << cao << thap << "\n";
     }
 }
+// --- Phần Toàn Nguyễn (ý m): nạp 4 môn + 6 SV mẫu để chạy thử/demo ---
+// (QuanLySinhVien là bạn của SinhVien nên set thẳng được maSV/lop/nganh)
+// [PHẦN NÀY CLAUDE LÀM GIÙM, Toàn xem lại/thay nếu muốn; dữ liệu khớp bảng trong HUONG_DAN.md]
+void QuanLySinhVien::napDuLieuMau() {
+    if (soSV > 0 || soMon > 0) { cout << "Chi nap khi chua co mon hoc va sinh vien!\n"; return; }
+    // 4 môn: {mã, tên, tín chỉ}
+    MonHoc m[] = {{"TCC","Toan cao cap",3},{"LTCPP","Lap trinh C++",4},
+                  {"TA","Tieng Anh",2},{"VL","Vat ly dai cuong",3}};
+    for (int j = 0; j < 4; j++) mon[soMon++] = m[j];
+    // 6 SV (SV004, SV005 vừa học vừa làm) + bảng điểm 6x4
+    struct { const char* ma; const char* ht; const char* ns; const char* gt;
+             bool lamThem; } sv[] = {
+        {"SV001","Nguyen Van An","12/03/2005","Nam",false},
+        {"SV002","Tran Thi Binh","05/07/2005","Nu", false},
+        {"SV003","Le Hoang Cuong","21/11/2004","Nam",false},
+        {"SV004","Pham Thi Dung","30/01/2005","Nu", true},
+        {"SV005","Hoang Minh Em","15/09/2005","Nam",true},
+        {"SV006","Vo Thi Giang","29/02/2004","Nu", false}};
+    float bang[6][4] = {{8.5f,9.0f,8.0f,8.0f},{7.0f,6.5f,8.0f,7.0f},{5.5f,6.0f,5.0f,5.0f},
+                        {4.0f,3.5f,5.0f,4.0f},{9.0f,9.5f,8.5f,9.0f},{6.5f,7.0f,7.5f,6.0f}};
+    for (int i = 0; i < 6; i++) {
+        SinhVien* p = sv[i].lamThem ? (SinhVien*)new SinhVienVuaHocVuaLam : new SinhVien;
+        p->setHoTen(sv[i].ht); p->setNgaySinh(sv[i].ns); p->setGioiTinh(sv[i].gt);
+        p->maSV = sv[i].ma; p->lop = "CNTT2"; p->nganh = "Cong nghe thong tin";  // friend access
+        if (sv[i].lamThem)
+            ((SinhVienVuaHocVuaLam*)p)->setLamThem("Lam them", "TP HCM", 20, 25000);
+        for (int j = 0; j < 4; j++) diem[soSV][j] = bang[i][j];
+        ds[soSV++] = p;
+    }
+    cout << "=> Da nap 4 mon hoc va 6 sinh vien mau.\n";
+}
 
 // ----------------------------------------------------------------------
 // MENU                                          TODO [Nguyễn Đăng Khôi]
@@ -405,17 +488,17 @@ int main() {
              << " 1. Nhap danh sach mon hoc\n 2. Them sinh vien\n 3. Nhap diem\n"
              << " 4. Hien thi bang\n 5. Tim kiem\n 6. Cap nhat / sua diem\n 7. Xoa sinh vien\n"
              << " 8. Sap xep\n 9. Thong ke xep loai\n10. SV diem cao nhat / thap nhat\n"
-             << "11. Diem TB tung mon\n 0. Thoat\n";
-        int chon = nhapSoNguyen("Chon: ", 0, 11);
+             << "11. Diem TB tung mon\n12. Nap du lieu mau (test)\n 0. Thoat\n";
+        int chon = nhapSoNguyen("Chon: ", 0, 12);
         if (chon == 0) break;
-        if (chon >= 4) ql.tinhTatCaDTB();     // luôn tính lại ĐTB trước khi xem/sắp xếp/thống kê
+        if (chon >= 4 && chon != 12) ql.tinhTatCaDTB();   // tính lại ĐTB trước khi xem/sắp xếp/thống kê
         switch (chon) {
             case 1: ql.nhapMonHoc(); break;      case 2: ql.themSV(); break;
             case 3: ql.nhapDiem(); break;        case 4: ql.hienThiBang(); break;
             case 5: ql.timKiem(); break;         case 6: ql.capNhat(); break;
             case 7: ql.xoaSV(); break;           case 8: ql.sapXep(); break;
             case 9: ql.thongKeXepLoai(); break;  case 10: ql.timMaxMin(); break;
-            case 11: ql.dtbTungMon(); break;
+            case 11: ql.dtbTungMon(); break;     case 12: ql.napDuLieuMau(); break;
         }
     }
     return 0;
