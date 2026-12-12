@@ -189,7 +189,11 @@ void QuanLySinhVien::themSV() {
     int kieu = nhapSoNguyen("1 = SV thuong, 2 = SV vua hoc vua lam: ", 1, 2);
     SinhVien* sv = (kieu == 1) ? new SinhVien : new SinhVienVuaHocVuaLam;
     sv->nhap();                         // đa hình: tự gọi đúng nhap() của lớp con
-    // TODO [Ken]: chống trùng mã bằng timViTriTheoMa(); trùng thì delete sv và báo lỗi
+    if (timViTriTheoMa(sv->getMaSV()) != -1) {
+        cout << "Ma SV \"" << sv->getMaSV() << "\" da ton tai! Khong them.\n";
+        delete sv;
+        return;
+    }
     for (int j = 0; j < MAX_MON; j++) diem[soSV][j] = 0;
     ds[soSV++] = sv;
 }
