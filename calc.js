@@ -70,4 +70,43 @@ function emosfet(k, VT, VGS) {
   return VGS <= VT ? 0 : k * (VGS - VT) ** 2;
 }
 
-if (typeof module !== 'undefined') module.exports = { ohm, colorCode, rectifier, zener, bjt, jfet, emosfet };
+// Mạch khuếch đại CE cầu phân áp
+// R1, R2, RC, RE, RL theo kΩ. Trả về điểm Q (DC) và các thông số AC.
+function ampCE(VCC, R1, R2, RC, RE, beta, RL, bypass) {
+  const VB = VCC * R2 / (R1 + R2);
+  const IE = (VB - VD) / RE;              // mA
+  const IC = IE;                           // xấp xỉ
+  const VCE = VCC - IC * (RC + RE);
+  const re = 0.025 / (IC / 1000);         // IC mA → A, re Ω; hoặc 25/IC khi IC tính mA, re ra Ω → đổi kΩ
+  const re_kOhm = 25 / IC / 1000;         // re tính kΩ cho đồng bộ đơn vị
+  const RCp = RL > 0 ? (RC * RL) / (RC + RL) : RC;  // RC ‖ RL
+  let Av;
+  if (bypass) {
+    Av = -RCp / re_kOhm;                  // có bypass
+  } else {
+    Av = -RCp / (re_kOhm + RE);           // không bypass
+  }
+  const Zin_base = beta * (bypass ? re_kOhm : re_kOhm + RE);
+  const R12 = (R1 * R2) / (R1 + R2);
+  const Zin = (R12 * Zin_base) / (R12 + Zin_base);
+  const Zout = RC;
+  return { VB, IE, IC, VCE, re: re, Av, Zin, Zout, RCp };
+}
+
+// Op-Amp đảo, không đảo, cộng
+// R1, Rf, R2 theo kΩ. Vin, V2 theo V.
+function opamp(type, R1, Rf, Vin, R2, V2) {
+  if (type === 'inv') {
+    const Av = -Rf / R1;
+    return { Av, Vout: Av * Vin };
+  } else if (type === 'non') {
+    const Av = 1 + Rf / R1;
+    return { Av, Vout: Av * Vin };
+  } else {
+    // summing: Vout = -Rf * (V1/R1 + V2/R2)
+    const Vout = -Rf * (Vin / R1 + V2 / R2);
+    return { Av: null, Vout };
+  }
+}
+
+if (typeof module !== 'undefined') module.exports = { ohm, colorCode, rectifier, zener, bjt, jfet, emosfet, ampCE, opamp };

@@ -84,6 +84,25 @@ const DIAG = {
     + `<text x="230" y="70" class="lb">${p.mos ? 'k = ' + fm(p.k) + ' mA/V²' : 'IDSS = ' + fm(p.IDSS) + ' mA'}</text>`
     + `<text x="230" y="100" class="lb">${p.mos ? 'VT = ' + fm(p.VT) + ' V' : 'VP = ' + fm(p.VP) + ' V'}</text>`
     + `<text x="230" y="130" class="lb">VGS = ${fm(p.VGS)} V</text><text x="20" y="108" class="lb">${p.mos ? 'E-MOSFET' : 'JFET'}</text>`, 200),
+  // CE: mạch khuếch đại cầu phân áp, vẽ đơn giản với nhãn thông số
+  ce: p => svg(
+    seg(40, 30, 40, 100, 'R', 'R1=' + fr(p.R1), -50, 0) + seg(40, 100, 40, 190, 'R', 'R2=' + fr(p.R2), -50, 0)
+    + wire('40,30 320,30') + wire('40,190 320,190')
+    + seg(320, 30, 320, 70, 'B', 'VCC=' + fm(p.VCC) + 'V', 14, 4)
+    + seg(200, 30, 200, 70, 'R', 'RC=' + fr(p.RC), 14, 0) + npn(190, 110) + seg(200, 150, 200, 190, 'R', 'RE=' + fr(p.RE), 14, 0)
+    + wire('40,110 182,110') + `<text x="230" y="116" class="lb">β=${fm(p.beta, 0)}</text>`
+    + (p.RL ? `<text x="250" y="80" class="lb">RL=${fr(p.RL)}</text>` : '')
+    + `<text x="250" y="145" class="lb">${p.bypass ? 'CE bypass ✓' : 'No bypass'}</text>`, 210),
+  // Op-Amp: hình đơn giản với nhãn R1, Rf
+  op: p => svg(
+    `<path d="M140 50 L140 170 L260 110 Z" fill="none" stroke="currentColor" stroke-width="2"/>`
+    + `<text x="150" y="85" class="lb">+</text><text x="150" y="145" class="lb">−</text>`
+    + seg(40, 130, 140, 130, 'R', 'R1=' + fr(p.R1), 0, -14)
+    + seg(140, 130, 320, 50, 'R', 'Rf=' + fr(p.Rf), 10, -14)
+    + wire('320,50 320,110 260,110')
+    + `<text x="10" y="130" class="lb">Vin</text><text x="280" y="108" class="lb">Vout</text>`
+    + (p.opType === 'inv' ? wire('140,80 100,80 100,190 320,190') + `<text x="104" y="190" class="lb">GND</text>` : `<text x="10" y="80" class="lb">Vin→V⁺</text>`)
+    + (p.opType === 'sum' ? `<text x="10" y="160" class="lb">V2, R2=${fr(p.R2)}</text>` : ''), 210),
 };
 
 // ---------- Hàm giải: trả về dữ kiện, công thức, các bước, đáp số ----------
@@ -166,6 +185,51 @@ const SOLVE = {
     const res = { IB: [r.IB * 1000, 'µA'], IC: [r.IC, 'mA'], VCE: [r.VCE, 'V'] };
     return { given, formula, steps, ans: res[p.ask][0], unit: res[p.ask][1] };
   },
+  ce(p) {
+    const r = ampCE(p.VCC, p.R1, p.R2, p.RC, p.RE, p.beta, p.RL || 0, p.bypass);
+    const given = [['V_CC', fm(p.VCC) + ' V', 'nguồn cung cấp'], ['R_1', fr(p.R1), 'điện trở phân áp trên'], ['R_2', fr(p.R2), 'điện trở phân áp dưới'],
+      ['R_C', fr(p.RC), 'điện trở tải ở collector'], ['R_E', fr(p.RE), 'điện trở ở emitter'], ['β', fm(p.beta, 0), 'hệ số khuếch đại dòng']];
+    if (p.RL) given.push(['R_L', fr(p.RL), 'điện trở tải ngoài']);
+    given.push(['Bypass C_E', p.bypass ? 'Có' : 'Không', p.bypass ? 'tụ nối tắt R_E với tín hiệu AC' : 'không có tụ bypass']);
+    const formula = ['V_B = V_CC × R_2/(R_1+R_2)', 'I_E ≈ I_C = (V_B − 0,7)/R_E', 'r_e = 25mV/I_C', p.bypass ? 'A_v = −(R_C‖R_L)/r_e' : 'A_v = −(R_C‖R_L)/(r_e + R_E)'];
+    const RCp = p.RL ? `${fm(p.RC)}‖${fm(p.RL)} = ${fm(r.RCp, 3)}` : fm(p.RC);
+    const steps = [
+      `V_B = ${fm(p.VCC)} × ${fm(p.R2)}/(${fm(p.R1)} + ${fm(p.R2)}) = ${fm(r.VB)} V`,
+      `I_C ≈ I_E = (${fm(r.VB)} − 0,7) / ${fm(p.RE)} kΩ = ${fm(r.IC, 3)} mA`,
+      `r_e = 25 / ${fm(r.IC, 3)} = ${fm(r.re, 1)} Ω = ${fm(r.re / 1000, 4)} kΩ`,
+      `R_C‖R_L = ${RCp} kΩ`,
+      p.bypass
+        ? `A_v = −${fm(r.RCp, 3)} / ${fm(r.re / 1000, 4)} = ${fm(r.Av, 1)} (dấu trừ = đảo pha)`
+        : `A_v = −${fm(r.RCp, 3)} / (${fm(r.re / 1000, 4)} + ${fm(p.RE)}) = ${fm(r.Av, 2)} (nhỏ hơn vì R_E chưa bị bypass)`
+    ];
+    const res = { Av: [r.Av, ''], VCE: [r.VCE, 'V'], Zin: [r.Zin, 'kΩ'], re: [r.re, 'Ω'] };
+    return { given, formula, steps, ans: res[p.ask][0], unit: res[p.ask][1] };
+  },
+  op(p) {
+    const r = opamp(p.opType, p.R1, p.Rf, p.Vin, p.R2, p.V2);
+    const given = [['R_1', fr(p.R1), 'điện trở ngõ vào'], ['R_f', fr(p.Rf), 'điện trở hồi tiếp']];
+    if (p.opType === 'sum') {
+      given.push(['R_2', fr(p.R2), 'điện trở ngõ vào thứ 2']);
+      given.push(['V_1', fm(p.Vin) + ' V', 'tín hiệu vào 1'], ['V_2', fm(p.V2) + ' V', 'tín hiệu vào 2']);
+      const formula = ['V_out = −R_f(V_1/R_1 + V_2/R_2)'];
+      const steps = [
+        `Quy tắc vàng: V⁻ = V⁺ = 0 (virtual ground)`,
+        `V_out = −${fm(p.Rf)} × (${fm(p.Vin)}/${fm(p.R1)} + ${fm(p.V2)}/${fm(p.R2)})`,
+        `V_out = −${fm(p.Rf)} × (${fm(p.Vin / p.R1, 4)} + ${fm(p.V2 / p.R2, 4)}) = ${fm(r.Vout, 3)} V`
+      ];
+      return { given, formula, steps, ans: r.Vout, unit: 'V' };
+    }
+    given.push(['V_in', fm(p.Vin) + ' V', 'tín hiệu vào']);
+    const inv = p.opType === 'inv';
+    const formula = [inv ? 'A_v = −R_f / R_1' : 'A_v = 1 + R_f / R_1', 'V_out = A_v × V_in'];
+    const steps = [
+      `Quy tắc vàng: V⁺ = V⁻, I vào Op-Amp = 0`,
+      inv ? `A_v = −${fm(p.Rf)} / ${fm(p.R1)} = ${fm(r.Av, 2)}` : `A_v = 1 + ${fm(p.Rf)} / ${fm(p.R1)} = ${fm(r.Av, 2)}`,
+      `V_out = ${fm(r.Av, 2)} × ${fm(p.Vin)} = ${fm(r.Vout, 3)} V`
+    ];
+    if (p.ask === 'Av') return { given, formula, steps, ans: r.Av, unit: '' };
+    return { given, formula, steps, ans: r.Vout, unit: 'V' };
+  },
   fet(p) {
     if (p.mos) {
       const I = emosfet(p.k, p.VT, p.VGS);
@@ -220,6 +284,18 @@ const BANK = [
   ['FET', 'JFET kênh N: I_DSS = 10mA, V_P = −4V, V_GS = −5V. Tính I_D.', 'fet', { IDSS: 10, VP: -4, VGS: -5 }],
   ['FET', 'E-MOSFET kênh N: k = 0,4mA/V², V_T = 2V, V_GS = 5V. Tính I_D.', 'fet', { mos: true, k: 0.4, VT: 2, VGS: 5 }],
   ['FET', 'E-MOSFET kênh N: k = 0,5mA/V², V_T = 2V, V_GS = 1,5V. Tính I_D.', 'fet', { mos: true, k: 0.5, VT: 2, VGS: 1.5 }],
+  // Chương 3: Mạch khuếch đại
+  ['Khuếch đại CE', 'Mạch CE: V_CC = 12V, R_1 = 33kΩ, R_2 = 8,2kΩ, R_C = 3,3kΩ, R_E = 1kΩ, β = 200, R_L = 10kΩ, có bypass C_E. Tính A_v.', 'ce', { VCC: 12, R1: 33, R2: 8.2, RC: 3.3, RE: 1, beta: 200, RL: 10, bypass: true, ask: 'Av' }],
+  ['Khuếch đại CE', 'Mạch CE: V_CC = 15V, R_1 = 47kΩ, R_2 = 10kΩ, R_C = 4,7kΩ, R_E = 1,5kΩ, β = 150, không tải, có bypass. Tính A_v.', 'ce', { VCC: 15, R1: 47, R2: 10, RC: 4.7, RE: 1.5, beta: 150, RL: 0, bypass: true, ask: 'Av' }],
+  ['Khuếch đại CE', 'Mạch CE: V_CC = 12V, R_1 = 33kΩ, R_2 = 8,2kΩ, R_C = 3,3kΩ, R_E = 1kΩ, β = 200. KHÔNG có bypass C_E. Tính A_v.', 'ce', { VCC: 12, R1: 33, R2: 8.2, RC: 3.3, RE: 1, beta: 200, RL: 0, bypass: false, ask: 'Av' }],
+  ['Khuếch đại CE', 'Mạch CE: V_CC = 10V, R_1 = 22kΩ, R_2 = 4,7kΩ, R_C = 2,2kΩ, R_E = 0,56kΩ, β = 100. Có bypass. Tính V_CE (phân tích DC).', 'ce', { VCC: 10, R1: 22, R2: 4.7, RC: 2.2, RE: 0.56, beta: 100, RL: 0, bypass: true, ask: 'VCE' }],
+  ['Khuếch đại CE', 'Mạch CE: V_CC = 12V, R_1 = 33kΩ, R_2 = 8,2kΩ, R_C = 3,3kΩ, R_E = 1kΩ, β = 200, R_L = 10kΩ, có bypass. Tính Z_in.', 'ce', { VCC: 12, R1: 33, R2: 8.2, RC: 3.3, RE: 1, beta: 200, RL: 10, bypass: true, ask: 'Zin' }],
+  ['Op-Amp', 'Mạch đảo: R_1 = 10kΩ, R_f = 47kΩ, V_in = 0,2V. Tính A_v.', 'op', { opType: 'inv', R1: 10, Rf: 47, Vin: 0.2, ask: 'Av' }],
+  ['Op-Amp', 'Mạch đảo: R_1 = 10kΩ, R_f = 100kΩ, V_in = 0,1V. Tính V_out.', 'op', { opType: 'inv', R1: 10, Rf: 100, Vin: 0.1, ask: 'Vout' }],
+  ['Op-Amp', 'Mạch không đảo: R_1 = 10kΩ, R_f = 47kΩ, V_in = 0,5V. Tính A_v.', 'op', { opType: 'non', R1: 10, Rf: 47, Vin: 0.5, ask: 'Av' }],
+  ['Op-Amp', 'Mạch không đảo: R_1 = 4,7kΩ, R_f = 22kΩ, V_in = 0,3V. Tính V_out.', 'op', { opType: 'non', R1: 4.7, Rf: 22, Vin: 0.3, ask: 'Vout' }],
+  ['Op-Amp', 'Mạch cộng: R_1 = R_2 = 10kΩ, R_f = 20kΩ. V_1 = 1V, V_2 = 2V. Tính V_out.', 'op', { opType: 'sum', R1: 10, Rf: 20, Vin: 1, R2: 10, V2: 2, ask: 'Vout' }],
+  ['Op-Amp', 'Mạch đảo: R_1 = 5kΩ, R_f = 50kΩ, V_in = −0,15V. Tính V_out.', 'op', { opType: 'inv', R1: 5, Rf: 50, Vin: -0.15, ask: 'Vout' }],
 ];
 
 // Dựng sẵn danh sách bài đã giải
