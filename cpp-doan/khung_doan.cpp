@@ -344,9 +344,56 @@ void QuanLySinhVien::xoaSV() {
     cout << "=> Da xoa SV va diem lien quan!\n";
 }
 void QuanLySinhVien::sapXep()               { cout << "(chua lam - Luan)\n"; }
-void QuanLySinhVien::thongKeXepLoai() const { cout << "(chua lam - Huy)\n"; }
-void QuanLySinhVien::timMaxMin() const      { cout << "(chua lam - Huy)\n"; }
-void QuanLySinhVien::dtbTungMon() const     { cout << "(chua lam - Huy)\n"; }
+// --- Phần Trịnh Huy (ý h): thống kê số SV theo xếp loại + phần trăm ---
+void QuanLySinhVien::thongKeXepLoai() const {
+    if (soSV == 0) { cout << "Danh sach rong!\n"; return; }
+    int gioi = 0, kha = 0, tb = 0, yeu = 0;
+    for (int i = 0; i < soSV; i++) {
+        string xl = ds[i]->xepLoai();
+        if      (xl == "Gioi")       gioi++;
+        else if (xl == "Kha")        kha++;
+        else if (xl == "Trung binh") tb++;
+        else                          yeu++;
+    }
+    string ten[] = {"Gioi", "Kha", "Trung binh", "Yeu"};
+    int    dem[] = {gioi, kha, tb, yeu};
+    cout << "\nTHONG KE XEP LOAI (tong " << soSV << " SV)\n";
+    for (int k = 0; k < 4; k++)
+        cout << "  " << left << setw(12) << ten[k] << ": " << right << setw(3) << dem[k]
+             << " SV (" << fixed << setprecision(1) << 100.0f * dem[k] / soSV << "%)\n";
+    cout << left;
+}
+// --- Phần Trịnh Huy (ý i): SV có ĐTB cao nhất / thấp nhất (in hết nếu bằng điểm) ---
+void QuanLySinhVien::timMaxMin() const {
+    if (soSV == 0) { cout << "Danh sach rong!\n"; return; }
+    float dMax = ds[0]->getDTB(), dMin = ds[0]->getDTB();
+    for (int i = 1; i < soSV; i++) {
+        if (ds[i]->getDTB() > dMax) dMax = ds[i]->getDTB();
+        if (ds[i]->getDTB() < dMin) dMin = ds[i]->getDTB();
+    }
+    cout << "\nSV co DTB CAO NHAT (" << fixed << setprecision(2) << dMax << "):\n";
+    for (int i = 0; i < soSV; i++) if (ds[i]->getDTB() == dMax) { ds[i]->hienThi(); cout << '\n'; }
+    cout << "SV co DTB THAP NHAT (" << fixed << setprecision(2) << dMin << "):\n";
+    for (int i = 0; i < soSV; i++) if (ds[i]->getDTB() == dMin) { ds[i]->hienThi(); cout << '\n'; }
+}
+// --- Phần Trịnh Huy (ý j): ĐTB / cao nhất / thấp nhất của từng môn (duyệt theo CỘT) ---
+void QuanLySinhVien::dtbTungMon() const {
+    if (soSV == 0)  { cout << "Danh sach rong!\n"; return; }
+    if (soMon == 0) { cout << "Chua co mon hoc.\n"; return; }
+    cout << "\n" << left << setw(8) << "Ma mon" << setw(25) << "Ten mon"
+         << setw(8) << "DTB" << setw(10) << "Cao nhat" << "Thap nhat\n";
+    for (int j = 0; j < soMon; j++) {
+        float tong = 0, cao = diem[0][j], thap = diem[0][j];
+        for (int i = 0; i < soSV; i++) {
+            tong += diem[i][j];
+            if (diem[i][j] > cao)  cao  = diem[i][j];
+            if (diem[i][j] < thap) thap = diem[i][j];
+        }
+        cout << left << setw(8) << mon[j].maMon << setw(25) << mon[j].tenMon
+             << fixed << setprecision(2) << setw(8) << tong / soSV
+             << setw(10) << cao << thap << "\n";
+    }
+}
 
 // ----------------------------------------------------------------------
 // MENU                                          TODO [Nguyễn Đăng Khôi]
