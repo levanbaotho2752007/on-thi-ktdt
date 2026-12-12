@@ -84,6 +84,7 @@ footer{color:var(--mute);font-size:14px}
 .opts{display:grid;gap:6px}.opts button{text-align:left;font-weight:400;width:100%}.opts .chon{border-color:var(--ink)}.opts .dung{background:#0a8a3a;color:#fff;border-color:#0a8a3a}.opts .sai{background:var(--red);color:#fff;border-color:var(--red)}
 /* Lộ trình 80/20 */
 .tw{overflow-x:auto;margin:10px 0}.tw table{min-width:760px}.lt80 td,.lt80 th,#lt80 td,#lt80 th{vertical-align:top}.lt80 th{font-size:14px;color:var(--mute)}.lt80 td.k{font-weight:800;color:var(--red);white-space:nowrap}.lt80 .ck{border-left:3px solid var(--red);padding-left:8px}
+table.pc{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95em}table.pc th,table.pc td{border:1px solid #ccc;padding:6px 8px;text-align:left;vertical-align:top}table.pc th{background:#f1ecfb}
 </style>
 </head>
 <body>
@@ -458,6 +459,62 @@ title('Gia toc');  xlabel('t (s)'); ylabel('a (m/s^2)'); grid on;</pre>
 <div class="band mh"><h1>Lập trình C++</h1><p class="lead examline" data-mon="C++"></p></div>
 <section class="band lt80" id="lt-cpp" data-mon="C++"></section>
 <section class="band"><h2><span class="n">L</span>Lịch ôn C++ từng ca</h2><div class="lichMon" data-mon="C++"></div></section>
+<section class="band" id="cpp-doan">
+  <h2><span class="n">Đ</span>Đồ án nhóm 1 · Đề tài 1: Quản lý sinh viên và kết quả học tập</h2>
+  <p class="lead">C++ không thi thực hành nữa mà làm đồ án nhóm. Thầy vấn đáp TỪNG NGƯỜI và yêu cầu ai cũng nắm hết, nên chia việc để code cho nhanh, còn hiểu thì phải hiểu cả bài.</p>
+  <div class="f"><b>Yêu cầu chung:</b> C++ hướng đối tượng, có menu chức năng, kiểm tra dữ liệu đầu vào, chạy thử cả trường hợp hợp lệ và không hợp lệ.<br>
+  <b>Chức năng:</b> a) nhập DSSV (mã, họ tên, ngày sinh, giới tính, lớp, ngành) · b) nhập điểm từng SV · c) hiển thị bảng · d) tính ĐTB, xếp loại · e) tìm theo mã hoặc họ tên · f) cập nhật, sửa điểm, xóa · g) sắp xếp theo tên, ĐTB tăng/giảm · h) thống kê Giỏi/Khá/TB/Yếu · i) SV điểm cao nhất, thấp nhất · j) ĐTB từng môn của lớp.<br>
+  <b>k) 5 lớp:</b> Nguoi (cơ sở) · SinhVien : Nguoi · NguoiLamThem : Nguoi · SinhVienVuaHocVuaLam : SinhVien, NguoiLamThem (đa kế thừa) · QuanLySinhVien.<br>
+  <b>l) Kỹ thuật:</b> mảng diem[100][10] · struct môn học · tinhDiemTB(), xepLoai() · hàm bạn so sánh điểm · đa hình khi hiển thị · kế thừa ảo từ Nguoi.<br>
+  <b>m)</b> tối đa 100 SV, 10 môn.</div>
+
+  <h3>Phân công 9 người (bản đề xuất, gửi Khôi chốt)</h3>
+  <div style="overflow-x:auto"><table class="pc">
+    <tr><th>Người</th><th>Phần code</th><th>Câu thầy dễ hỏi người này</th></tr>
+    <tr><td>Nguyễn Đăng Khôi (NT)</td><td>Lớp Nguoi, khung QuanLySinhVien, menu main, ghép code</td><td>Vì sao hàm hủy và hienThi() của Nguoi là virtual?</td></tr>
+    <tr><td><b>Ken (Thọ)</b></td><td>a) Lớp SinhVien (kế thừa ảo) + themSV: chống trùng mã, chặn quá 100 SV</td><td>virtual public để làm gì? Thêm SV vừa học vừa làm sao vẫn cất được vào mảng SinhVien*?</td></tr>
+    <tr><td>Lê Công Khang</td><td>Lớp NguoiLamThem + SinhVienVuaHocVuaLam (đa kế thừa)</td><td>Bài toán kim cương là gì? Vì sao lớp cuối phải gọi Nguoi() trực tiếp?</td></tr>
+    <tr><td>Lê Sỹ Hải Ninh</td><td>d) tinhDiemTB(), xepLoai() + c) hienThiBang (setw)</td><td>ĐTB có tính theo tín chỉ không? Ngưỡng xếp loại lấy ở đâu?</td></tr>
+    <tr><td>Nguyễn Ngọc Hiếu</td><td>struct MonHoc, nhapMonHoc, b) nhapDiem (kiểm tra 0–10)</td><td>diem[i][j] nghĩa là gì? Vì sao dùng struct cho môn học mà không dùng class?</td></tr>
+    <tr><td>Nguyễn Thành Luân</td><td>g) sapXep + hàm bạn soSanhDTB, soSanhTen + doiCho</td><td>Hàm bạn khác hàm thành viên chỗ nào? Đổi chỗ SV mà quên đổi hàng diem thì sao?</td></tr>
+    <tr><td>Nguyễn Đình Quý</td><td>e) timKiem + f) capNhat, sửa điểm, xoaSV</td><td>Xóa phần tử giữa mảng làm sao? Có delete con trỏ không?</td></tr>
+    <tr><td>Toàn Nguyễn</td><td>Hàm nhập có kiểm tra (nhapNgay, mã SV) + m) bộ test hợp lệ/không hợp lệ, dữ liệu mẫu 100 SV × 10 môn</td><td>Gõ chữ vào ô nhập số thì cin bị gì, xử lý sao?</td></tr>
+    <tr><td>Trịnh Huy</td><td>h) thongKeXepLoai + i) timMaxMin + j) dtbTungMon</td><td>ĐTB từng môn duyệt mảng theo hàng hay theo cột?</td></tr>
+  </table></div>
+  <div class="f trap"><b>Quy tắc vàng cho cả nhóm:</b> ds[i] và hàng diem[i] luôn đi cùng nhau. Sắp xếp, xóa, đổi chỗ SV mà không đổi luôn hàng điểm là điểm SV bị lệch sang người khác. Đây cũng là câu thầy dễ hỏi nhất.</div>
+  <div class="f">File khung đã chốt sẵn tên lớp, tên hàm, chỗ TODO của từng người, biên dịch chạy được: <b>cpp-doan/khung_doan.cpp</b> trong repo này. Chỉ được sửa thân hàm của mình; đổi tên hàm thì báo cả nhóm.</div>
+
+  <h3>Mốc của cả nhóm</h3>
+  <div style="overflow-x:auto"><table class="pc">
+    <tr><th>Mốc</th><th>Việc</th></tr>
+    <tr><td>trước 10/12</td><td>Khôi gửi khung + phân công lên Zalo, cả nhóm góp ý rồi chốt</td></tr>
+    <tr><td>11–20/12</td><td>Mỗi người code phần mình (khoảng 3–5 tiếng), hạn gửi Khôi 20/12. Ken code sáng 19/12 (sau thi KTCT)</td></tr>
+    <tr><td>21–27/12</td><td>Khôi ghép, Toàn chạy bộ test; lỗi phần ai người đó sửa</td></tr>
+    <tr><td>02/01</td><td>Họp online giải thích chéo: mỗi người 10–15 phút, người khác hỏi vặn</td></tr>
+    <tr><td>07/01</td><td>Họp thi thử vấn đáp: mỗi người 3 câu ngẫu nhiên</td></tr>
+    <tr><td>08/01 14:45</td><td>Thi (ngày vấn đáp thật chưa chắc, hỏi lại thầy)</td></tr>
+  </table></div>
+</section>
+
+<section class="band" id="cpp-vandap">
+  <h2><span class="n">V</span>Câu hỏi vấn đáp đồ án (tự nói to rồi mới mở đáp án)</h2>
+  <p class="lead">Soạn theo đề và file khung, chưa biết thầy hỏi kiểu nào: sau buổi họp 02/01 chỉnh lại cho khớp code thật của nhóm.</p>
+  <details class="more"><summary>Tổng quát · Chương trình của nhóm em làm gì, gồm những lớp nào?</summary><div class="f">Quản lý tối đa 100 SV, 10 môn: nhập, xem, tìm, sửa, xóa, sắp xếp, thống kê. 5 lớp: Nguoi chứa thông tin cá nhân; SinhVien và NguoiLamThem kế thừa ảo từ Nguoi; SinhVienVuaHocVuaLam đa kế thừa từ hai lớp đó; QuanLySinhVien giữ mảng con trỏ ds, mảng điểm diem[100][10] và danh sách môn, làm mọi chức năng trong menu.</div></details>
+  <details class="more"><summary>OOP · Kế thừa ảo là gì, vì sao đồ án phải dùng?</summary><div class="f">SinhVienVuaHocVuaLam kế thừa từ SinhVien và NguoiLamThem, mà cả hai đều kế thừa Nguoi → không có virtual thì đối tượng chứa 2 bản Nguoi (2 họ tên), gọi getHoTen() bị mơ hồ (bài toán kim cương). Viết <code>class SinhVien : virtual public Nguoi</code> thì chỉ còn 1 bản Nguoi dùng chung. Hệ quả: lớp cuối cùng phải tự gọi constructor của Nguoi.</div></details>
+  <details class="more"><summary>OOP · Đa hình thể hiện ở đâu trong chương trình?</summary><div class="f">Mảng <code>SinhVien* ds[100]</code> chứa được cả SinhVien lẫn SinhVienVuaHocVuaLam. hienThi() và nhap() là virtual nên <code>ds[i]-&gt;hienThi()</code> tự gọi đúng hàm của lớp con lúc chạy (liên kết động). Bỏ virtual thì SV vừa học vừa làm chỉ in phần SinhVien, mất phần công việc làm thêm.</div></details>
+  <details class="more"><summary>OOP · Vì sao hàm hủy của Nguoi là virtual?</summary><div class="f">QuanLySinhVien xóa bằng <code>delete ds[i]</code> qua con trỏ lớp cha. Hàm hủy không virtual thì chỉ hủy phần lớp cha, phần lớp con không được dọn → rò bộ nhớ, hành vi không xác định.</div></details>
+  <details class="more"><summary>OOP · Hàm bạn là gì, nhóm em dùng ở đâu?</summary><div class="f">Hàm không phải thành viên nhưng được lớp khai báo <code>friend</code> nên đọc được thuộc tính private/protected. Nhóm dùng soSanhDTB(a, b) và soSanhTen(a, b) để so sánh 2 SV khi sắp xếp, so trực tiếp a.dtb mà không cần getter.</div></details>
+  <details class="more"><summary>OOP · protected khác private chỗ nào? Vì sao thuộc tính của Nguoi để protected?</summary><div class="f">private: chỉ lớp đó truy cập. protected: lớp đó và lớp con truy cập được, bên ngoài vẫn không. Để protected thì SinhVien, NguoiLamThem dùng được hoTen trực tiếp khi hiển thị.</div></details>
+  <details class="more"><summary>Dữ liệu · diem[i][j] nghĩa là gì? Vì sao điểm không nằm trong SinhVien?</summary><div class="f">Điểm của SV thứ i (cùng vị trí với ds[i]) ở môn thứ j. Đề bắt dùng mảng 2 chiều diem[100][10] nên điểm để ở QuanLySinhVien; khi tính ĐTB thì truyền hàng diem[i] vào ds[i]-&gt;tinhDiemTB(). Đổi lại phải giữ quy tắc: đổi chỗ hay xóa ds[i] thì đổi/xóa luôn hàng diem[i].</div></details>
+  <details class="more"><summary>Dữ liệu · Vì sao môn học dùng struct?</summary><div class="f">Môn học chỉ là gói dữ liệu (mã, tên, số tín chỉ), không có hành vi riêng, nên struct là đủ (mặc định public). Trong C++ struct và class chỉ khác nhau mặc định public/private.</div></details>
+  <details class="more"><summary>Chức năng · Tính ĐTB và xếp loại thế nào?</summary><div class="f">ĐTB = Σ(điểm × tín chỉ) / Σ tín chỉ (nếu nhóm chọn tính theo tín chỉ; không có tín chỉ thì cộng chia số môn). Xếp loại theo ngưỡng nhóm chốt, ví dụ ≥ 8 Giỏi, ≥ 6,5 Khá, ≥ 5 Trung bình, dưới 5 Yếu. Chương trình tính lại ĐTB mỗi lần trước khi hiển thị, sắp xếp, thống kê để không bị cũ sau khi sửa điểm.</div></details>
+  <details class="more"><summary>Chức năng · Xóa một SV ở giữa mảng làm sao?</summary><div class="f">Tìm vị trí k theo mã · <code>delete ds[k]</code> · dồn ds[k+1..] và các hàng diem[k+1..] lên 1 ô · soSV--. Không tìm thấy mã thì báo, không làm gì.</div></details>
+  <details class="more"><summary>Chức năng · Sắp xếp dùng thuật toán gì? Theo tên thì so chữ nào?</summary><div class="f">Nhóm dùng (điền theo code thật, ví dụ sắp xếp chọn hoặc nổi bọt, O(n²), n ≤ 100 nên đủ nhanh). Theo tên thì so chữ CUỐI của họ tên (getTen()), vì người Việt gọi theo tên. Tăng hay giảm chỉ đổi chiều so sánh. Khi đổi chỗ phải đổi cả hàng điểm (doiCho).</div></details>
+  <details class="more"><summary>Chức năng · ĐTB từng môn duyệt mảng thế nào?</summary><div class="f">Cố định cột j (môn), cộng diem[0][j] .. diem[soSV−1][j] rồi chia soSV. Tức là duyệt theo cột, ngược với ĐTB của 1 SV là duyệt theo hàng. Lớp rỗng thì báo, tránh chia cho 0.</div></details>
+  <details class="more"><summary>Kiểm tra dữ liệu · Gõ chữ vào ô nhập số thì sao?</summary><div class="f">cin rơi vào trạng thái lỗi, mọi lệnh cin sau bị bỏ qua → lặp vô hạn. Xử lý: <code>cin.clear()</code> xóa cờ lỗi, <code>cin.ignore(1000, '\n')</code> bỏ phần đã gõ sai, rồi bắt nhập lại. Cũng chặn: điểm ngoài 0–10, trùng mã, quá 100 SV, quá 10 môn, ngày sinh sai.</div></details>
+  <details class="more"><summary>Kiểm tra dữ liệu · Vì sao sau cin &gt;&gt; x lại cần cin.ignore trước getline?</summary><div class="f">cin &gt;&gt; x để lại ký tự xuống dòng trong bộ đệm, getline đọc ngay ký tự đó thành chuỗi rỗng. ignore bỏ nó đi.</div></details>
+  <details class="more"><summary>Sửa tại chỗ · Thầy bảo thêm sắp xếp theo mã SV thì sửa chỗ nào?</summary><div class="f">Thêm 1 lựa chọn trong sapXep(), điều kiện so sánh là <code>ds[i]-&gt;getMaSV() &gt; ds[j]-&gt;getMaSV()</code>, vẫn gọi doiCho(i, j) để kéo hàng điểm theo. Không cần đụng lớp khác.</div></details>
+</section>
 </div>
 
 <div class="panel" id="p-triet" hidden>
