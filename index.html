@@ -235,9 +235,9 @@ footer{color:var(--mute);font-size:14px}
 
 <section class="band" id="kd">
   <h2><span class="n">8</span>Mạch khuếch đại BJT</h2>
-  <div class="f"><b>Khuếch đại = tín hiệu nhỏ điều khiển nguồn DC lớn</b>, giống ông MC nói nhỏ vô micro mà loa phát to cả xóm. Năng lượng lấy từ nguồn V<sub>CC</sub>, không tự sinh từ tín hiệu.<small>Dấu âm của A<sub>v</sub> = đảo pha 180°, không phải "khuếch đại nhỏ đi"</small></div>
+  <div class="f"><b>Khuếch đại = tín hiệu nhỏ điều khiển nguồn DC lớn</b>, giống ông MC nói nhỏ vô micro mà loa phát to cả xóm, hoặc cái van nước: tay vặn nhẹ mà cả dòng nước lớn phun theo. Năng lượng lấy từ nguồn V<sub>CC</sub>, không tự sinh từ tín hiệu.<small>Não lập trình: như hàm output = k·input, nhưng k không tự đẻ năng lượng — năng lượng là V<sub>CC</sub>, còn input chỉ là tham số điều khiển mức "mở". · Dấu âm của A<sub>v</sub> = đảo pha 180°, không phải "khuếch đại nhỏ đi"</small></div>
   <div class="f"><b>A<sub>v</sub> = V<sub>o</sub>/V<sub>i</sub></b> (khuếch đại áp) · <b>A<sub>i</sub> = I<sub>o</sub>/I<sub>i</sub></b> (khuếch đại dòng) · <b>A<sub>p</sub> = A<sub>v</sub> × A<sub>i</sub></b> (khuếch đại công suất)<small>dB: A<sub>v(dB)</sub> = 20·log₁₀|A<sub>v</sub>| · A<sub>p(dB)</sub> = 10·log₁₀|A<sub>p</sub>| · Điện áp/dòng: hệ số 20. Công suất: hệ số 10.</small></div>
-  <div class="f"><b>Z<sub>i</sub></b> (trở kháng vào): Z<sub>i</sub> càng LỚN càng tốt → ít hao tín hiệu nguồn. <b>Z<sub>o</sub></b> (trở kháng ra): Z<sub>o</sub> càng NHỎ càng tốt → gánh tải nặng mà điện áp không xìu.<small>Lý tưởng: Z<sub>i</sub> → ∞, Z<sub>o</sub> → 0. Giống cầu chia áp Ngày 1: v<sub>i</sub> = v<sub>s</sub>·Z<sub>i</sub>/(R<sub>s</sub>+Z<sub>i</sub>)</small></div>
+  <div class="f"><b>Z<sub>i</sub></b> (trở kháng vào): Z<sub>i</sub> càng LỚN càng tốt → ít hao tín hiệu nguồn. <b>Z<sub>o</sub></b> (trở kháng ra): Z<sub>o</sub> càng NHỎ càng tốt → gánh tải nặng mà điện áp không xìu.<small>Nhớ gọn: VÀO kén ăn (Z<sub>i</sub> lớn, hớp ít dòng → không kéo sụt nguồn), RA hào phóng (Z<sub>o</sub> nhỏ → gắn tải không tụt áp). Cả hai đều để tránh hiệu ứng CHIA ÁP làm hao tín hiệu. · Lý tưởng: Z<sub>i</sub> → ∞, Z<sub>o</sub> → 0. Giống cầu chia áp Ngày 1: v<sub>i</sub> = v<sub>s</sub>·Z<sub>i</sub>/(R<sub>s</sub>+Z<sub>i</sub>)</small></div>
   <div class="f"><b>Phân cực cầu phân áp:</b> đặt điểm Q giữa vùng khuếch đại để tín hiệu dao động mà không bị cắt đỉnh (méo).<small>V<sub>B</sub> = V<sub>CC</sub>·R<sub>2</sub>/(R<sub>1</sub>+R<sub>2</sub>) · I<sub>E</sub> = (V<sub>B</sub> − 0,7)/R<sub>E</sub> · V<sub>CE</sub> = V<sub>CC</sub> − I<sub>C</sub>(R<sub>C</sub> + R<sub>E</sub>)</small></div>
   <div class="f"><b>r<sub>e</sub> = 25mV / I<sub>C(DC)</sub></b> · Điện trở nội tiếp giáp BE nhìn từ tín hiệu AC. I<sub>C</sub> tính mA thì r<sub>e</sub> ra Ω.<small>Ví dụ: I<sub>C</sub> = 2 mA → r<sub>e</sub> = 25/2 = 12,5 Ω</small></div>
 
@@ -261,9 +261,9 @@ footer{color:var(--mute);font-size:14px}
   <div class="f"><b>Z<sub>in</sub> = R<sub>1</sub> ‖ R<sub>2</sub> ‖ (β·r<sub>e</sub>)</b> · <b>Z<sub>out</sub> ≈ R<sub>C</sub></b></div>
 
   <h3>Công thức AC mạch CC (emitter follower)</h3>
-  <div class="f"><b>A<sub>v</sub> ≈ 1</b> (điện áp ra ≈ điện áp vào, cùng pha) · <b>Z<sub>in</sub> = R<sub>1</sub> ‖ R<sub>2</sub> ‖ β(r<sub>e</sub> + R<sub>E</sub> ‖ R<sub>L</sub>)</b> rất lớn · <b>Z<sub>out</sub> ≈ r<sub>e</sub></b> rất nhỏ<small>CC khuếch đại DÒNG (A<sub>i</sub> lớn), không khuếch đại áp → dùng làm tầng đệm giữa nguồn trở kháng cao và tải trở kháng thấp</small></div>
+  <div class="f"><b>A<sub>v</sub> ≈ 1</b> (điện áp ra ≈ điện áp vào, cùng pha) · <b>Z<sub>in</sub> = R<sub>1</sub> ‖ R<sub>2</sub> ‖ β(r<sub>e</sub> + R<sub>E</sub> ‖ R<sub>L</sub>)</b> rất lớn · <b>Z<sub>out</sub> ≈ r<sub>e</sub></b> rất nhỏ<small>CC khuếch đại DÒNG (A<sub>i</sub> lớn), không khuếch đại áp → dùng làm tầng đệm giữa nguồn trở kháng cao và tải trở kháng thấp. · Não lập trình: CC như hàm identity() về mặt điện áp (trả nguyên si), nhưng "gánh" được tải nặng phía sau mà nguồn gốc không gánh nổi — như bọc một cái proxy/buffer trước service yếu để chịu tải.</small></div>
 
-  <div class="f trap"><b>Tại sao CE đảo pha?</b> Khi v<sub>in</sub> tăng → I<sub>B</sub> tăng → I<sub>C</sub> tăng → sụt áp I<sub>C</sub>·R<sub>C</sub> tăng → V<sub>out</sub> = V<sub>CC</sub> − I<sub>C</sub>·R<sub>C</sub> GIẢM. Vào tăng mà ra giảm = đảo pha.</div>
+  <div class="f trap"><b>Tại sao CE đảo pha?</b> Khi v<sub>in</sub> tăng → I<sub>B</sub> tăng → I<sub>C</sub> tăng → sụt áp I<sub>C</sub>·R<sub>C</sub> tăng → V<sub>out</sub> = V<sub>CC</sub> − I<sub>C</sub>·R<sub>C</sub> GIẢM. Vào tăng mà ra giảm = đảo pha.<small>Não lập trình: CE như một cổng NOT bản analog — vào lên thì ra xuống (quan hệ nghịch biến).</small></div>
 </section>
 
 <section class="band" id="opamp">
@@ -271,7 +271,7 @@ footer{color:var(--mute);font-size:14px}
   <div class="f"><b>Op-Amp lý tưởng:</b> A<sub>v</sub> → ∞ · Z<sub>in</sub> → ∞ · Z<sub>out</sub> → 0<small>Ký hiệu hình tam giác, có ngõ V<sup>+</sup> (không đảo) và V<sup>−</sup> (đảo)</small></div>
   <div class="f"><b>2 quy tắc vàng</b> (hồi tiếp âm, dùng suy ra MỌI công thức):<br>
     1. <b>V<sup>+</sup> = V<sup>−</sup></b> (hai ngõ vào bằng nhau)<br>
-    2. <b>I vào = 0</b> (không có dòng chạy vào ngõ + hoặc −)<small>Nhớ 2 cái này là suy ra hết, không cần học thuộc công thức từng mạch</small></div>
+    2. <b>I vào = 0</b> (không có dòng chạy vào ngõ + hoặc −)<small>Nhớ 2 cái này là suy ra hết, không cần học thuộc công thức từng mạch. · Vì sao đúng: QT1 vì A=∞ mà V<sub>out</sub> hữu hạn nên (V<sup>+</sup>−V<sup>−</sup>)→0; QT2 vì Z<sub>in</sub>=∞. · Não lập trình: coi 2 quy tắc như 2 ràng buộc (invariant) của hệ, Op-Amp là cái solver tự chỉnh V<sub>out</sub> để 2 ràng buộc luôn đúng; viết KCL tại nút V<sup>−</sup> là ra công thức.</small></div>
 
   <h3>Mạch khuếch đại đảo (Inverting)</h3>
   <div class="f">R<sub>1</sub> nối V<sub>in</sub> → V<sup>−</sup>, R<sub>f</sub> nối V<sup>−</sup> → V<sub>out</sub>, V<sup>+</sup> nối đất.<br>
