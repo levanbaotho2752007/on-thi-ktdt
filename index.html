@@ -122,7 +122,7 @@ footer{color:var(--mute);font-size:14px}
   </div>
 </header>
 <nav class="scroll" aria-label="Mục lục">
-  <a href="#vandap">Vấn đáp</a><a href="#onch12">Ôn Ch1–2</a><a href="#congic">Cổng logic &amp; flip-flop</a><a href="#doan">Bảo vệ đồ án</a><a href="#bay">Bẫy</a>
+  <a href="#vandap">Vấn đáp</a><a href="#onch12">Ôn Ch1–2</a><a href="#congic">Cổng logic &amp; flip-flop</a><a href="#soch4">Vi mạch số</a><a href="#doan">Bảo vệ đồ án</a><a href="#thithu">Thi thử</a><a href="#bay">Bẫy</a>
 </nav>
 <section class="band lt80" id="lt-ktdt" data-mon="KTĐT"></section>
 <section class="band"><h2><span class="n">L</span>Lịch ôn KTĐT từng ca</h2><div class="lichMon" data-mon="KTĐT"></div></section>
@@ -182,6 +182,14 @@ footer{color:var(--mute);font-size:14px}
   <div class="f"><b>Flip-flop = ô nhớ 1 bit.</b> JK khi J=K=1 ở chế độ <b>Toggle</b>: mỗi xung clock thì lật trạng thái (0→1→0…). Ghép nhiều con nối nhau → bộ đếm.</div>
 </section>
 
+<section class="band" id="soch4">
+  <h2><span class="n">3</span>Vi mạch số: nói tổng quát + 3 mạch tổ hợp</h2>
+  <div class="f"><b>Vi mạch số là gì?</b> Mạch chỉ làm việc với 2 mức điện áp: cao = 1, thấp = 0 (nhị phân). Khác mạch tương tự (analog) là tín hiệu <b>liên tục</b> (âm thanh, điện áp mượt) — còn số là <b>rời rạc</b>, chỉ 0 và 1.<small>Ví von lập trình: analog = float, digital = bool.</small></div>
+  <details class="more" open><summary>Câu tổng quát · "Chương 4 (vi mạch số) học cái gì?"</summary><div class="f">Nói một hơi theo tầng: "Chương 4 là vi mạch số, mạch chỉ xử lý hai mức 0 và 1, xây theo tầng:<br>• <b>Cổng logic</b> (AND, OR, NOT, NAND…) là viên gạch nhỏ nhất, làm phép toán logic.<br>• Ghép cổng lại được <b>mạch tổ hợp</b> — không nhớ, ngõ ra chỉ phụ thuộc ngõ vào hiện tại (MUX, decoder, bộ cộng).<br>• Thêm <b>flip-flop</b> để lưu trạng thái thì thành <b>mạch tuần tự</b> — có nhớ (thanh ghi, bộ đếm).<br>• Đồ án của em là <b>bộ đếm Mod-15</b> — mạch tuần tự dùng 4 flip-flop JK, chính là ví dụ của chương này."</div></details>
+  <details class="more"><summary>MUX khác Decoder chỗ nào?</summary><div class="f"><b>MUX (bộ chọn kênh):</b> nhiều vào → 1 ra. Có N đường data + đường chọn (select), chọn 1 đường cho ra. Giống switch/case. MUX 4→1 có 4 data + 2 select.<br><b>Decoder (giải mã):</b> ít vào → nhiều ra. Nhận n bit, bật 1 trong 2ⁿ đường. Decoder 3→8: vào 011 (=3) → chỉ dây số 3 lên 1.<small>Mẹo thuộc: MUX gom lại (nhiều→1), Decoder xòe ra (1→nhiều).</small></div></details>
+  <details class="more"><summary>Half adder khác Full adder chỗ nào?</summary><div class="f"><b>Half adder:</b> cộng A + B → S (tổng) + C_out (nhớ ra). KHÔNG có nhớ vào.<br><b>Full adder:</b> cộng A + B + <b>C_in</b> (có nhớ vào) → S + C_out. Nhờ có C_in nên ghép chuỗi được để cộng số nhiều bit.<small>Trong đồ án Ken: quá trình AT89C51 đọc 4 bit rồi giải mã ra LED 7 đoạn chính là một <b>decoder</b>.</small></div></details>
+</section>
+
 <section class="band" id="doan">
   <h2><span class="n">★</span>Bảo vệ đồ án: Bộ đếm Mod-15</h2>
   <p class="lead">Đề tài của Ken (GVHD ThS. Lê Ngọc Dùng): bộ đếm lên Mod-15, hiển thị LED 7 đoạn. Thi vấn đáp rất dễ hỏi ngay đồ án này. Tự trả lời trước rồi mở dàn ý dò.</p>
@@ -192,6 +200,20 @@ footer{color:var(--mute);font-size:14px}
   <details class="more"><summary>⚠️ Mạch đồng bộ hay KHÔNG đồng bộ? (câu bẫy)</summary><div class="f"><b>KHÔNG đồng bộ (ripple).</b> Vì xung clock chỉ đưa vào flip-flop đầu, rồi ngõ ra Q con trước làm clock cho con sau — truyền lần lượt, không phải cả 4 con nhận chung 1 xung cùng lúc.<small>Tên file/heading "đồng bộ" trong báo cáo là ghi nhầm — mạch thực tế là KHÔNG đồng bộ.</small></div></details>
   <details class="more"><summary>Nhược điểm của đếm không đồng bộ? Khắc phục?</summary><div class="f">Xung truyền lần lượt nên độ trễ cộng dồn qua từng tầng → ở tần số cao xuất hiện trạng thái sai thoáng qua (glitch). Khắc phục / hướng phát triển: đổi sang <b>đếm đồng bộ</b> — đưa chung 1 xung clock vào cả 4 FF cùng lúc, hết trễ tích lũy.<small>Biện hộ chọn không đồng bộ: đơn giản, ít linh kiện, vẫn đủ chức năng ở tần số thấp của đồ án.</small></div></details>
   <details class="more"><summary>Vai trò con AT89C51 và LED?</summary><div class="f">AT89C51 đọc 4-bit Q0–Q3 từ bộ đếm qua cổng P1, giải mã sang mã LED 7 đoạn, rồi xuất ra cổng P2 lái 7 thanh a–g và quét 2 chữ số luân phiên. Nói gọn: nó là "người phiên dịch" nhị phân → số trên LED.<small>LED nhấp nháy = quét chậm; fix bằng giảm delay trong code quét (hoặc tăng clock). Lưu ý: AT89C51 thật chỉ chạy ~24–33MHz, để 38MHz chỉ chạy được trong mô phỏng Proteus.</small></div></details>
+</section>
+<section class="band" id="thithu">
+  <h2><span class="n">?</span>Bộ câu hỏi thi thử vấn đáp</h2>
+  <p class="lead">Mấy câu tui tính hỏi khi thi thử. Tự trả lời to từng câu rồi mở dàn ý dò — thầy Dùng hay hỏi HIỂU, nói được ý là ăn điểm.</p>
+  <details class="more"><summary>1. Môn KTĐT là môn gì? Em học được gì?</summary><div class="f">Dùng linh kiện điện tử để biến đổi, xử lý tín hiệu. Đi theo sơ đồ Nguồn → Khuếch đại → Số. Học được cách đọc mạch, hiểu vì sao bộ sạc / máy tính chạy được.</div></details>
+  <details class="more"><summary>2. Transistor dùng để làm gì?</summary><div class="f">2 việc: khuếch đại tín hiệu nhỏ, và làm công tắc đóng/ngắt. BJT điều khiển bằng dòng (I_B), FET bằng áp (V_GS).</div></details>
+  <details class="more"><summary>3. Trong 3 kiểu E/C/B chung, kiểu nào đảo pha? Kiểu nào làm tầng đệm?</summary><div class="f">E chung (CE) đảo pha, khuếch đại áp mạnh nhất. C chung (CC) làm tầng đệm: A_v≈1, Z_in cao Z_out thấp. B chung (CB) dùng cao tần, Z_in rất thấp.</div></details>
+  <details class="more"><summary>4. Vi mạch số là gì?</summary><div class="f">Mạch chỉ xử lý 2 mức 0 và 1 (rời rạc), khác analog là tín hiệu liên tục. Xây từ cổng logic → tổ hợp → flip-flop → tuần tự.</div></details>
+  <details class="more"><summary>5. Mạch tổ hợp khác tuần tự chỗ nào?</summary><div class="f">Tổ hợp không nhớ, ngõ ra phụ thuộc ngõ vào hiện tại. Tuần tự có nhớ (flip-flop), phụ thuộc cả trạng thái trước. Bộ đếm là tuần tự.</div></details>
+  <details class="more"><summary>6. Vì sao NAND gọi là cổng vạn năng?</summary><div class="f">Chỉ dùng NAND ghép được NOT / AND / OR → ghép được mọi hàm logic. Sản xuất một loại cổng, rẻ.</div></details>
+  <details class="more"><summary>7. Đồ án của em làm gì? (bộ đếm Mod-15)</summary><div class="f">Đếm lên từ 0 đến 14 (15 trạng thái), hiển thị LED 7 đoạn 00→14; tới 14 thì xung sau tự reset về 00 và lặp lại.</div></details>
+  <details class="more"><summary>8. ⚠️ Mạch đếm của em đồng bộ hay không? (bẫy)</summary><div class="f">KHÔNG đồng bộ (ripple): xung truyền lần lượt từ FF này sang FF kia, không phải cả 4 con nhận chung 1 xung. Nhược điểm: trễ tích lũy, dễ glitch ở tần số cao → hướng phát triển là đổi sang đồng bộ.</div></details>
+  <details class="more"><summary>9. Mạch tự reset ở 15 hoạt động sao?</summary><div class="f">1111 → cổng NAND 4 ngõ ra mức 0 → nối chân Clear (tích cực thấp) xóa 4 FF về 0000. Dùng NAND vì Clear cần mức 0, khỏi thêm cổng đảo.</div></details>
+  <details class="more"><summary>10. Vì sao cần tới 4 flip-flop?</summary><div class="f">Mỗi FF lưu 1 bit; đếm tới 14 cần 4 bit vì 2³=8 chưa đủ (max 7), 2⁴=16 mới chứa được 14.</div></details>
 </section>
 <section class="band" id="bay">
   <h2><span class="n">!</span>Bẫy Ken từng dính</h2>
