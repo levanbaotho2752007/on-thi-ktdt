@@ -108,42 +108,21 @@ footer{color:var(--mute);font-size:14px}
 
 <div class="panel" id="p-ktdt" hidden>
 <header class="band">
-  <h1>Tổng ôn Kỹ thuật Điện tử: Ngày 1–3</h1>
-  <p class="lead">Toàn bộ công thức đã học (R, C, L, diode, chỉnh lưu, tụ lọc, Zener, BJT, FET, mạch khuếch đại, Op-Amp), máy tính Casio và bài ôn có sơ đồ, lời giải từng bước. Bấm vô từng khối của sơ đồ để nhảy tới phần đó.</p>
+  <h1>Kỹ thuật Điện tử — Luyện vấn đáp</h1>
+  <p class="lead">Thi vấn đáp: mục tiêu là NÓI được bằng lời, không giải bài. Trang này gom xương sống cả môn (Nguồn → Khuếch đại → Số) và phần bảo vệ đồ án bộ đếm Mod-15.</p>
   <p class="lead examline" data-mon="KTĐT" style="margin-top:6px"></p>
-  <div class="fig" aria-label="Sơ đồ khối nguồn DC">
-    <svg viewBox="0 0 1000 170" role="img">
-      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
-      <g fill="none" stroke="currentColor" stroke-width="2" color="var(--ink)">
-        <line x1="150" y1="70" x2="215" y2="70" marker-end="url(#ar)"/><line x1="350" y1="70" x2="415" y2="70" marker-end="url(#ar)"/>
-        <line x1="550" y1="70" x2="615" y2="70" marker-end="url(#ar)"/><line x1="750" y1="70" x2="815" y2="70" marker-end="url(#ar)"/>
-      </g>
-      <a href="#chinhluu"><rect x="10" y="20" width="140" height="100" rx="6" fill="var(--panel)" stroke="var(--line)"/>
-        <path d="M25 70 Q42 30 60 70 T95 70 T130 70" fill="none" stroke="var(--red)" stroke-width="3"/>
-        <text x="80" y="145" text-anchor="middle" fill="var(--ink)" font-size="15" font-weight="700">Biến áp (AC)</text></a>
-      <a href="#chinhluu"><rect x="220" y="20" width="130" height="100" rx="6" fill="var(--panel)" stroke="var(--line)"/>
-        <path d="M285 35 L320 70 L285 105 L250 70 Z" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
-        <path d="M278 52 l14 0 l-7 -10 z M292 88 l-14 0 l7 10 z" fill="var(--ink)"/>
-        <text x="285" y="145" text-anchor="middle" fill="var(--ink)" font-size="15" font-weight="700">Cầu diode</text></a>
-      <a href="#loc"><rect x="420" y="20" width="130" height="100" rx="6" fill="var(--panel)" stroke="var(--line)"/>
-        <path d="M435 95 Q450 40 465 95 Q480 40 495 95 Q510 40 525 95 Q533 60 538 95" fill="none" stroke="var(--mute)" stroke-width="2"/>
-        <path d="M435 55 L465 50 L480 58 L495 50 L510 58 L525 50 L538 55" fill="none" stroke="var(--red)" stroke-width="3"/>
-        <text x="485" y="145" text-anchor="middle" fill="var(--ink)" font-size="15" font-weight="700">Tụ lọc</text></a>
-      <a href="#zener"><rect x="620" y="20" width="130" height="100" rx="6" fill="var(--panel)" stroke="var(--line)"/>
-        <line x1="640" y1="60" x2="730" y2="60" stroke="var(--red)" stroke-width="3"/>
-        <path d="M675 95 l20 0 l-10 -16 z" fill="var(--ink)"/><path d="M672 79 l6 0 l0 -4 l14 0 l0 4 l6 0" fill="none" stroke="var(--ink)" stroke-width="2"/>
-        <text x="685" y="145" text-anchor="middle" fill="var(--ink)" font-size="15" font-weight="700">Ổn áp Zener</text></a>
-      <a href="#bjt"><rect x="820" y="20" width="170" height="100" rx="6" fill="var(--panel)" stroke="var(--line)"/>
-        <circle cx="905" cy="70" r="30" fill="none" stroke="var(--ink)" stroke-width="2"/>
-        <path d="M890 52 v36 M890 64 l20 -18 M890 76 l20 18 M870 70 h20" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
-        <path d="M910 94 l-9 -2 l5 -6 z" fill="var(--ink)"/>
-        <text x="905" y="145" text-anchor="middle" fill="var(--ink)" font-size="15" font-weight="700">Tải: BJT / FET</text></a>
-    </svg>
+  <div class="fig" aria-label="Xương sống KTĐT">
+    <div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap">
+      <a href="#onch12" style="flex:1;min-width:140px;text-align:center;border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--panel);text-decoration:none;color:var(--ink)"><b>🔋 NGUỒN</b><br><small style="color:var(--mute)">chỉnh lưu → lọc → ổn áp</small></a>
+      <span style="font-size:22px;color:var(--mute)">→</span>
+      <a href="#vandap" style="flex:1;min-width:140px;text-align:center;border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--panel);text-decoration:none;color:var(--ink)"><b>📢 KHUẺCH ĐẠI</b><br><small style="color:var(--mute)">transistor BJT / FET</small></a>
+      <span style="font-size:22px;color:var(--mute)">→</span>
+      <a href="#doan" style="flex:1;min-width:140px;text-align:center;border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--panel);text-decoration:none;color:var(--ink)"><b>🔢 SỐ</b><br><small style="color:var(--mute)">cổng logic · flip-flop · bộ đếm</small></a>
+    </div>
   </div>
 </header>
 <nav class="scroll" aria-label="Mục lục">
-  <a href="#ngay1">1 · R C L</a><a href="#diode">2 · Diode</a><a href="#chinhluu">3 · Chỉnh lưu</a><a href="#loc">4 · Tụ lọc</a>
-  <a href="#zener">5 · Zener</a><a href="#bjt">6 · BJT</a><a href="#fet">7 · FET</a><a href="#kd">8 · Khuếch đại</a><a href="#opamp">9 · Op-Amp</a><a href="#bay">Bẫy</a><a href="#vandap">Vấn đáp</a><a href="#maytinh">Máy tính</a><a href="#baion">Bài ôn</a>
+  <a href="#vandap">Vấn đáp</a><a href="#onch12">Ôn Ch1–2</a><a href="#congic">Cổng logic &amp; flip-flop</a><a href="#doan">Bảo vệ đồ án</a><a href="#bay">Bẫy</a>
 </nav>
 <section class="band lt80" id="lt-ktdt" data-mon="KTĐT"></section>
 <section class="band"><h2><span class="n">L</span>Lịch ôn KTĐT từng ca</h2><div class="lichMon" data-mon="KTĐT"></div></section>
@@ -177,126 +156,43 @@ footer{color:var(--mute);font-size:14px}
   <details class="more"><summary>Chương 4 · Mạch tổ hợp khác mạch tuần tự chỗ nào?</summary><div class="f">Tổ hợp: đầu ra chỉ phụ thuộc đầu vào HIỆN TẠI, không có nhớ (bộ cộng, MUX, decoder) · Tuần tự: đầu ra phụ thuộc cả trạng thái TRƯỚC, có phần tử nhớ là flip-flop, thường chạy theo xung clock (bộ đếm, thanh ghi).</div></details>
   <details class="more"><summary>Chương 4 · Phân biệt flip-flop SR, D, JK, T.</summary><div class="f">SR: S = 1 đặt, R = 1 xóa, S = R = 1 bị cấm · D: Q⁺ = D, dùng để chốt dữ liệu · JK: như SR nhưng J = K = 1 thì lật trạng thái (hết trạng thái cấm) · T: T = 1 thì lật, dùng làm bộ đếm · Lập bảng trạng thái 4 loại để minh họa.</div></details>
 </section>
-<section class="band" id="ngay1">
-  <h2><span class="n">1</span>Linh kiện thụ động: R, C, L</h2>
-  <div class="f"><b>V = I × R</b><small>Định luật Ôm. Mẹo đơn vị: mA × kΩ = V</small></div>
-  <div class="f">Vạch màu 4 vạch: <b>(số1 số2) × hệ số nhân</b>, vạch 4 là sai số (vàng kim ±5%, bạc ±10%)<small>Đen 0 · Nâu 1 · Đỏ 2 · Cam 3 · Vàng 4 · Lục 5 · Lam 6 · Tím 7 · Xám 8 · Trắng 9</small></div>
-  <div class="f"><b>Tụ điện C</b> (F, µF): bồn chứa nước. Chặn DC khi đã nạp đầy, cho AC qua.</div>
-  <div class="f"><b>Cuộn cảm L</b> (H, mH): bánh đà. Chống thay đổi dòng: cho DC qua, cản AC cao tần.</div>
-  <div class="f">Tiền tố: k = 10³ · m = 10⁻³ · µ = 10⁻⁶ · n = 10⁻⁹ · p = 10⁻¹²<small>Ví dụ 100 µF = 100 × 10⁻⁶ F = 0,0001 F</small></div>
+<section class="band" id="onch12">
+  <h2><span class="n">1</span>Ôn nhanh Ch1–2 (nói được bằng lời)</h2>
+  <p class="lead">Xương sống: <b>Nguồn → Khuếch đại → Số</b>. Mỗi ý tập nói to 30–60 giây, đừng giải bài.</p>
+  <div class="f"><b>Khối NGUỒN</b> (biến điện lưới AC thành DC sạch): <b>diode chỉnh lưu</b> (van 1 chiều, cắt còn 1 chiều) → <b>tụ lọc</b> (làm phẳng, vì tụ ghét điện áp đổi đột ngột) → <b>Zener ổn áp</b> (ghim điện áp cố định).<small>Bẫy: có tụ lọc rồi thì V<sub>dc</sub> ≈ đỉnh V<sub>m</sub>, KHÔNG nhân 2/π nữa.</small></div>
+  <div class="f"><b>Khối KHUẾCH ĐẠI</b>: nhân vật chính là <b>transistor</b>, làm 2 việc — (1) khuếch đại tín hiệu nhỏ thành lớn, (2) làm công tắc đóng/ngắt.<small>BJT điều khiển bằng DÒNG (I<sub>B</sub>); FET điều khiển bằng ÁP (V<sub>GS</sub>, gần như không tốn dòng ở cổng).</small></div>
+  <div class="f trap"><b>Bẫy Zener:</b> khi áp vào chưa đủ, Zener "tắt" → mạch quay về cầu chia áp thường: V<sub>ra</sub> = V<sub>in</sub>·R<sub>L</sub>/(R<sub>s</sub> + R<sub>L</sub>).</div>
 </section>
 
-<section class="band" id="diode">
-  <h2><span class="n">2</span>Diode</h2>
-  <div class="f">Van một chiều: <b>V(anode) &gt; V(cathode) → dẫn</b> (phân cực thuận), ngược lại → hở mạch.<small>Ký hiệu A ▶| K, vòng kẻ trên thân là cathode</small></div>
-  <div class="f">Diode silicon dẫn: <b>V<sub>D</sub> ≈ 0,7V</b> · nối tiếp với R: <b>I = (V<sub>nguồn</sub> − 0,7) / R</b></div>
-</section>
-
-<section class="band" id="chinhluu">
-  <h2><span class="n">3</span>Chỉnh lưu (AC → DC)</h2>
-  <div class="f"><b>V<sub>p</sub> = V<sub>rms</sub> × √2 ≈ V<sub>rms</sub> × 1,414</b><small>Số ghi trên biến áp là rms. Đỉnh luôn lớn hơn rms. (Đỉnh → rms thì × 0,707)</small></div>
+<section class="band" id="congic">
+  <h2><span class="n">2</span>Cổng logic &amp; Flip-flop</h2>
+  <p class="lead">Mẹo tổng: cổng có chữ "N" đằng trước = cổng gốc rồi ĐẢO kết quả. NAND = đảo AND · NOR = đảo OR.</p>
   <table>
-    <thead><tr><th></th><th>Nửa kỳ (1 diode)</th><th>Cầu (4 diode)</th></tr></thead>
+    <thead><tr><th>Cổng</th><th>Ra 1 khi…</th><th>Nhớ nhanh</th></tr></thead>
     <tbody>
-      <tr><td>Đỉnh trên tải</td><td>V<sub>p</sub> − 0,7</td><td>V<sub>p</sub> − 1,4</td></tr>
-      <tr><td>V<sub>DC</sub> không tụ</td><td>V<sub>p(ra)</sub> / π ≈ 0,318 V<sub>p(ra)</sub></td><td>2V<sub>p(ra)</sub> / π ≈ 0,636 V<sub>p(ra)</sub></td></tr>
-      <tr><td>Tần số ra</td><td>f (50Hz)</td><td>2f (100Hz)</td></tr>
+      <tr><td><b>AND</b></td><td>TẤT CẢ ngõ vào = 1</td><td>phải đủ cả mới 1 (a and b)</td></tr>
+      <tr><td><b>OR</b></td><td>có ÍT NHẤT 1 ngõ = 1</td><td>chỉ cần 1 đứa 1 (a or b)</td></tr>
+      <tr><td><b>NOT</b></td><td>ngõ vào = 0</td><td>đảo 1 ngõ</td></tr>
+      <tr><td><b>NAND</b></td><td>luôn 1, trừ khi toàn 1 thì ra 0</td><td>NAND ra 0 CHỈ khi toàn 1</td></tr>
+      <tr><td><b>NOR</b></td><td>chỉ khi toàn 0</td><td>NOR ra 1 CHỈ khi toàn 0</td></tr>
     </tbody>
   </table>
-  <div class="f">Thứ tự bấm máy: <b>rms → ×√2 → trừ diode → (nếu hỏi DC, không tụ) × 1/π hoặc 2/π</b><small>Câu thần chú: “Cầu có số 2 ở mọi chỗ”: 2 diode, 2/π, tần số ×2</small></div>
+  <div class="f"><b>Cổng vạn năng:</b> NAND và NOR — chỉ dùng mỗi một loại là ghép ra được NOT, AND, OR, nên ghép được mọi mạch logic.</div>
+  <div class="f"><b>Tổ hợp vs tuần tự:</b> tổ hợp = ngõ ra chỉ phụ thuộc ngõ vào hiện tại (không nhớ: MUX, decoder, bộ cộng) · tuần tự = phụ thuộc cả trạng thái trước (có nhớ: flip-flop, bộ đếm).</div>
+  <div class="f"><b>Flip-flop = ô nhớ 1 bit.</b> JK khi J=K=1 ở chế độ <b>Toggle</b>: mỗi xung clock thì lật trạng thái (0→1→0…). Ghép nhiều con nối nhau → bộ đếm.</div>
 </section>
 
-<section class="band" id="loc">
-  <h2><span class="n">4</span>Tụ lọc</h2>
-  <div class="f"><b>V<sub>r(pp)</sub> ≈ V<sub>p(ra)</sub> / (f<sub>r</sub> · R · C)</b><small>f<sub>r</sub> = f (nửa kỳ) hoặc 2f (cầu). R tính Ω, C tính F</small></div>
-  <div class="f"><b>V<sub>DC</sub> ≈ V<sub>p(ra)</sub> − V<sub>r</sub>/2</b><small>Có tụ thì V<sub>DC</sub> gần bằng đỉnh. C lớn hoặc R lớn → gợn nhỏ. Cầu gợn bằng một nửa nửa kỳ</small></div>
+<section class="band" id="doan">
+  <h2><span class="n">★</span>Bảo vệ đồ án: Bộ đếm Mod-15</h2>
+  <p class="lead">Đề tài của Ken (GVHD ThS. Lê Ngọc Dùng): bộ đếm lên Mod-15, hiển thị LED 7 đoạn. Thi vấn đáp rất dễ hỏi ngay đồ án này. Tự trả lời trước rồi mở dàn ý dò.</p>
+  <div class="f"><b>Linh kiện chính:</b> 2× IC 74LS76 (4 JK flip-flop) · 74LS20 (cổng NAND 4 ngõ vào) · vi điều khiển AT89C51 · LED 7 đoạn đôi Anode chung.</div>
+  <details class="more" open><summary>Đồ án của em làm gì?</summary><div class="f">"Mạch đếm lên Mod-15, đếm từ 0 đến 14 (15 trạng thái), hiển thị trên LED 7 đoạn đôi từ 00 đến 14. Khi đếm tới 14, xung tiếp theo mạch tự động reset về 00 và lặp lại chu kỳ."<small>Nhớ: reset về 0 (0000), KHÔNG phải về 1.</small></div></details>
+  <details class="more"><summary>Sao dùng tới 4 flip-flop?</summary><div class="f">Mỗi flip-flop lưu 1 bit. Để đếm tới 14 cần 4 bit: 2³=8 chưa đủ (3 bit đếm tối đa 7), 2⁴=16 mới đủ chứa 14. Nên 4 bit = 4 flip-flop.<small>Đổi số sang nhị phân: chia 2 liên tục, đọc số dư ngược từ dưới lên. 14 = 1110, 15 = 1111.</small></div></details>
+  <details class="more"><summary>Mạch tự reset ở 15 hoạt động thế nào?</summary><div class="f">Khi đếm chạm 15 = 1111, cả 4 bit Q0–Q3 đều = 1 → đưa vào cổng NAND 4 ngõ vào. NAND ra mức 0 CHỈ khi tất cả vào = 1 → đúng khoảnh khắc đó NAND nhả mức 0 → nối vào chân Clear (tích cực mức thấp) của cả 4 FF → xóa về 0000 tức thì. Nên 15 chỉ lóe qua, mắt thấy đếm 0→14 rồi về 0.<small>Sao dùng NAND mà không dùng AND? Vì chân Clear cần mức 0 để kích; NAND ra 0 khi all-1 → khớp, khỏi thêm cổng đảo.</small></div></details>
+  <details class="more"><summary>⚠️ Mạch đồng bộ hay KHÔNG đồng bộ? (câu bẫy)</summary><div class="f"><b>KHÔNG đồng bộ (ripple).</b> Vì xung clock chỉ đưa vào flip-flop đầu, rồi ngõ ra Q con trước làm clock cho con sau — truyền lần lượt, không phải cả 4 con nhận chung 1 xung cùng lúc.<small>Tên file/heading "đồng bộ" trong báo cáo là ghi nhầm — mạch thực tế là KHÔNG đồng bộ.</small></div></details>
+  <details class="more"><summary>Nhược điểm của đếm không đồng bộ? Khắc phục?</summary><div class="f">Xung truyền lần lượt nên độ trễ cộng dồn qua từng tầng → ở tần số cao xuất hiện trạng thái sai thoáng qua (glitch). Khắc phục / hướng phát triển: đổi sang <b>đếm đồng bộ</b> — đưa chung 1 xung clock vào cả 4 FF cùng lúc, hết trễ tích lũy.<small>Biện hộ chọn không đồng bộ: đơn giản, ít linh kiện, vẫn đủ chức năng ở tần số thấp của đồ án.</small></div></details>
+  <details class="more"><summary>Vai trò con AT89C51 và LED?</summary><div class="f">AT89C51 đọc 4-bit Q0–Q3 từ bộ đếm qua cổng P1, giải mã sang mã LED 7 đoạn, rồi xuất ra cổng P2 lái 7 thanh a–g và quét 2 chữ số luân phiên. Nói gọn: nó là "người phiên dịch" nhị phân → số trên LED.<small>LED nhấp nháy = quét chậm; fix bằng giảm delay trong code quét (hoặc tăng clock). Lưu ý: AT89C51 thật chỉ chạy ~24–33MHz, để 38MHz chỉ chạy được trong mô phỏng Proteus.</small></div></details>
 </section>
-
-<section class="band" id="zener">
-  <h2><span class="n">5</span>Diode Zener, ổn áp</h2>
-  <div class="f">Mạch: R<sub>s</sub> nối tiếp, Zener (cắm ngược) song song tải R<sub>L</sub>.</div>
-  <div class="f"><b>I<sub>s</sub> = (V<sub>in</sub> − V<sub>Z</sub>) / R<sub>s</sub></b> · <b>I<sub>L</sub> = V<sub>Z</sub> / R<sub>L</sub></b> · <b>I<sub>Z</sub> = I<sub>s</sub> − I<sub>L</sub></b><small>P<sub>Z</sub> = V<sub>Z</sub> × I<sub>Z</sub> không vượt định mức</small></div>
-  <div class="f trap">Nếu <b>I<sub>Z</sub> ≤ 0 → Zener tắt</b>, bỏ Zener ra: <b>V<sub>ra</sub> = V<sub>in</sub> × R<sub>L</sub> / (R<sub>s</sub> + R<sub>L</sub>)</b></div>
-</section>
-
-<section class="band" id="bjt">
-  <h2><span class="n">6</span>Transistor BJT (NPN)</h2>
-  <div class="f">Chân B (gốc), C (thu), E (phát). <b>V<sub>BE</sub> ≈ 0,7V</b> · <b>I<sub>C</sub> = β × I<sub>B</sub></b> · <b>I<sub>E</sub> = I<sub>B</sub> + I<sub>C</sub> ≈ I<sub>C</sub></b><small>Điều khiển bằng DÒNG. Mũi tên ở chân E chĩa ra (Not Pointing iN)</small></div>
-  <div class="f"><b>I<sub>B</sub> = (V<sub>BB</sub> − 0,7) / R<sub>B</sub></b> · <b>V<sub>CE</sub> = V<sub>CC</sub> − I<sub>C</sub> × R<sub>C</sub></b></div>
-  <div class="f trap"><b>I<sub>C</sub> = min(β·I<sub>B</sub>, V<sub>CC</sub>/R<sub>C</sub>)</b> · “muốn” &lt; “trần” → khuếch đại · “muốn” ≥ “trần” → bão hòa (V<sub>CE</sub> ≈ 0,2V)<small>V<sub>BB</sub> ≤ 0,7V → I<sub>B</sub> = 0 → tắt, V<sub>CE</sub> = V<sub>CC</sub></small></div>
-</section>
-
-<section class="band" id="fet">
-  <h2><span class="n">7</span>Transistor FET</h2>
-  <div class="f">G ↔ B, D ↔ C, S ↔ E. <b>Điều khiển bằng ÁP V<sub>GS</sub>, I<sub>G</sub> ≈ 0</b> → trở kháng vào rất lớn.</div>
-  <div class="f">JFET kênh N (mở sẵn): <b>I<sub>D</sub> = I<sub>DSS</sub> (1 − V<sub>GS</sub>/V<sub>P</sub>)²</b><small>V<sub>P</sub> âm. V<sub>GS</sub> = 0 → I<sub>D</sub> = I<sub>DSS</sub>; V<sub>GS</sub> ≤ V<sub>P</sub> → I<sub>D</sub> = 0. Âm chia âm ra dương!</small></div>
-  <div class="f">E-MOSFET kênh N (đóng sẵn): <b>V<sub>GS</sub> ≤ V<sub>T</sub> → I<sub>D</sub> = 0</b> · <b>V<sub>GS</sub> &gt; V<sub>T</sub> → I<sub>D</sub> = k(V<sub>GS</sub> − V<sub>T</sub>)²</b></div>
-</section>
-
-<section class="band" id="kd">
-  <h2><span class="n">8</span>Mạch khuếch đại BJT</h2>
-  <div class="f"><b>Khuếch đại = tín hiệu nhỏ điều khiển nguồn DC lớn</b>, giống ông MC nói nhỏ vô micro mà loa phát to cả xóm, hoặc cái van nước: tay vặn nhẹ mà cả dòng nước lớn phun theo. Năng lượng lấy từ nguồn V<sub>CC</sub>, không tự sinh từ tín hiệu.<small>Não lập trình: như hàm output = k·input, nhưng k không tự đẻ năng lượng — năng lượng là V<sub>CC</sub>, còn input chỉ là tham số điều khiển mức "mở". · Dấu âm của A<sub>v</sub> = đảo pha 180°, không phải "khuếch đại nhỏ đi"</small></div>
-  <div class="f"><b>A<sub>v</sub> = V<sub>o</sub>/V<sub>i</sub></b> (khuếch đại áp) · <b>A<sub>i</sub> = I<sub>o</sub>/I<sub>i</sub></b> (khuếch đại dòng) · <b>A<sub>p</sub> = A<sub>v</sub> × A<sub>i</sub></b> (khuếch đại công suất)<small>dB: A<sub>v(dB)</sub> = 20·log₁₀|A<sub>v</sub>| · A<sub>p(dB)</sub> = 10·log₁₀|A<sub>p</sub>| · Điện áp/dòng: hệ số 20. Công suất: hệ số 10.</small></div>
-  <div class="f"><b>Z<sub>i</sub></b> (trở kháng vào): Z<sub>i</sub> càng LỚN càng tốt → ít hao tín hiệu nguồn. <b>Z<sub>o</sub></b> (trở kháng ra): Z<sub>o</sub> càng NHỎ càng tốt → gánh tải nặng mà điện áp không xìu.<small>Nhớ gọn: VÀO kén ăn (Z<sub>i</sub> lớn, hớp ít dòng → không kéo sụt nguồn), RA hào phóng (Z<sub>o</sub> nhỏ → gắn tải không tụt áp). Cả hai đều để tránh hiệu ứng CHIA ÁP làm hao tín hiệu. · Lý tưởng: Z<sub>i</sub> → ∞, Z<sub>o</sub> → 0. Giống cầu chia áp Ngày 1: v<sub>i</sub> = v<sub>s</sub>·Z<sub>i</sub>/(R<sub>s</sub>+Z<sub>i</sub>)</small></div>
-  <div class="f"><b>Phân cực cầu phân áp:</b> đặt điểm Q giữa vùng khuếch đại để tín hiệu dao động mà không bị cắt đỉnh (méo).<small>V<sub>B</sub> = V<sub>CC</sub>·R<sub>2</sub>/(R<sub>1</sub>+R<sub>2</sub>) · I<sub>E</sub> = (V<sub>B</sub> − 0,7)/R<sub>E</sub> · V<sub>CE</sub> = V<sub>CC</sub> − I<sub>C</sub>(R<sub>C</sub> + R<sub>E</sub>)</small></div>
-  <div class="f"><b>r<sub>e</sub> = 25mV / I<sub>C(DC)</sub></b> · Điện trở nội tiếp giáp BE nhìn từ tín hiệu AC. I<sub>C</sub> tính mA thì r<sub>e</sub> ra Ω.<small>Ví dụ: I<sub>C</sub> = 2 mA → r<sub>e</sub> = 25/2 = 12,5 Ω</small></div>
-
-  <h3>Ba cấu hình: CE, CB, CC</h3>
-  <table>
-    <thead><tr><th></th><th>E chung (CE)</th><th>C chung / CC</th><th>B chung (CB)</th></tr></thead>
-    <tbody>
-      <tr><td>Tín hiệu vào</td><td>Base</td><td>Base</td><td>Emitter</td></tr>
-      <tr><td>Tín hiệu ra</td><td>Collector</td><td>Emitter</td><td>Collector</td></tr>
-      <tr><td>|A<sub>v</sub>|</td><td>Lớn</td><td>≈ 1</td><td>Lớn</td></tr>
-      <tr><td>Pha</td><td><b>Đảo 180°</b></td><td>Cùng pha</td><td>Cùng pha</td></tr>
-      <tr><td>Z<sub>in</sub></td><td>Trung bình</td><td><b>Rất cao</b></td><td>Rất thấp</td></tr>
-      <tr><td>Z<sub>out</sub></td><td>Trung bình</td><td><b>Rất thấp</b></td><td>Trung bình</td></tr>
-      <tr><td>Dùng để</td><td>Khuếch đại áp phổ biến nhất</td><td>Tầng đệm (buffer)</td><td>Cao tần</td></tr>
-    </tbody>
-  </table>
-
-  <h3>Công thức AC mạch CE (cầu phân áp, có tụ bypass C<sub>E</sub>)</h3>
-  <div class="f"><b>A<sub>v</sub> = −(R<sub>C</sub> ‖ R<sub>L</sub>) / r<sub>e</sub></b><small>Có tụ bypass C<sub>E</sub> nối tắt R<sub>E</sub> với AC → A<sub>v</sub> lớn, dấu trừ = đảo pha</small></div>
-  <div class="f">Bỏ tụ bypass: <b>A<sub>v</sub> ≈ −(R<sub>C</sub> ‖ R<sub>L</sub>) / (r<sub>e</sub> + R<sub>E</sub>)</b><small>A<sub>v</sub> nhỏ hơn nhưng ổn định hơn, ít méo hơn</small></div>
-  <div class="f"><b>Z<sub>in</sub> = R<sub>1</sub> ‖ R<sub>2</sub> ‖ (β·r<sub>e</sub>)</b> · <b>Z<sub>out</sub> ≈ R<sub>C</sub></b></div>
-
-  <h3>Công thức AC mạch CC (emitter follower)</h3>
-  <div class="f"><b>A<sub>v</sub> ≈ 1</b> (điện áp ra ≈ điện áp vào, cùng pha) · <b>Z<sub>in</sub> = R<sub>1</sub> ‖ R<sub>2</sub> ‖ β(r<sub>e</sub> + R<sub>E</sub> ‖ R<sub>L</sub>)</b> rất lớn · <b>Z<sub>out</sub> ≈ r<sub>e</sub></b> rất nhỏ<small>CC khuếch đại DÒNG (A<sub>i</sub> lớn), không khuếch đại áp → dùng làm tầng đệm giữa nguồn trở kháng cao và tải trở kháng thấp. · Não lập trình: CC như hàm identity() về mặt điện áp (trả nguyên si), nhưng "gánh" được tải nặng phía sau mà nguồn gốc không gánh nổi — như bọc một cái proxy/buffer trước service yếu để chịu tải.</small></div>
-
-  <div class="f trap"><b>Tại sao CE đảo pha?</b> Khi v<sub>in</sub> tăng → I<sub>B</sub> tăng → I<sub>C</sub> tăng → sụt áp I<sub>C</sub>·R<sub>C</sub> tăng → V<sub>out</sub> = V<sub>CC</sub> − I<sub>C</sub>·R<sub>C</sub> GIẢM. Vào tăng mà ra giảm = đảo pha.<small>Não lập trình: CE như một cổng NOT bản analog — vào lên thì ra xuống (quan hệ nghịch biến).</small></div>
-</section>
-
-<section class="band" id="opamp">
-  <h2><span class="n">9</span>Khuếch đại thuật toán (Op-Amp)</h2>
-  <div class="f"><b>Op-Amp lý tưởng:</b> A<sub>v</sub> → ∞ · Z<sub>in</sub> → ∞ · Z<sub>out</sub> → 0<small>Ký hiệu hình tam giác, có ngõ V<sup>+</sup> (không đảo) và V<sup>−</sup> (đảo)</small></div>
-  <div class="f"><b>2 quy tắc vàng</b> (hồi tiếp âm, dùng suy ra MỌI công thức):<br>
-    1. <b>V<sup>+</sup> = V<sup>−</sup></b> (hai ngõ vào bằng nhau)<br>
-    2. <b>I vào = 0</b> (không có dòng chạy vào ngõ + hoặc −)<small>Nhớ 2 cái này là suy ra hết, không cần học thuộc công thức từng mạch. · Vì sao đúng: QT1 vì A=∞ mà V<sub>out</sub> hữu hạn nên (V<sup>+</sup>−V<sup>−</sup>)→0; QT2 vì Z<sub>in</sub>=∞. · Não lập trình: coi 2 quy tắc như 2 ràng buộc (invariant) của hệ, Op-Amp là cái solver tự chỉnh V<sub>out</sub> để 2 ràng buộc luôn đúng; viết KCL tại nút V<sup>−</sup> là ra công thức.</small></div>
-
-  <h3>Mạch khuếch đại đảo (Inverting)</h3>
-  <div class="f">R<sub>1</sub> nối V<sub>in</sub> → V<sup>−</sup>, R<sub>f</sub> nối V<sup>−</sup> → V<sub>out</sub>, V<sup>+</sup> nối đất.<br>
-    <b>A<sub>v</sub> = −R<sub>f</sub> / R<sub>1</sub></b><small>Suy ra: V<sup>+</sup> = 0 (nối đất) → V<sup>−</sup> = 0 (quy tắc 1). Dòng qua R<sub>1</sub>: I = V<sub>in</sub>/R<sub>1</sub>. Dòng này chạy hết qua R<sub>f</sub> (quy tắc 2: không vào Op-Amp) → V<sub>out</sub> = 0 − I·R<sub>f</sub> = −V<sub>in</sub>·R<sub>f</sub>/R<sub>1</sub></small></div>
-
-  <h3>Mạch khuếch đại không đảo (Non-Inverting)</h3>
-  <div class="f">V<sub>in</sub> nối V<sup>+</sup>, R<sub>1</sub> nối đất → V<sup>−</sup>, R<sub>f</sub> nối V<sup>−</sup> → V<sub>out</sub>.<br>
-    <b>A<sub>v</sub> = 1 + R<sub>f</sub> / R<sub>1</sub></b><small>Suy ra: V<sup>−</sup> = V<sub>in</sub> (quy tắc 1). V<sup>−</sup> là điểm giữa cầu chia áp R<sub>1</sub>, R<sub>f</sub>: V<sub>in</sub> = V<sub>out</sub>·R<sub>1</sub>/(R<sub>1</sub>+R<sub>f</sub>) → V<sub>out</sub>/V<sub>in</sub> = 1 + R<sub>f</sub>/R<sub>1</sub></small></div>
-
-  <h3>Mạch Voltage Follower (Buffer)</h3>
-  <div class="f">Mạch không đảo với R<sub>f</sub> = 0, R<sub>1</sub> → ∞ (nối thẳng V<sub>out</sub> → V<sup>−</sup>): <b>A<sub>v</sub> = 1</b><small>Giống CC ở BJT: Z<sub>in</sub> cực lớn, Z<sub>out</sub> cực nhỏ, dùng làm tầng đệm</small></div>
-
-  <h3>Mạch cộng (Summing Amplifier)</h3>
-  <div class="f"><b>V<sub>out</sub> = −R<sub>f</sub> (V<sub>1</sub>/R<sub>1</sub> + V<sub>2</sub>/R<sub>2</sub> + V<sub>3</sub>/R<sub>3</sub>)</b><small>Mạch đảo nhiều ngõ vào. Nếu R<sub>1</sub> = R<sub>2</sub> = R<sub>3</sub> = R thì V<sub>out</sub> = −(R<sub>f</sub>/R)(V<sub>1</sub> + V<sub>2</sub> + V<sub>3</sub>)</small></div>
-
-  <h3>Mạch trừ (Difference Amplifier)</h3>
-  <div class="f">Nếu R<sub>1</sub> = R<sub>3</sub>, R<sub>2</sub> = R<sub>f</sub>: <b>V<sub>out</sub> = (R<sub>f</sub>/R<sub>1</sub>)(V<sub>2</sub> − V<sub>1</sub>)</b><small>V<sub>1</sub> vào ngõ đảo, V<sub>2</sub> vào ngõ không đảo</small></div>
-
-  <h3>Mạch vi phân và tích phân</h3>
-  <div class="f"><b>Vi phân:</b> thay R<sub>1</sub> bằng C → V<sub>out</sub> = −R<sub>f</sub>·C·(dV<sub>in</sub>/dt)<small>Ngõ ra tỷ lệ với TỐC ĐỘ THAY ĐỔI của ngõ vào</small></div>
-  <div class="f"><b>Tích phân:</b> thay R<sub>f</sub> bằng C → V<sub>out</sub> = −(1/RC)∫V<sub>in</sub>dt<small>Ngõ ra tỷ lệ với TỔNG TÍCH LŨY của ngõ vào theo thời gian</small></div>
-
-  <div class="f trap"><b>Op-Amp thực tế vs lý tưởng:</b> A<sub>v</sub> hữu hạn (~10⁵), Z<sub>in</sub> hữu hạn (~MΩ), Z<sub>out</sub> ≠ 0, có V<sub>offset</sub>. Nhưng với hồi tiếp âm, Op-Amp thực hoạt động GẦN GIỐNG lý tưởng → xài 2 quy tắc vàng vẫn đúng.</div>
-</section>
-
 <section class="band" id="bay">
   <h2><span class="n">!</span>Bẫy Ken từng dính</h2>
   <div class="f trap">Quên nhân √2: số trên biến áp là rms, phải đổi ra đỉnh trước.</div>
@@ -308,61 +204,6 @@ footer{color:var(--mute);font-size:14px}
   <div class="f trap">Quên ghi đơn vị: 0,043 mA = 43 µA.</div>
 </section>
 
-<section class="band" id="maytinh">
-  <h2><span class="n">⚙</span>Máy tính</h2>
-  <p class="lead">Máy tính kiểu Casio nằm ở nút <b>Casio</b> góc dưới bên phải, mở được ở mọi chỗ trên trang: tự nhớ công thức, tự bấm như đi thi.</p>
-  <details class="more"><summary>Máy tính theo công thức (chỉ mở để DÒ BÀI sau khi đã tự giải)</summary>
-  <p class="lead">Đơn vị: V, kΩ, mA, µF, Hz. Gõ số là ra kết quả kèm các bước.</p>
-  <div class="grid" style="margin-top:16px">
-    <form class="calc" id="cOhm"><h3>Định luật Ôm (để trống 1 ô)</h3>
-      <div class="row"><label>V (V)<input id="oV" inputmode="decimal" value="12"></label><label>I (mA)<input id="oI" inputmode="decimal"></label><label>R (kΩ)<input id="oR" inputmode="decimal" value="4"></label></div>
-      <div class="out" id="oOut"></div></form>
-
-    <form class="calc" id="cCol"><h3>Đọc vạch màu điện trở</h3>
-      <div class="row"><label>Vạch 1<select id="k1"></select></label><label>Vạch 2<select id="k2"></select></label><label>Vạch 3 (nhân)<select id="k3"></select></label></div>
-      <div class="out" id="kOut"></div></form>
-
-    <form class="calc" id="cRec"><h3>Chỉnh lưu + tụ lọc</h3>
-      <div class="row"><label>Kiểu<select id="rT"><option value="bridge">Cầu</option><option value="half">Nửa kỳ</option></select></label><label>V<sub>rms</sub> (V)<input id="rV" inputmode="decimal" value="12"></label><label>f (Hz)<input id="rF" inputmode="decimal" value="50"></label></div>
-      <div class="row"><label>R tải (kΩ)<input id="rR" inputmode="decimal" value="1"></label><label>C (µF, 0 = không tụ)<input id="rC" inputmode="decimal" value="0"></label></div>
-      <div class="out" id="rOut"></div></form>
-
-    <form class="calc" id="cZen"><h3>Ổn áp Zener</h3>
-      <div class="row"><label>V<sub>in</sub> (V)<input id="zV" inputmode="decimal" value="15"></label><label>V<sub>Z</sub> (V)<input id="zZ" inputmode="decimal" value="10"></label></div>
-      <div class="row"><label>R<sub>s</sub> (kΩ)<input id="zS" inputmode="decimal" value="0.25"></label><label>R<sub>L</sub> (kΩ)<input id="zL" inputmode="decimal" value="1"></label></div>
-      <div class="out" id="zOut"></div></form>
-
-    <form class="calc" id="cBjt"><h3>BJT phân cực cơ bản</h3>
-      <div class="row"><label>V<sub>BB</sub> (V)<input id="bB" inputmode="decimal" value="3"></label><label>R<sub>B</sub> (kΩ)<input id="bRB" inputmode="decimal" value="230"></label><label>β<input id="bBeta" inputmode="decimal" value="200"></label></div>
-      <div class="row"><label>V<sub>CC</sub> (V)<input id="bC" inputmode="decimal" value="10"></label><label>R<sub>C</sub> (kΩ)<input id="bRC" inputmode="decimal" value="2"></label></div>
-      <div class="out" id="bOut"></div></form>
-
-    <form class="calc" id="cFet"><h3>FET</h3>
-      <div class="row"><label>Loại<select id="fT"><option value="j">JFET kênh N</option><option value="m">E-MOSFET kênh N</option></select></label><label><span id="fAl">I<sub>DSS</sub> (mA)</span><input id="fA" inputmode="decimal" value="10"></label></div>
-      <div class="row"><label><span id="fBl">V<sub>P</sub> (V)</span><input id="fB" inputmode="decimal" value="-4"></label><label>V<sub>GS</sub> (V)<input id="fG" inputmode="decimal" value="-2"></label></div>
-      <div class="out" id="fOut"></div></form>
-
-    <form class="calc" id="cCE"><h3>Khuếch đại CE (cầu phân áp)</h3>
-      <div class="row"><label>V<sub>CC</sub> (V)<input id="ceVcc" inputmode="decimal" value="12"></label><label>R<sub>C</sub> (kΩ)<input id="ceRc" inputmode="decimal" value="3.3"></label><label>R<sub>E</sub> (kΩ)<input id="ceRe" inputmode="decimal" value="1"></label></div>
-      <div class="row"><label>R<sub>1</sub> (kΩ)<input id="ceR1" inputmode="decimal" value="33"></label><label>R<sub>2</sub> (kΩ)<input id="ceR2" inputmode="decimal" value="8.2"></label><label>β<input id="ceBeta" inputmode="decimal" value="200"></label></div>
-      <div class="row"><label>R<sub>L</sub> (kΩ, 0 = không tải)<input id="ceRl" inputmode="decimal" value="10"></label><label>Bypass C<sub>E</sub><select id="ceBp"><option value="1">Có</option><option value="0">Không</option></select></label></div>
-      <div class="out" id="ceOut"></div></form>
-
-    <form class="calc" id="cOp"><h3>Op-Amp (đảo / không đảo)</h3>
-      <div class="row"><label>Mạch<select id="opT"><option value="inv">Đảo (Inverting)</option><option value="non">Không đảo (Non-Inv)</option><option value="sum">Cộng (Summing)</option></select></label></div>
-      <div class="row"><label>R<sub>1</sub> (kΩ)<input id="opR1" inputmode="decimal" value="10"></label><label>R<sub>f</sub> (kΩ)<input id="opRf" inputmode="decimal" value="47"></label><label>V<sub>in</sub> (V)<input id="opVin" inputmode="decimal" value="0.2"></label></div>
-      <div class="row" id="opSum" hidden><label>V<sub>2</sub> (V)<input id="opV2" inputmode="decimal" value="0"></label><label>R<sub>2</sub> (kΩ)<input id="opR2" inputmode="decimal" value="10"></label></div>
-      <div class="out" id="opOut"></div></form>
-  </div>
-  </details>
-</section>
-
-<section class="band" id="baion">
-  <h2><span class="n">✎</span>Bài ôn tập</h2>
-  <p class="lead">47 bài, mỗi bài có sơ đồ mạch. Tự giải bằng máy Casio, gõ đáp số (chỉ phần số, đúng đơn vị ghi bên cạnh), lệch 2% vẫn tính đúng. Lời giải ghi rõ ý nghĩa từng dữ kiện, công thức dùng và từng bước. <b id="score"></b></p>
-  <div class="filters scroll" id="flt"></div>
-  <div id="qs"></div>
-</section>
 </div>
 
 <div class="panel" id="p-ktct" hidden>
@@ -578,153 +419,9 @@ title('Gia toc');  xlabel('t (s)'); ylabel('a (m/s^2)'); grid on;</pre>
   });
 })();
 </script>
-<script src="calc.js"></script>
-<script src="baion.js"></script>
 <script>
 {
   const $ = id => document.getElementById(id);
-  const num = id => { const v = $(id).value.trim().replace(',', '.'); return v === '' ? null : Number(v); };
-  const f = (x, d = 2) => Number.isFinite(x) ? (+x.toFixed(d)).toLocaleString('vi-VN') : '—';
-  const bad = '<span class="big">—</span>Nhập số hợp lệ nha ní';
-
-  // --- Ôm ---
-  function runOhm() {
-    const V = num('oV'), I = num('oI'), R = num('oR');
-    const nulls = [V, I, R].filter(x => x == null).length;
-    if (nulls !== 1 || [V, I, R].some(x => x != null && isNaN(x))) { $('oOut').innerHTML = '<span class="big">—</span>Để trống đúng 1 ô'; return; }
-    const r = ohm(V, I, R);
-    $('oOut').innerHTML = V == null ? `<span class="big">V = ${f(r.V)} V</span>${f(I)} mA × ${f(R)} kΩ`
-      : I == null ? `<span class="big">I = ${f(r.I, 3)} mA</span>${f(V)} V / ${f(R)} kΩ`
-      : `<span class="big">R = ${f(r.R, 3)} kΩ</span>${f(V)} V / ${f(I)} mA`;
-  }
-
-  // --- Vạch màu ---
-  const colors = [['Đen','#000'],['Nâu','#7b3f00'],['Đỏ','#e00'],['Cam','#f80'],['Vàng','#fd0'],['Lục','#0a0'],['Lam','#06f'],['Tím','#80f'],['Xám','#888'],['Trắng','#fff']];
-  const muls = colors.map((c, i) => [c[0], 10 ** i]).concat([['Vàng kim', 0.1], ['Bạc', 0.01]]);
-  $('k1').innerHTML = $('k2').innerHTML = colors.map((c, i) => `<option value="${i}">${c[0]} (${i})</option>`).join('');
-  $('k3').innerHTML = muls.map((m, i) => `<option value="${i}">${m[0]} (×${m[1].toLocaleString('vi-VN')})</option>`).join('');
-  $('k1').value = 2; $('k2').value = 2; $('k3').value = 1;
-  function runCol() {
-    const a = +$('k1').value, b = +$('k2').value, m = muls[+$('k3').value];
-    const ohms = colorCode(a, b, m[1]);
-    const txt = ohms >= 1e6 ? f(ohms / 1e6) + ' MΩ' : ohms >= 1e3 ? f(ohms / 1e3) + ' kΩ' : f(ohms) + ' Ω';
-    $('kOut').innerHTML = `<span class="big">${txt}</span><span class="sw" style="background:${colors[a][1]}"></span><span class="sw" style="background:${colors[b][1]}"></span>${a}${b} × ${m[1].toLocaleString('vi-VN')} = ${f(ohms)} Ω`;
-  }
-
-  // --- Chỉnh lưu ---
-  function runRec() {
-    const t = $('rT').value, V = num('rV'), F = num('rF'), R = num('rR'), C = num('rC') || 0;
-    if ([V, F, R].some(x => x == null || isNaN(x) || x <= 0)) { $('rOut').innerHTML = bad; return; }
-    const r = rectifier(t, V, F, R, C), drop = t === 'bridge' ? '1,4' : '0,7';
-    $('rOut').innerHTML = `<span class="big">V<sub>DC</sub> ≈ ${f(r.Vdc)} V</span>`
-      + `V<sub>p</sub> = ${f(V)} × 1,414 = ${f(r.Vp)} V<br>V<sub>p(ra)</sub> = ${f(r.Vp)} − ${drop} = ${f(r.Vpo)} V<br>`
-      + (C ? `V<sub>r</sub> = ${f(r.Vpo)} / (${r.fr} × ${f(R * 1000, 0)}Ω × ${f(C)}µF) = ${f(r.Vr, 3)} V<br>V<sub>DC</sub> = ${f(r.Vpo)} − ${f(r.Vr / 2, 3)}`
-           : `Không tụ: × ${t === 'bridge' ? '2/π' : '1/π'} · tần số ra ${r.fr} Hz`);
-  }
-
-  // --- Zener ---
-  function runZen() {
-    const V = num('zV'), Z = num('zZ'), S = num('zS'), L = num('zL');
-    if ([V, Z, S, L].some(x => x == null || isNaN(x) || x <= 0)) { $('zOut').innerHTML = bad; return; }
-    const r = zener(V, Z, S, L);
-    $('zOut').innerHTML = `<span class="big">V<sub>ra</sub> = ${f(r.Vout)} V</span>I<sub>s</sub> = ${f(r.Is, 3)} mA · I<sub>L</sub> = ${f(r.IL, 3)} mA · I<sub>Z</sub> = ${f(r.Iz, 3)} mA<br>`
-      + (r.on ? `Zener dẫn, P<sub>Z</sub> = ${f(r.Pz)} mW` : `I<sub>Z</sub> ≤ 0 → Zener TẮT, chia áp: ${f(V)} × ${f(L)} / (${f(S)} + ${f(L)})`);
-  }
-
-  // --- BJT ---
-  function runBjt() {
-    const B = num('bB'), RB = num('bRB'), be = num('bBeta'), C = num('bC'), RC = num('bRC');
-    if ([B, RB, be, C, RC].some(x => x == null || isNaN(x) || x < 0) || !RB || !RC) { $('bOut').innerHTML = bad; return; }
-    const r = bjt(B, RB, be, C, RC);
-    $('bOut').innerHTML = `<span class="big">${r.region} · V<sub>CE</sub> = ${f(r.VCE)} V</span>`
-      + `I<sub>B</sub> = ${f(r.IB * 1000, 2)} µA · muốn β·I<sub>B</sub> = ${f(r.want, 3)} mA<br>trần ≈ (${f(C)} − 0,2)/${f(RC)} = ${f(r.sat, 3)} mA → I<sub>C</sub> = ${f(r.IC, 3)} mA`;
-  }
-
-  // --- FET ---
-  function runFet() {
-    const j = $('fT').value === 'j';
-    $('fAl').innerHTML = j ? 'I<sub>DSS</sub> (mA)' : 'k (mA/V²)';
-    $('fBl').innerHTML = j ? 'V<sub>P</sub> (V)' : 'V<sub>T</sub> (V)';
-    const A = num('fA'), B = num('fB'), G = num('fG');
-    if ([A, B, G].some(x => x == null || isNaN(x)) || (j && B >= 0)) { $('fOut').innerHTML = j && B >= 0 ? '<span class="big">—</span>JFET kênh N có V<sub>P</sub> âm nha' : bad; return; }
-    const I = j ? jfet(A, B, G) : emosfet(A, B, G);
-    $('fOut').innerHTML = `<span class="big">I<sub>D</sub> = ${f(I, 3)} mA</span>`
-      + (j ? (G <= B ? 'V<sub>GS</sub> ≤ V<sub>P</sub> → thắt hoàn toàn' : `${f(A)} × (1 − (${f(G)})/(${f(B)}))² = ${f(A)} × ${f((1 - G / B) ** 2, 4)}`)
-           : (G <= B ? 'V<sub>GS</sub> ≤ V<sub>T</sub> → tắt' : `${f(A)} × (${f(G)} − ${f(B)})²`));
-  }
-
-  function runCE() {
-    const VCC = num('ceVcc'), RC = num('ceRc'), RE = num('ceRe'), R1 = num('ceR1'), R2 = num('ceR2'), beta = num('ceBeta'), RL = num('ceRl') || 0;
-    const bp = $('ceBp').value === '1';
-    if ([VCC, RC, RE, R1, R2, beta].some(x => x == null || isNaN(x))) { $('ceOut').innerHTML = bad; return; }
-    const r = ampCE(VCC, R1, R2, RC, RE, beta, RL, bp);
-    const st = r.VCE < 0.2 ? ' ⚠️ Bão hòa! VCE < 0,2V' : '';
-    $('ceOut').innerHTML = `<span class="big">A<sub>v</sub> = ${f(r.Av, 1)}</span>`
-      + `DC: V<sub>B</sub> = ${f(r.VB)}V · I<sub>C</sub> ≈ ${f(r.IC, 3)}mA · V<sub>CE</sub> = ${f(r.VCE)}V${st}<br>`
-      + `r<sub>e</sub> = ${f(r.re, 1)}Ω · R<sub>C</sub>‖R<sub>L</sub> = ${f(r.RCp, 2)}kΩ<br>`
-      + `Z<sub>in</sub> = ${f(r.Zin, 2)}kΩ · Z<sub>out</sub> ≈ ${f(r.Zout, 2)}kΩ`;
-  }
-
-  function runOp() {
-    const type = $('opT').value;
-    $('opSum').hidden = type !== 'sum';
-    const R1 = num('opR1'), Rf = num('opRf'), Vin = num('opVin');
-    if ([R1, Rf, Vin].some(x => x == null || isNaN(x))) { $('opOut').innerHTML = bad; return; }
-    if (type === 'sum') {
-      const V2 = num('opV2') || 0, R2 = num('opR2');
-      if (!R2) { $('opOut').innerHTML = bad; return; }
-      const r = opamp('sum', R1, Rf, Vin, R2, V2);
-      $('opOut').innerHTML = `<span class="big">V<sub>out</sub> = ${f(r.Vout, 3)} V</span>`
-        + `V<sub>out</sub> = −R<sub>f</sub>(V<sub>1</sub>/R<sub>1</sub> + V<sub>2</sub>/R<sub>2</sub>) = −${f(Rf)}(${f(Vin)}/${f(R1)} + ${f(V2)}/${f(R2)})`;
-    } else {
-      const r = opamp(type, R1, Rf, Vin);
-      $('opOut').innerHTML = `<span class="big">A<sub>v</sub> = ${f(r.Av, 2)} · V<sub>out</sub> = ${f(r.Vout, 3)} V</span>`
-        + (type === 'inv' ? `A<sub>v</sub> = −R<sub>f</sub>/R<sub>1</sub> = −${f(Rf)}/${f(R1)}` : `A<sub>v</sub> = 1 + R<sub>f</sub>/R<sub>1</sub> = 1 + ${f(Rf)}/${f(R1)}`);
-    }
-  }
-
-  const calcs = { cOhm: runOhm, cCol: runCol, cRec: runRec, cZen: runZen, cBjt: runBjt, cFet: runFet, cCE: runCE, cOp: runOp };
-  for (const [id, fn] of Object.entries(calcs)) {
-    $(id).addEventListener('input', fn);
-    $(id).addEventListener('submit', e => e.preventDefault());
-    fn();
-  }
-
-  // --- Bài ôn: lấy từ baion.js (PROBLEMS), lọc theo chủ đề ---
-  const done = new Set();
-  const topics = ['Tất cả', ...new Set(PROBLEMS.map(q => q.topic))];
-  let cur = 'Tất cả';
-  $('flt').innerHTML = topics.map(t => `<button type="button" data-t="${t}" aria-pressed="${t === cur}">${t}</button>`).join('');
-  // Đổi ký hiệu V_BB, V_p(ra) thành chỉ số dưới cho dễ đọc
-  const sb = t => String(t).replace(/_([A-Za-z0-9]+(?:\(ra\)|\(pp\)|\(sat\))?)/g, '<sub>$1</sub>');
-  function renderQ() {
-    $('qs').innerHTML = PROBLEMS.map((q, i) => (cur !== 'Tất cả' && q.topic !== cur) ? '' : `<div class="q">
-      <span class="tag">Bài ${i + 1} · ${q.topic}</span>
-      <div class="qb"><div><div>${sb(q.text)}</div>
-        <div class="ans" style="margin-top:10px"><input id="a${i}" inputmode="decimal" aria-label="Đáp số bài ${i + 1}"> <span>${q.unit}</span>
-        <button type="button" data-c="${i}">Chấm</button><button type="button" class="ghost" data-s="${i}">Xem lời giải</button><span id="r${i}" role="status">${done.has(String(i)) ? '<span class="ok">Đúng ✓</span>' : ''}</span></div></div>
-        ${q.diagram}</div>
-      <div class="sol" id="s${i}" hidden>
-        <h4>1. Dữ kiện và ý nghĩa</h4><table>${q.given.map(g => `<tr><td><b>${sb(g[0])}</b></td><td style="white-space:nowrap">${g[1]}</td><td>${sb(g[2])}</td></tr>`).join('')}</table>
-        <h4>2. Công thức dùng</h4><div>${q.formula.map(x => `<div class="f" style="margin:4px 0">${sb(x)}</div>`).join('')}</div>
-        <h4>3. Các bước</h4><ol>${q.steps.map(x => `<li>${sb(x)}</li>`).join('')}</ol>
-        <div class="fa">Đáp số: ${fm(q.ans, 3)} ${q.unit}</div></div></div>`).join('');
-  }
-  renderQ();
-  $('flt').addEventListener('click', e => { const t = e.target.dataset.t; if (!t) return; cur = t;
-    $('flt').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t)); renderQ(); });
-  $('qs').addEventListener('click', e => {
-    const c = e.target.dataset.c, s = e.target.dataset.s;
-    if (s != null) { $('s' + s).hidden = !$('s' + s).hidden; e.target.textContent = $('s' + s).hidden ? 'Xem lời giải' : 'Ẩn lời giải'; return; }
-    if (c == null) return;
-    const raw = $('a' + c).value.trim().replace(',', '.'), v = Number(raw), ans = PROBLEMS[c].ans;
-    const ok = raw !== '' && Math.abs(v - ans) <= Math.abs(ans) * 0.02 + 0.01;
-    $('r' + c).innerHTML = ok ? '<span class="ok">Đúng ✓</span>' : '<span class="no">Chưa đúng, thử lại hoặc xem lời giải</span>';
-    if (ok) done.add(c);
-    $('score').textContent = `Đã đúng ${done.size}/${PROBLEMS.length} bài.`;
-  });
-  $('qs').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id?.startsWith('a')) $('qs').querySelector(`[data-c="${e.target.id.slice(1)}"]`).click(); });
-
   // --- Máy tính Casio ---
   let ans = 0;
   const KEYS = [['7'], ['8'], ['9'], ['DEL', 'op'], ['AC', 'op'], ['4'], ['5'], ['6'], ['×', 'op'], ['÷', 'op'], ['1'], ['2'], ['3'], ['+', 'op'], ['−', 'op'],
